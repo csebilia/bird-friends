@@ -397,13 +397,13 @@ $('pad').onclick = e => {
   $('zipField').innerHTML = typed || '&nbsp;';
   if (typed.length === 5) setTimeout(() => { if (typed.length === 5) { store.set('locBy', 'zip'); useZip(typed); } }, 350);
 };
-$('zip').onclick = e => { if (e.target.id === 'zip' || e.target.id === 'loc') { typed = ''; $('zip').classList.remove('on'); } };
+$('zip').onclick = e => { if (e.target.id === 'zip' || e.target.id === 'loc' || e.target.closest('.lhead')) { typed = ''; $('zip').classList.remove('on'); } };
 
 // long-press the pin for setup (hidden from the wordless home screen)
 let lp, longFired = false;
 $('zipBtn').addEventListener('pointerdown', () => { longFired = false; lp = setTimeout(() => { longFired = true; openSetup(); }, 1500); });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('zipBtn').addEventListener(ev, () => clearTimeout(lp)));
-$('zipBtn').onclick = () => { if (longFired) return; typed = ''; drawPad(); $('zip').classList.add('on'); };
+$('zipBtn').onclick = () => { if (longFired) return; typed = ''; drawPad(); $('zip').classList.add('on'); $('zip').scrollTop = 0; };
 $('modeBtn').onclick = () => setMode(S.mode === 'wc' ? 'an' : 'wc');
 
 function openSetup() {
