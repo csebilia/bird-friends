@@ -6,21 +6,27 @@
    "zip": "78757",
    "name": "Austin, TX",
    "lat": 30.3516,
-   "lon": -97.7317
+   "lon": -97.7317,
+   "house": "Juliana's House",
+   "city": "Austin"
   },
   {
    "id": "wc",
    "zip": "94595",
    "name": "Rossmoor, Walnut Creek, CA",
    "lat": 37.8759,
-   "lon": -122.0699
+   "lon": -122.0699,
+   "house": "Grammy and Pop Pop's House",
+   "city": "Walnut Creek"
   },
   {
    "id": "dal",
    "zip": "75214",
    "name": "Lakewood, Dallas, TX",
    "lat": 32.8266,
-   "lon": -96.747
+   "lon": -96.747,
+   "house": "Chelsea's House",
+   "city": "Dallas"
   }
  ],
  "species": [

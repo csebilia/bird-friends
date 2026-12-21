@@ -369,7 +369,10 @@ $('detail').onclick = e => { if (e.target.id === 'detail') closeCard(); else { c
 // ---------- zip pad (M-03) ----------
 let typed = '';
 function drawPad() {
-  const pres = S.places.map(p => `<button class="pre ${p.zip === S.zip ? 'cur' : ''}" data-z="${p.zip}" style="grid-column:span ${S.places.length === 2 ? '1' : '1'}">${p.zip}</button>`).join('');
+  const by = store.get('locBy', 'zip'), cur = k => p => p.zip === S.zip && by === k ? 'cur' : '';
+  $('houses').innerHTML = S.places.filter(p => p.house).map(p => `<button class="${cur('house')(p)}" data-z="${p.zip}" data-by="house">${esc(p.house)}</button>`).join('');
+  $('cities').innerHTML = S.places.filter(p => p.city).map(p => `<button class="${cur('city')(p)}" data-z="${p.zip}" data-by="city">${esc(p.city)}</button>`).join('');
+  const pres = S.places.map(p => `<button class="pre ${cur('zip')(p)}" data-z="${p.zip}" style="grid-column:span ${S.places.length === 2 ? '1' : '1'}">${p.zip}</button>`).join('');
   $('pad').innerHTML = `<div id="zipField">${typed || '&nbsp;'}</div>${[1,2,3,4,5,6,7,8,9].map(n => `<button data-d="${n}">${n}</button>`).join('')}
     <button data-d="back" aria-label="Delete">&#x2039;</button><button data-d="0">0</button><button data-d="ok" aria-label="Done">&#x2713;</button>
     <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(${S.places.length},1fr);gap:12px">${pres}</div>`;
@@ -380,17 +383,21 @@ function useZip(z) {
   }
   S.zip = z; store.set('zip', z); typed = ''; $('zip').classList.remove('on'); S.sightings = []; draw(); refresh(); night();
 }
+['houses', 'cities'].forEach(id => $(id).onclick = e => {   // whichever section was tapped last sets the location
+  const b = e.target.closest('button[data-z]'); if (!b) return;
+  store.set('locBy', b.dataset.by); useZip(b.dataset.z);
+});
 $('pad').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.z) return useZip(b.dataset.z);
+  if (b.dataset.z) { store.set('locBy', 'zip'); return useZip(b.dataset.z); }
   const d = b.dataset.d;
   if (d === 'back') typed = typed.slice(0, -1);
-  else if (d === 'ok') { if (typed.length === 5) return useZip(typed); }
+  else if (d === 'ok') { if (typed.length === 5) { store.set('locBy', 'zip'); return useZip(typed); } }
   else if (typed.length < 5) typed += d;
   $('zipField').innerHTML = typed || '&nbsp;';
-  if (typed.length === 5) setTimeout(() => typed.length === 5 && useZip(typed), 350);
+  if (typed.length === 5) setTimeout(() => { if (typed.length === 5) { store.set('locBy', 'zip'); useZip(typed); } }, 350);
 };
-$('zip').onclick = e => { if (e.target.id === 'zip') { typed = ''; $('zip').classList.remove('on'); } };
+$('zip').onclick = e => { if (e.target.id === 'zip' || e.target.id === 'loc') { typed = ''; $('zip').classList.remove('on'); } };
 
 // long-press the pin for setup (hidden from the wordless home screen)
 let lp, longFired = false;
@@ -522,7 +529,7 @@ function openAbout() {
     <div class="homekeys">
       <div>${k.bird}<span><b>Tap a bird</b>Opens its card. The birds change as new sightings come in, about every 10 minutes.</span></div>
       <div>${ICON.wc}<span><b>Lower left: art style</b>Switches between watercolor and black-and-white anatomical engraving. In engraving style, each bird is labeled with its name.</span></div>
-      <div>${k.pin}<span><b>Lower right: location</b>Choose Austin, Walnut Creek or Dallas, or type a zip code.</span></div>
+      <div>${k.pin}<span><b>Lower right: location</b>Choose a family house, a city, or type a zip code. Whichever you tap last is used.</span></div>
       <div>${k.info}<span><b>Upper left: about</b>Opens this page.</span></div>
     </div>
     <p style="margin-top:14px">The branch follows the seasons on its own, from spring blossom to bare winter limbs, and the screen dims at night. Tap a dark screen to wake it for two minutes.</p>
