@@ -313,7 +313,7 @@ function renderCard(x) {
         : s ? `<span><b>${s.src === 'rep' ? 'Reported' : 'Last heard'}:</b> ${ago(s.last)}</span><span><b>Today:</b> ${s.count}</span>` : '<span>Seen earlier today</span>'}</div>
     <p class="prof">${sp.profile ? esc(sp.profile) : 'Profile not yet written.'}</p>
     ${ap[S.mode] ? '' : '<div class="draft">Silhouette shown until this bird’s plates are approved.' + (sp.profile ? ' Profile is a draft awaiting approval.' : '') + '</div>'}
-    <div class="cred">Data: ${S.source === 'demo' ? 'demo data (no live source connected)' : S.source === 'usual' ? 'birds usually here in ' + seasonNow() + ' (no live reports)' : esc(S.source)}${S.source.startsWith('eBird') ? ' · <a href="https://ebird.org" target="_blank" rel="noopener">eBird.org</a>' : S.source.startsWith('BirdWeather') ? ' · <a href="https://www.birdweather.com" target="_blank" rel="noopener">BirdWeather</a>' : ''}${au ? ' · Song: ' + esc(au.recordist) + ', <a href="https://xeno-canto.org/' + esc(au.xc.replace(/\D/g, '')) + '" target="_blank" rel="noopener">xeno-canto ' + esc(au.xc) + '</a>, ' + esc(au.license) : ''}</div>`;
+    <div class="cred">Data: ${S.source === 'demo' ? 'demo data (no live source connected)' : S.source === 'usual' ? 'birds usually here in ' + seasonNow() + ' (no live reports)' : esc(S.source)}${S.source.startsWith('eBird') ? ' · eBird.org' : S.source.startsWith('BirdWeather') ? ' · BirdWeather' : ''}${au ? ' · Song: ' + esc(au.recordist) + ', xeno-canto ' + esc(au.xc) + ', ' + esc(au.license) : ''}</div>`;
   const sh = $('sheet');
   if (sh) document.querySelectorAll('.dot').forEach(d => d.onclick = e => { e.stopPropagation(); sh.children[+d.dataset.i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); });
   $('cx').onclick = e => { e.stopPropagation(); closeCard(); };
@@ -491,11 +491,11 @@ function wireLeads() {   // place each note beside its numbered spot on the samp
 }
 // Credits and licenses: built from approved.json, so every song on the wall is credited here.
 const ccUrl = l => { const m = /^CC (BY(?:-[A-Z]{2})*) ([\d.]+)/.exec(l || ''); return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : ''; };
-const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const ext = (u, t) => esc(t);   // plain text only: no way to leave the app from the wall (chris 2026-12-21)
 function creditsHtml() {
   const rows = S.lib.filter(s => S.approved[s.id]?.audio).sort((a, b) => a.com.localeCompare(b.com)).map(s => {
     const a = S.approved[s.id].audio, n = String(a.xc).replace(/\D/g, ''), cu = ccUrl(a.license);
-    return `<tr><td>${esc(s.com)}</td><td>${esc(a.recordist)}</td><td>${ext('https://xeno-canto.org/' + n, a.xc)}</td><td>${cu ? ext(cu, a.license) : esc(a.license)}</td></tr>`;
+    return `<tr><td>${esc(s.com)}</td><td>${esc(a.recordist)}</td><td>${ext('https://xeno-canto.org/' + n, a.xc)}</td><td>${esc(a.license)}</td></tr>`;
   }).join('');
   return `<h3 id="credits">Credits and licenses</h3>
     <p class="crednote">Bird Friends is a personal, non-commercial project. Nothing here is sold, and no advertising or tracking is used.</p>
@@ -506,7 +506,7 @@ function creditsHtml() {
       <li>When neither has recent reports, the branch shows birds that are usually present at that location in the current season. Those are not live sightings.</li>
     </ul>
     <h4>Bird songs</h4>
-    <p class="crednote">Field recordings from ${ext('https://xeno-canto.org', 'xeno-canto')}, trimmed to five seconds. Each is used under the Creative Commons license shown; the trimmed clips are shared under the same terms.</p>
+    <p class="crednote">Field recordings from ${ext('https://xeno-canto.org', 'xeno-canto')}, trimmed to five seconds. Each is used under the Creative Commons license shown; the trimmed clips are shared under the same terms. Each recording can be found on xeno-canto.org by its XC number. License texts: ${[...new Set(S.lib.map(s => ccUrl(S.approved[s.id]?.audio?.license)).filter(Boolean))].map(u => esc(u.replace('https://', ''))).join(', ')}.</p>
     <table class="credtab"><thead><tr><th>Bird</th><th>Recordist</th><th>Recording</th><th>License</th></tr></thead><tbody>${rows}</tbody></table>
     <h4>Pictures and text</h4>
     <p class="crednote">Watercolor and engraving plates and the oak branches were made for this project with Google's Gemini image model and reviewed by hand. Bird profiles were written for this project.</p>`;
