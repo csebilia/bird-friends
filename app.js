@@ -372,7 +372,7 @@ function drawPad() {
   const pres = S.places.map(p => `<button class="pre ${p.zip === S.zip ? 'cur' : ''}" data-z="${p.zip}" style="grid-column:span ${S.places.length === 2 ? '1' : '1'}">${p.zip}</button>`).join('');
   $('pad').innerHTML = `<div id="zipField">${typed || '&nbsp;'}</div>${[1,2,3,4,5,6,7,8,9].map(n => `<button data-d="${n}">${n}</button>`).join('')}
     <button data-d="back" aria-label="Delete">&#x2039;</button><button data-d="0">0</button><button data-d="ok" aria-label="Done">&#x2713;</button>
-    <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px">${pres}</div>`;
+    <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(${S.places.length},1fr);gap:12px">${pres}</div>`;
 }
 function useZip(z) {
   if (!S.places.some(p => p.zip === z)) {   // offline ZCTA lookup for other zips comes later; unknown zips shake
@@ -522,7 +522,7 @@ function openAbout() {
     <div class="homekeys">
       <div>${k.bird}<span><b>Tap a bird</b>Opens its card. The birds change as new sightings come in, about every 10 minutes.</span></div>
       <div>${ICON.wc}<span><b>Lower left: art style</b>Switches between watercolor and black-and-white anatomical engraving. In engraving style, each bird is labeled with its name.</span></div>
-      <div>${k.pin}<span><b>Lower right: location</b>Choose Austin or Walnut Creek, or type a zip code.</span></div>
+      <div>${k.pin}<span><b>Lower right: location</b>Choose Austin, Walnut Creek or Dallas, or type a zip code.</span></div>
       <div>${k.info}<span><b>Upper left: about</b>Opens this page.</span></div>
     </div>
     <p style="margin-top:14px">The branch follows the seasons on its own, from spring blossom to bare winter limbs, and the screen dims at night. Tap a dark screen to wake it for two minutes.</p>
