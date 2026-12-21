@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex,nofollow">
+<title>Bird friends</title>
+<meta name="claude:search" content="A wall-hung bird display that shows the birds recently heard or reported near a zip code, drawn on cream paper or as black-and-white engravings. Birds perch on a painted oak branch that changes with the seasons; tap one to open its card with a short profile, male and female plates and its song. The home screen has no words, only a mode button and a map-pin button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--paper:#F5F2EB;--ink:#4A3527;--ochre:#C08A3E;--terra:#B5654A;--sage:#8A9A78;--soft:#8C7663;--sil:#B79C7E;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif;color-scheme:light}
+body.an{--paper:#F3F0E8;--ink:#2B2621;--sil:#2B2621;--soft:#6B6258}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 55%,#FFFFFF) 0%,var(--paper) 55%,color-mix(in srgb,var(--paper) 92%,#C9B48F) 100%);color:var(--ink);font:16px/1.5 var(--sans);transition:background 2s,color 2s;user-select:none;-webkit-user-select:none}
+#paper{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.35;mix-blend-mode:multiply}
+#stage{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:transform 60s linear}
+.bird{opacity:0;transition:opacity 2s}
+.bird.in{opacity:1}.bird.faded{opacity:.22}
+.sil{fill:var(--sil);transition:fill 2s}
+body.an .sil{fill:none;stroke:var(--ink);stroke-width:1.6}
+body.an .sil .hatch{display:block}
+.hatch{display:none;stroke:var(--ink);stroke-width:.6;opacity:.5}
+#scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+g.bird{cursor:pointer}
+#branch{filter:url(#mute)}
+body.an #branch{filter:url(#fine)}
+.callout{pointer-events:none}.callout line{stroke:var(--ink);stroke-width:1.8}.callout circle{fill:var(--ink)}
+.callout text{font:500 36px var(--serif);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round;letter-spacing:.01em}
+.halo{fill:url(#haloG);pointer-events:none}
+.hit{fill:transparent;pointer-events:all}
+.tapdot{fill:var(--paper);stroke:var(--ochre);stroke-width:2.2;opacity:.85}
+body.an .tapdot{stroke:var(--ink);opacity:.6}
+g.bird:active .tapdot{fill:var(--ochre)}
+.shade{fill:#3B2A1C;opacity:.22;filter:url(#soft)}body.an .shade{fill:#2B2621;opacity:.18}
+.ic{position:fixed;width:56px;height:56px;border:0;border-radius:50%;background:transparent;color:var(--ink);opacity:.55;display:grid;place-items:center;cursor:pointer;transition:opacity .4s;filter:drop-shadow(0 0 3px var(--paper)) drop-shadow(0 0 6px var(--paper))}
+.ic:active,.ic:focus-visible{opacity:1;outline:none}
+#infoBtn{left:calc(18px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top))}
+.ic svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#modeBtn{left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom))}
+#zipBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+#night{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 30s}
+.veil{position:fixed;inset:0;background:color-mix(in srgb,var(--paper) 70%,transparent);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.veil.on{display:flex;animation:fade .5s}
+.xbtn{position:sticky;top:0;float:right;margin:-14px -18px 0 12px;z-index:3;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:.75}
+.xbtn svg{width:34px;height:34px;fill:color-mix(in srgb,var(--paper) 85%,#fff);stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.xbtn:active,.xbtn:focus-visible{opacity:1;outline:none}
+#card .plate{cursor:zoom-in}
+#zoom{position:fixed;inset:0;z-index:20;display:none;background:var(--paper);touch-action:none;overflow:hidden}
+#zoom.on{display:block;animation:fade .3s}
+#zin{position:absolute;inset:0;display:grid;place-items:center;padding:24px;transform-origin:50% 50%}
+#zin>svg,#zin>img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+#zin.bare .labels2{display:none}
+#zoom .xbtn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));margin:0;float:none}
+@keyframes fade{from{opacity:0}}
+/* ---------- About page ---------- */
+.v-wc{--paper:#F5F2EB;--ink:#4A3527;--soft:#8C7663}
+.v-an{--paper:#F3F0E8;--ink:#2B2621;--soft:#6B6258}
+#about{z-index:15;align-items:flex-start;overflow:auto;padding:0;background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+.aboutpg{position:relative;width:min(1080px,100%);margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 28px calc(40px + env(safe-area-inset-bottom));color:var(--ink)}
+.aboutpg>.xbtn{position:sticky;top:calc(10px + env(safe-area-inset-top));margin:0 -8px 0 12px}
+.aboutpg h1{font:600 clamp(40px,6vw,64px)/1 var(--serif);margin:0 0 6px}
+.aboutpg .by{font:italic 500 21px var(--serif);color:var(--soft);margin:0 0 18px}
+.aboutpg h3{font:600 30px/1.1 var(--serif);margin:38px 0 6px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.aboutpg p{font:500 20px/1.5 var(--serif);max-width:64ch;margin:6px 0}
+.aboutpg .lede{font-size:22px}
+.homekeys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 28px;margin:14px 0 0}
+.homekeys div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;font:500 18px/1.4 var(--serif)}
+.homekeys svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.homekeys b{display:block;font:600 15px var(--sans);letter-spacing:.02em}
+.demo{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 64px;margin:16px 0 0}
+.demo .card{align-self:start;width:100%;max-height:none;overflow:visible;padding:22px 24px 14px;pointer-events:none}
+.demo .card .xbtn{position:absolute;top:8px;right:8px;margin:0;float:none}
+.demo .card h2{font-size:34px}
+.demo .card .prof{font-size:17px}
+.demo .sheet{overflow:hidden}
+.notes{position:relative;list-style:none;margin:0;padding:0}
+.notes li{position:absolute;left:0;right:0;font:500 17px/1.35 var(--serif);padding-left:34px}
+.notes li b{display:block;font:600 14px var(--sans);letter-spacing:.02em}
+.num{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 12px/22px var(--sans);text-align:center}
+.notes .num{left:0;top:1px}
+.demo .card .num{z-index:4;left:-11px;top:-11px;box-shadow:0 0 0 2px var(--paper)}
+.leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.leads line{stroke:var(--ink);stroke-width:1.2}.leads circle{fill:var(--ink)}
+.thanks{text-align:center;margin:46px auto 0;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.thanks p{margin:4px auto;font-size:24px}
+.thanks a{color:inherit}
+.aboutpg h4{font:600 19px var(--serif);margin:22px 0 6px}
+.credlist{margin:6px 0;padding-left:22px}.credlist li{margin:4px 0}
+.aboutpg #credits ~ * a{color:inherit}
+.credtab{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.credtab th,.credtab td{text-align:left;padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.credtab th{font-weight:600}
+@media (max-width:760px){
+  .demo{grid-template-columns:1fr}
+  .notes{margin-top:14px}
+  .notes li{position:static;margin:0 0 12px}
+  .leads{display:none}
+}
+
+.card{position:relative;background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:0 20px 60px #3a28181f;border-radius:6px;width:min(920px,100%);max-height:100%;overflow:auto;padding:28px 32px 20px}
+.card h2{font:600 clamp(30px,4.5vw,46px)/1.05 var(--serif);margin:0}
+.sci{font:italic 500 20px var(--serif);color:var(--soft);margin:2px 0 14px}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:18px;margin:6px 0 10px;position:relative}
+.plate{text-align:center;font:500 13px var(--sans);color:var(--soft)}
+.plate .fig{position:relative}
+.plate svg,.plate img{width:100%;height:auto;display:block}
+.labels{position:absolute;top:0;left:-35%;width:170%!important;height:auto;aspect-ratio:340/160;overflow:visible}
+.plates.lab .fig{margin:0 25%}
+.labels line{stroke:var(--ink);stroke-width:.5}
+.labels text{font:500 7px var(--serif);fill:var(--ink)}
+.labels circle{fill:var(--ink)}
+.labels text.uniq{font-style:italic;font-weight:600}
+.sheet{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:6px 0 4px;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet .plate{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.lp{width:100%;height:auto;display:block}
+.lp image{mix-blend-mode:multiply}
+.labels2 line{stroke:var(--ink);stroke-width:1.6}.labels2 circle{fill:var(--ink)}
+.labels2 text{font:500 34px var(--serif);fill:var(--ink)}.labels2 text.uniq{font-style:italic;font-weight:600}
+.sheet.bare .labels2{display:none}
+.dots{display:flex;justify-content:center;gap:4px}
+.dot{width:44px;height:28px;border:0;background:none;cursor:pointer;position:relative}
+.dot::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--soft);opacity:.5}
+.plate img{mix-blend-mode:multiply}
+.row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:10px 0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.facts b{font-weight:500}
+.prof{font:500 19px/1.45 var(--serif);max-width:62ch;margin:6px 0 8px}
+.pill{border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:transparent;color:var(--ink);border-radius:999px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;font:500 15px var(--sans);cursor:pointer}
+.pill[disabled]{opacity:.4;cursor:default}
+.pill svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.cred{font-size:13px;color:var(--soft);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:8px;margin-top:10px}
+.draft{font-size:13px;color:var(--terra)}
+#pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;justify-content:center}
+#zipField{grid-column:1/-1;text-align:center;font:600 44px/1 var(--serif);letter-spacing:.18em;min-height:60px;border-bottom:1px solid var(--soft);margin-bottom:8px}
+#zipField.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#pad button{height:76px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:var(--ink);font:500 28px var(--serif);cursor:pointer}
+#pad .pre{border-radius:999px;font:500 18px var(--sans);letter-spacing:.06em;height:52px}
+#pad .pre.cur{background:color-mix(in srgb,var(--ochre) 22%,transparent)}
+#setup .card{width:min(560px,100%)}
+#setup label{display:block;margin:12px 0 4px;font-weight:500}
+#setup input{width:100%;font:16px var(--sans);padding:10px 12px;border-radius:6px;border:1px solid var(--soft);background:transparent;color:var(--ink)}
+#status{font-size:14px;color:var(--soft);white-space:pre-wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg id="paper" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .22 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+
+<main id="stage">
+  <svg id="scene" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="false">
+    <defs><radialGradient id="haloG"><stop offset="0" style="stop-color:var(--paper);stop-opacity:.9"/><stop offset=".55" style="stop-color:var(--paper);stop-opacity:.7"/><stop offset="1" style="stop-color:var(--paper);stop-opacity:0"/></radialGradient>
+    <filter id="mute" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".8"/><feComponentTransfer><feFuncR type="linear" slope=".83" intercept=".14"/><feFuncG type="linear" slope=".83" intercept=".14"/><feFuncB type="linear" slope=".83" intercept=".13"/></feComponentTransfer></filter>
+    <filter id="fine" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".58" intercept=".42"/><feFuncG type="linear" slope=".58" intercept=".42"/><feFuncB type="linear" slope=".58" intercept=".42"/></feComponentTransfer></filter>
+    <filter id="soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <g id="tree"><image id="branch" x="0" y="17" width="1440" height="966" preserveAspectRatio="none"/></g><g id="flock"></g>
+  </svg>
+</main>
+
+<button class="ic" id="infoBtn" aria-label="About this app"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
+<button class="ic" id="modeBtn" aria-label="Switch art mode"></button>
+<button class="ic" id="zipBtn" aria-label="Set location"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
+
+<div class="veil" id="detail" role="dialog" aria-modal="true" aria-label="Bird details"><div class="card" id="card"></div></div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Plate, enlarged"><div id="zin"></div><button class="xbtn" id="zx" aria-label="Back to the bird card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></button></div>
+
+<div class="veil" id="about" role="dialog" aria-modal="true" aria-label="About Bird Friends"><div class="aboutpg" id="aboutpg"></div></div>
+
+<div class="veil" id="zip" role="dialog" aria-modal="true" aria-label="Location">
+  <div id="pad"></div>
+</div>
+
+<div class="veil" id="setup" role="dialog" aria-modal="true" aria-label="Setup">
+  <form class="card" id="setupForm">
+    <h2>Setup</h2>
+    <p id="status"></p>
+    <label for="ebKey">eBird API key (optional)</label>
+    <input id="ebKey" autocomplete="off" spellcheck="false" placeholder="Paste key; stays on this device">
+    <p style="margin:4px 0 0;font-size:14px">Without a key the app uses BirdWeather stations, then the birds usually here this season. Get a free key at ebird.org/api/keygen. It is saved only on this device.</p>
+    <label for="look">Look-back window, hours</label>
+    <input id="look" type="number" min="1" max="24" inputmode="numeric">
+    <label for="thr">Confidence threshold</label>
+    <input id="thr" type="number" min="0.1" max="0.99" step="0.05" inputmode="decimal">
+    <div class="row"><button class="pill" type="submit">Save</button><button class="pill" type="button" id="setupClose">Close</button><label style="margin:0"><input type="checkbox" id="demo" style="width:auto"> Demo data</label></div>
+  </form>
+</div>
+
+<div id="night"></div>
+<script src="app.js"></script>
+</body>
+</html>

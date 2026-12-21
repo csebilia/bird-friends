@@ -1,0 +1,384 @@
+{
+ "note": "Phase 1 library: 30 species chosen 2026-12-20 (common at both Austin and Walnut Creek first). Status values to check against eBird bar charts.",
+ "places": [
+  {
+   "id": "aus",
+   "zip": "78757",
+   "name": "Austin, TX",
+   "lat": 30.3516,
+   "lon": -97.7317
+  },
+  {
+   "id": "wc",
+   "zip": "94595",
+   "name": "Rossmoor, Walnut Creek, CA",
+   "lat": 37.8759,
+   "lon": -122.0699
+  }
+ ],
+ "species": [
+  {
+   "id": "bewwre",
+   "com": "Bewick's Wren",
+   "sci": "Thryomanes bewickii",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A small, slim brown wren with a long white eyebrow and a long tail it flicks side to side, tipped with white spots. It creeps through brush and fences hunting insects. Males sing a varied, buzzy song that recalls a Song Sparrow.",
+   "marks": [
+    "Long white eyebrow",
+    "Long side-flicked tail",
+    "White-spotted tail tips"
+   ]
+  },
+  {
+   "id": "moudov",
+   "com": "Mourning Dove",
+   "sci": "Zenaida macroura",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A slim, soft brown dove with a small head, black wing spots and a long pointed tail edged in white. Its low, mournful coo-OO-oo-oo-oo carries far on still mornings. Pairs feed on seeds on the ground and burst into flight with a whistling wing sound."
+  },
+  {
+   "id": "houfin",
+   "com": "House Finch",
+   "sci": "Haemorhous mexicanus",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "A small finch with a stubby bill; males wear a rosy red head and breast, females are plain streaky brown. Flocks chatter at feeders and on wires, and males sing a long, jumbled warble. Originally a western bird, it now lives in towns across the country."
+  },
+  {
+   "id": "lesgol",
+   "com": "Lesser Goldfinch",
+   "sci": "Spinus psaltria",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "A tiny goldfinch, bright yellow below, with a black cap and flashing white wing patches on the male. It travels in small, twittering flocks and loves sunflower and thistle seed. Females are olive and yellow with no cap."
+  },
+  {
+   "id": "amecro",
+   "com": "American Crow",
+   "sci": "Corvus brachyrhynchos",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A big, all-black bird with a strong straight bill and a square-tipped tail. Crows are clever and social, gathering in family groups and large winter roosts. Their familiar caw is one of the loudest sounds in a neighborhood."
+  },
+  {
+   "id": "eurcol",
+   "com": "Eurasian Collared-Dove",
+   "sci": "Streptopelia decaocto",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A pale, sandy gray dove with a thin black collar on the back of its neck. Introduced to the Bahamas in the 1970s, it spread across North America within a few decades. Its three-note coo-COO-cuk repeats from rooftops and wires."
+  },
+  {
+   "id": "houspa",
+   "com": "House Sparrow",
+   "sci": "Passer domesticus",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "A chunky sparrow that lives almost wherever people do. Males have a gray crown, chestnut nape and black bib; females are plain buff-brown with a pale stripe behind the eye. Noisy groups chirp from hedges, eaves and parking lots."
+  },
+  {
+   "id": "eursta",
+   "com": "European Starling",
+   "sci": "Sturnus vulgaris",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A stocky, short-tailed bird with glossy black feathers that flash green and purple, and a yellow bill in spring. Starlings mimic other birds and even car alarms. Huge flocks move like smoke over fields in winter."
+  },
+  {
+   "id": "rethaw",
+   "com": "Red-tailed Hawk",
+   "sci": "Buteo jamaicensis",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "The most common large hawk in North America, often seen perched on poles above highways. Adults show a brick-red tail and a band of dark streaks across a pale belly. Its hoarse, descending scream is the hawk call used in movies."
+  },
+  {
+   "id": "yerwar",
+   "com": "Yellow-rumped Warbler",
+   "sci": "Setophaga coronata",
+   "st": {
+    "aus": "Winter",
+    "wc": "Winter"
+   },
+   "alike": false,
+   "profile": "A small warbler with a bright yellow rump patch that shows as it flies off. It arrives in fall and stays through winter, eating berries and insects. Its sharp check call is a common winter sound in both locations."
+  },
+  {
+   "id": "ruckin",
+   "com": "Ruby-crowned Kinglet",
+   "sci": "Corthylio calendula",
+   "st": {
+    "aus": "Winter",
+    "wc": "Winter"
+   },
+   "alike": false,
+   "profile": "A tiny, restless olive bird with a bold white eye-ring and wing bar, constantly flicking its wings. Males hide a red crown patch that they raise when excited. A winter visitor, it often joins mixed flocks moving through trees."
+  },
+  {
+   "id": "cedwax",
+   "com": "Cedar Waxwing",
+   "sci": "Bombycilla cedrorum",
+   "st": {
+    "aus": "Winter",
+    "wc": "Winter"
+   },
+   "alike": true,
+   "crest": true,
+   "profile": "A sleek, crested bird with a black mask, yellow tail tip and small red waxy tips on its wings. Flocks arrive in winter to strip berry trees, passing fruit from bird to bird. Its call is a thin, high whistle."
+  },
+  {
+   "id": "normoc",
+   "com": "Northern Mockingbird",
+   "sci": "Mimus polyglottos",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A slim gray bird with flashing white wing patches and a long tail. Mockingbirds copy dozens of other birds' songs and sing day and night in spring. They boldly defend their territory, even from cats and people. It is the state bird of Texas."
+  },
+  {
+   "id": "amerob",
+   "com": "American Robin",
+   "sci": "Turdus migratorius",
+   "st": {
+    "aus": "Winter",
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "A thrush with a gray-brown back and a warm orange breast, often seen running and pausing on lawns. In winter, flocks gather to feed on berries. Its caroling song is one of the first sounds at dawn."
+  },
+  {
+   "id": "norfli",
+   "com": "Northern Flicker",
+   "sci": "Colaptes auratus",
+   "st": {
+    "aus": "Winter",
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "A large brown woodpecker with a black bib, spotted belly and white rump. Western birds flash salmon-red under the wings; males have a red mustache. It often feeds on the ground, digging for ants."
+  },
+  {
+   "id": "herthr",
+   "com": "Hermit Thrush",
+   "sci": "Catharus guttatus",
+   "st": {
+    "aus": "Winter",
+    "wc": "Winter"
+   },
+   "alike": true,
+   "profile": "A shy brown thrush with a reddish tail that it slowly raises and lowers. It winters in both locations, foraging quietly under shrubs. Its flute-like song is among the most beautiful of any North American bird."
+  },
+  {
+   "id": "rewbla",
+   "com": "Red-winged Blackbird",
+   "sci": "Agelaius phoeniceus",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "Males are glossy black with bright red and yellow shoulder patches; females are streaky brown. They gather in marshes and fields and sing a gurgling conk-la-ree. In winter, huge mixed flocks forage together."
+  },
+  {
+   "id": "whcspa",
+   "com": "White-crowned Sparrow",
+   "sci": "Zonotrichia leucophrys",
+   "st": {
+    "aus": "Winter",
+    "wc": "Winter"
+   },
+   "alike": true,
+   "profile": "A large sparrow with a bold black-and-white striped crown and a gray face. It arrives in fall and scratches for seeds under shrubs through winter. Its song is a clear whistle followed by buzzy notes."
+  },
+  {
+   "id": "turvul",
+   "com": "Turkey Vulture",
+   "sci": "Cathartes aura",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A large dark vulture with a small, bare red head, soaring on wings held in a shallow V. It finds food by smell, which is rare among birds. Groups roost together on towers and dead trees."
+  },
+  {
+   "id": "coohaw",
+   "com": "Cooper's Hawk",
+   "sci": "Accipiter cooperii",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A crow-sized hawk with a long rounded tail, blue-gray back and rusty barred breast. It hunts birds with fast dashes through trees and around houses. Females are noticeably larger than males."
+  },
+  {
+   "id": "dowwoo",
+   "com": "Downy Woodpecker",
+   "sci": "Dryobates pubescens",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "The smallest woodpecker in North America, black and white with a short bill. Males have a small red patch on the back of the head. It often visits suet feeders and taps on small branches and weed stems."
+  },
+  {
+   "id": "norcar",
+   "com": "Northern Cardinal",
+   "sci": "Cardinalis cardinalis",
+   "st": {
+    "aus": "Resident"
+   },
+   "alike": false,
+   "crest": true,
+   "profile": "A stocky songbird with a pointed crest and a thick, cone-shaped red bill. Males are red all over with a black face; females are warm tan with red edges on the wings, crest and tail. Pairs stay together year-round and sing clear, whistled phrases such as cheer-cheer-cheer and birdie-birdie-birdie, often from a high, exposed perch.",
+   "marks": [
+    "Crest",
+    "Red conical bill",
+    "Black face mask"
+   ]
+  },
+  {
+   "id": "whwdov",
+   "com": "White-winged Dove",
+   "sci": "Zenaida asiatica",
+   "st": {
+    "aus": "Resident"
+   },
+   "alike": true,
+   "profile": "A brown-gray dove with a bright white stripe along the wing and blue skin around a red-orange eye. Its hooting call sounds like who cooks for you. Once a bird of South Texas, it is now common in Austin all year."
+  },
+  {
+   "id": "carwre",
+   "com": "Carolina Wren",
+   "sci": "Thryothorus ludovicianus",
+   "st": {
+    "aus": "Resident"
+   },
+   "alike": true,
+   "profile": "A round, rich brown wren with a bold white eyebrow and a cocked tail. Its loud teakettle-teakettle song seems far too big for its size. Pairs stay together year-round and nest in odd places such as flowerpots and mailboxes."
+  },
+  {
+   "id": "grtgra",
+   "com": "Great-tailed Grackle",
+   "sci": "Quiscalus mexicanus",
+   "st": {
+    "aus": "Resident"
+   },
+   "alike": false,
+   "profile": "Males are large, glossy purple-black birds with a long, keel-shaped tail; females are smaller and brown. They gather noisily in parking lots and trees. Their calls include whistles, clacks and rising squeals."
+  },
+  {
+   "id": "blujay",
+   "com": "Blue Jay",
+   "sci": "Cyanocitta cristata",
+   "st": {
+    "aus": "Resident"
+   },
+   "alike": true,
+   "crest": true,
+   "profile": "A crested blue bird with a black necklace and white face. Blue Jays are loud and clever, imitating hawk calls and caching acorns for winter. Its blue color comes from feather structure, not pigment."
+  },
+  {
+   "id": "cowscj1",
+   "com": "California Scrub-Jay",
+   "sci": "Aphelocoma californica",
+   "st": {
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A long-tailed, crestless jay, bright blue above with a gray-brown back and a pale throat edged by a blue necklace. Bold and noisy, it gives a harsh, rising shreep call. Each fall it buries thousands of acorns and remembers where many of them are.",
+   "marks": [
+    "Blue necklace",
+    "Gray-brown back patch",
+    "White eyebrow"
+   ]
+  },
+  {
+   "id": "caltow",
+   "com": "California Towhee",
+   "sci": "Melozone crissalis",
+   "st": {
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A plain brown bird with a rusty undertail, often seen hopping and scratching under shrubs. Pairs stay together all year and call to each other with a sharp chink. It is one of the most common backyard birds in the Bay Area."
+  },
+  {
+   "id": "annhum",
+   "com": "Anna's Hummingbird",
+   "sci": "Calypte anna",
+   "st": {
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "A hummingbird that stays all year. Males flash an iridescent rose-pink head and throat, and climb high before diving with a loud chirp. Females are green and gray with a small rose spot on the throat."
+  },
+  {
+   "id": "blkpho",
+   "com": "Black Phoebe",
+   "sci": "Sayornis nigricans",
+   "st": {
+    "wc": "Resident"
+   },
+   "alike": true,
+   "profile": "A small flycatcher, sooty black with a crisp white belly. It perches low near water or lawns, wagging its tail, then sallies out to catch insects. It builds its mud nest under eaves and bridges."
+  },
+  {
+   "id": "wiltur",
+   "com": "Rio Grande Wild Turkey",
+   "sci": "Meleagris gallopavo intermedia",
+   "st": {
+    "aus": "Resident",
+    "wc": "Resident"
+   },
+   "alike": false,
+   "profile": "North America's largest gamebird. The Rio Grande subspecies is native to Texas and was introduced to California, where flocks now roam the East Bay hills. Males gobble and fan their tails in spring; at night turkeys fly up to roost in oaks."
+  }
+ ],
+ "parts": [
+  "Crown",
+  "Nape",
+  "Mantle",
+  "Wing bars",
+  "Primaries",
+  "Rump",
+  "Tail",
+  "Breast",
+  "Belly",
+  "Bill",
+  "Eye-ring"
+ ]
+}
