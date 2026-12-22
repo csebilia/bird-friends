@@ -313,6 +313,7 @@ function renderCard(x) {
         : s ? `<span><b>${s.src === 'rep' ? 'Reported' : 'Last heard'}:</b> ${ago(s.last)}</span><span><b>Today:</b> ${s.count}</span>` : '<span>Seen earlier today</span>'}</div>
     <p class="prof">${sp.profile ? esc(sp.profile) : 'Profile not yet written.'}</p>
     ${ap[S.mode] ? '' : '<div class="draft">Silhouette shown until this bird’s plates are approved.' + (sp.profile ? ' Profile is a draft awaiting approval.' : '') + '</div>'}
+    <button class="cmode" id="cm" aria-label="${S.mode === 'wc' ? 'Show black-and-white engraving' : 'Show watercolor'}">${ICON[S.mode === 'wc' ? 'an' : 'wc']}</button>
     <div class="cred">Data: ${S.source === 'demo' ? 'demo data (no live source connected)' : S.source === 'usual' ? 'birds usually here in ' + seasonNow() + ' (no live reports)' : esc(S.source)}${S.source.startsWith('eBird') ? ' · eBird.org' : S.source.startsWith('BirdWeather') ? ' · BirdWeather' : ''}${au ? ' · Song: ' + esc(au.recordist) + ', xeno-canto ' + esc(au.xc) + ', ' + esc(au.license) : ''}</div>`;
   const sh = $('sheet');
   if (sh) document.querySelectorAll('.dot').forEach(d => d.onclick = e => { e.stopPropagation(); sh.children[+d.dataset.i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); });
@@ -321,6 +322,7 @@ function renderCard(x) {
     const art = f.querySelector('svg.lp, .fig img, .fig svg'); if (!art) return;
     e.stopPropagation(); openZoom(art.cloneNode(true), $('sheet')?.classList.contains('bare'));
   });
+  $('cm').onclick = e => { e.stopPropagation(); page = 1; setMode(S.mode === 'wc' ? 'an' : 'wc'); renderCard(x); $('card').scrollTop = 0; clearTimeout(closeT); closeT = setTimeout(closeCard, 60000); };   // same bird, other art style
   const pg = $('pg'); if (pg) pg.onclick = e => { e.stopPropagation(); page = page === 1 ? 2 : 1; renderCard(x); };
   const sb = $('song');
   if (au) sb.onclick = e => {

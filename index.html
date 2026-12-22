@@ -139,6 +139,9 @@ g.bird:active .tapdot{fill:var(--ochre)}
 .pill{border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:transparent;color:var(--ink);border-radius:999px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;font:500 15px var(--sans);cursor:pointer}
 .pill[disabled]{opacity:.4;cursor:default}
 .pill svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.cmode{position:sticky;bottom:0;float:left;margin:8px 10px -4px -12px;z-index:3;width:52px;height:52px;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:.6;filter:drop-shadow(0 0 3px var(--paper)) drop-shadow(0 0 6px var(--paper))}
+.cmode svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.cmode:active,.cmode:focus-visible{opacity:1;outline:none}
 .cred{font-size:13px;color:var(--soft);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:8px;margin-top:10px}
 .draft{font-size:13px;color:var(--terra)}
 #zip{overflow:auto;align-items:flex-start;padding:calc(36px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom))}
