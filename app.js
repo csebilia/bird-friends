@@ -377,7 +377,7 @@ function drawPad() {
   const pres = S.places.map(p => `<button class="pre ${cur('zip')(p)}" data-z="${p.zip}" style="grid-column:span ${S.places.length === 2 ? '1' : '1'}">${p.zip}</button>`).join('');
   $('pad').innerHTML = `<div id="zipField">${typed || '&nbsp;'}</div>${[1,2,3,4,5,6,7,8,9].map(n => `<button data-d="${n}">${n}</button>`).join('')}
     <button data-d="back" aria-label="Delete">&#x2039;</button><button data-d="0">0</button><button data-d="ok" aria-label="Done">&#x2713;</button>
-    <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(${S.places.length},1fr);gap:12px">${pres}</div>`;
+    <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(${S.places.length > 3 ? 2 : S.places.length},1fr);gap:12px">${pres}</div>`;
 }
 function useZip(z) {
   if (!S.places.some(p => p.zip === z)) {   // offline ZCTA lookup for other zips comes later; unknown zips shake
