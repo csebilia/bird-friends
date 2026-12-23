@@ -36,6 +36,15 @@
    "lon": -73.3665,
    "house": "Silas and Penny's House",
    "city": "Bridgewater"
+  },
+  {
+   "id": "wes",
+   "zip": "01886",
+   "name": "Westford, MA",
+   "lat": 42.5793,
+   "lon": -71.4378,
+   "house": "Rose and Ellie's House",
+   "city": "Westford"
   }
  ],
  "species": [
@@ -63,7 +72,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A slim, soft brown dove with a small head, black wing spots and a long pointed tail edged in white. Its low, mournful coo-OO-oo-oo-oo carries far on still mornings. Pairs feed on seeds on the ground and burst into flight with a whistling wing sound."
@@ -76,7 +86,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": false,
    "profile": "A small finch with a stubby bill; males wear a rosy red head and breast, females are plain streaky brown. Flocks chatter at feeders and on wires, and males sing a long, jumbled warble. Originally a western bird, it now lives in towns across the country."
@@ -100,7 +111,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A big, all-black bird with a strong straight bill and a square-tipped tail. Crows are clever and social, gathering in family groups and large winter roosts. Their familiar caw is one of the loudest sounds in a neighborhood."
@@ -125,7 +137,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": false,
    "profile": "A chunky sparrow that lives almost wherever people do. Males have a gray crown, chestnut nape and black bib; females are plain buff-brown with a pale stripe behind the eye. Noisy groups chirp from hedges, eaves and parking lots."
@@ -138,7 +151,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A stocky, short-tailed bird with glossy black feathers that flash green and purple, and a yellow bill in spring. Starlings mimic other birds and even car alarms. Huge flocks move like smoke over fields in winter."
@@ -151,7 +165,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "The most common large hawk in North America, often seen perched on poles above highways. Adults show a brick-red tail and a band of dark streaks across a pale belly. Its hoarse, descending scream is the hawk call used in movies."
@@ -164,7 +179,8 @@
     "aus": "Winter",
     "wc": "Winter",
     "dal": "Winter",
-    "bri": "Migrant"
+    "bri": "Migrant",
+    "wes": "Migrant"
    },
    "alike": false,
    "profile": "A small warbler with a bright yellow rump patch that shows as it flies off. It arrives in fall and stays through winter, eating berries and insects. Its sharp check call is a common winter sound in both locations."
@@ -177,7 +193,8 @@
     "aus": "Winter",
     "wc": "Winter",
     "dal": "Winter",
-    "bri": "Migrant"
+    "bri": "Migrant",
+    "wes": "Migrant"
    },
    "alike": false,
    "profile": "A tiny, restless olive bird with a bold white eye-ring and wing bar, constantly flicking its wings. Males hide a red crown patch that they raise when excited. A winter visitor, it often joins mixed flocks moving through trees."
@@ -190,7 +207,8 @@
     "aus": "Winter",
     "wc": "Winter",
     "dal": "Winter",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "crest": true,
@@ -204,7 +222,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A slim gray bird with flashing white wing patches and a long tail. Mockingbirds copy dozens of other birds' songs and sing day and night in spring. They boldly defend their territory, even from cats and people. It is the state bird of Texas."
@@ -217,7 +236,8 @@
     "aus": "Winter",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": false,
    "profile": "A thrush with a gray-brown back and a warm orange breast, often seen running and pausing on lawns. In winter, flocks gather to feed on berries. Its caroling song is one of the first sounds at dawn."
@@ -230,7 +250,8 @@
     "aus": "Winter",
     "wc": "Resident",
     "dal": "Winter",
-    "bri": "Summer"
+    "bri": "Summer",
+    "wes": "Summer"
    },
    "alike": false,
    "profile": "A large brown woodpecker with a black bib, spotted belly and white rump. Western birds flash salmon-red under the wings; males have a red mustache. It often feeds on the ground, digging for ants."
@@ -243,7 +264,8 @@
     "aus": "Winter",
     "wc": "Winter",
     "dal": "Winter",
-    "bri": "Summer"
+    "bri": "Summer",
+    "wes": "Summer"
    },
    "alike": true,
    "profile": "A shy brown thrush with a reddish tail that it slowly raises and lowers. It winters in both locations, foraging quietly under shrubs. Its flute-like song is among the most beautiful of any North American bird."
@@ -256,7 +278,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Summer"
+    "bri": "Summer",
+    "wes": "Summer"
    },
    "alike": false,
    "profile": "Males are glossy black with bright red and yellow shoulder patches; females are streaky brown. They gather in marshes and fields and sing a gurgling conk-la-ree. In winter, huge mixed flocks forage together."
@@ -269,7 +292,8 @@
     "aus": "Winter",
     "wc": "Winter",
     "dal": "Winter",
-    "bri": "Migrant"
+    "bri": "Migrant",
+    "wes": "Migrant"
    },
    "alike": true,
    "profile": "A large sparrow with a bold black-and-white striped crown and a gray face. It arrives in fall and scratches for seeds under shrubs through winter. Its song is a clear whistle followed by buzzy notes."
@@ -282,7 +306,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A large dark vulture with a small, bare red head, soaring on wings held in a shallow V. It finds food by smell, which is rare among birds. Groups roost together on towers and dead trees."
@@ -295,7 +320,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A crow-sized hawk with a long rounded tail, blue-gray back and rusty barred breast. It hunts birds with fast dashes through trees and around houses. Females are noticeably larger than males."
@@ -308,7 +334,8 @@
     "aus": "Resident",
     "wc": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": false,
    "profile": "The smallest woodpecker in North America, black and white with a short bill. Males have a small red patch on the back of the head. It often visits suet feeders and taps on small branches and weed stems."
@@ -320,7 +347,8 @@
    "st": {
     "aus": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": false,
    "crest": true,
@@ -349,7 +377,8 @@
    "st": {
     "aus": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A round, rich brown wren with a bold white eyebrow and a cocked tail. Its loud teakettle-teakettle song seems far too big for its size. Pairs stay together year-round and nest in odd places such as flowerpots and mailboxes."
@@ -372,7 +401,8 @@
    "st": {
     "aus": "Resident",
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "crest": true,
@@ -450,7 +480,8 @@
    "sci": "Ardea herodias",
    "st": {
     "dal": "Resident",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "The largest heron in North America. It stands still in the shallows of White Rock Lake, then strikes fish with its dagger bill. In flight it folds its neck into an S and trails its long legs."
@@ -461,7 +492,8 @@
    "sci": "Ardea alba",
    "st": {
     "dal": "Resident",
-    "bri": "Summer"
+    "bri": "Summer",
+    "wes": "Summer"
    },
    "alike": true,
    "profile": "A tall, all-white heron with a yellow bill and black legs. Its lacy breeding plumes were once so prized for hats that it nearly disappeared; protecting it helped start the bird-conservation movement."
@@ -482,7 +514,8 @@
    "sci": "Nannopterum auritum",
    "st": {
     "dal": "Winter",
-    "bri": "Summer"
+    "bri": "Summer",
+    "wes": "Summer"
    },
    "alike": true,
    "profile": "A dark diving bird that winters on White Rock Lake in big flocks. It swims low in the water, dives for fish, then perches with its wings spread out to dry, because its feathers soak up water."
@@ -493,7 +526,8 @@
    "sci": "Megaceryle alcyon",
    "st": {
     "dal": "Winter",
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": false,
    "profile": "A big-headed blue bird that rattles loudly as it flies along the shoreline. It hovers or watches from a perch over water, then plunges headfirst for small fish. Females wear a rusty belly band the males lack."
@@ -503,7 +537,8 @@
    "com": "Black-capped Chickadee",
    "sci": "Poecile atricapillus",
    "st": {
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A tiny, fearless bird of New England woods and feeders, named for its chick-a-dee-dee-dee call. More dees mean more danger. In winter it hides seeds in bark and remembers thousands of hiding places."
@@ -514,7 +549,8 @@
    "sci": "Baeolophus bicolor",
    "st": {
     "bri": "Resident",
-    "dal": "Resident"
+    "dal": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "A gray, crested little bird with big dark eyes and a loud peter-peter-peter whistle. It travels with chickadees in winter and often lines its nest with hair pulled from sleeping animals."
@@ -524,7 +560,8 @@
    "com": "White-breasted Nuthatch",
    "sci": "Sitta carolinensis",
    "st": {
-    "bri": "Resident"
+    "bri": "Resident",
+    "wes": "Resident"
    },
    "alike": true,
    "profile": "The upside-down bird: it creeps head-first down tree trunks, probing bark for insects. It wedges seeds into cracks and hammers them open, which gave nuthatches their name. Listen for a nasal yank-yank."
@@ -535,7 +572,8 @@
    "sci": "Junco hyemalis",
    "st": {
     "bri": "Winter",
-    "dal": "Winter"
+    "dal": "Winter",
+    "wes": "Winter"
    },
    "alike": false,
    "profile": "Often called the snowbird because it arrives at New England feeders with the first cold weather. Look for white outer tail feathers flashing as it flies up from the ground. A few reach central Texas in winter."
@@ -547,7 +585,8 @@
    "st": {
     "bri": "Resident",
     "aus": "Resident",
-    "dal": "Resident"
+    "dal": "Resident",
+    "wes": "Resident"
    },
    "alike": false,
    "profile": "A small thrush the color of sky and earth, found in open fields from Connecticut to Texas. It nests in tree holes and nest boxes, and drops from a low perch to catch insects in the grass."
@@ -559,10 +598,90 @@
    "st": {
     "bri": "Resident",
     "aus": "Resident",
-    "dal": "Resident"
+    "dal": "Resident",
+    "wes": "Resident"
    },
    "alike": false,
    "profile": "A noisy, zebra-backed woodpecker found in both Connecticut and Austin. Despite its name, its red belly is a faint blush you rarely see; the bright red is on its head. It calls a rolling kwirr."
+  },
+  {
+   "id": "amegfi",
+   "com": "American Goldfinch",
+   "sci": "Spinus tristis",
+   "st": {
+    "wes": "Resident",
+    "bri": "Resident",
+    "aus": "Winter",
+    "dal": "Winter",
+    "wc": "Winter"
+   },
+   "alike": false,
+   "profile": "A bright yellow finch of fields and feeders. Males turn lemon-yellow in spring and a dull olive in winter. It flies in a bouncing roller-coaster path, calling po-ta-to-chip at each rise."
+  },
+  {
+   "id": "balori",
+   "com": "Baltimore Oriole",
+   "sci": "Icterus galbula",
+   "st": {
+    "wes": "Summer",
+    "bri": "Summer",
+    "aus": "Migrant",
+    "dal": "Migrant"
+   },
+   "alike": false,
+   "profile": "A flame-orange and black songbird that weaves a hanging sock-shaped nest high in a tree. It sips nectar and loves orange halves and grape jelly. Listen for its rich, whistled song in May."
+  },
+  {
+   "id": "scatan",
+   "com": "Scarlet Tanager",
+   "sci": "Piranga olivacea",
+   "st": {
+    "wes": "Summer",
+    "bri": "Summer",
+    "aus": "Migrant",
+    "dal": "Migrant"
+   },
+   "alike": false,
+   "profile": "One of the brightest birds in the eastern woods: a scarlet male with jet-black wings. It sings high in the oak canopy, sounding like a robin with a sore throat, then flies to South America for the winter."
+  },
+  {
+   "id": "robgro",
+   "com": "Rose-breasted Grosbeak",
+   "sci": "Pheucticus ludovicianus",
+   "st": {
+    "wes": "Summer",
+    "bri": "Summer",
+    "aus": "Migrant",
+    "dal": "Migrant"
+   },
+   "alike": false,
+   "profile": "A black-and-white bird with a rose-red bib, as if spilled on its chest. Its huge pale bill cracks seeds. The song sounds like a happy, hurried robin, and males often sing while sitting on the nest."
+  },
+  {
+   "id": "indbun",
+   "com": "Indigo Bunting",
+   "sci": "Passerina cyanea",
+   "st": {
+    "wes": "Summer",
+    "bri": "Summer",
+    "aus": "Summer",
+    "dal": "Summer"
+   },
+   "alike": false,
+   "profile": "A small bird that looks electric blue in sunlight but has no blue pigment: the color comes from light scattering in its feathers. It sings paired notes, fire-fire, where-where, here-here, all summer."
+  },
+  {
+   "id": "wooduc",
+   "com": "Wood Duck",
+   "sci": "Aix sponsa",
+   "st": {
+    "wes": "Summer",
+    "bri": "Summer",
+    "aus": "Resident",
+    "dal": "Resident"
+   },
+   "alike": false,
+   "profile": "The most colorful duck in North America, and one that perches in trees. It nests in tree holes near water; a day after hatching, the ducklings jump to the ground, sometimes from 50 feet up."
   }
  ],
  "parts": [

@@ -157,7 +157,11 @@ g.bird:active .tapdot{fill:var(--ochre)}
   #loc{grid-template-columns:1fr auto;align-items:center;column-gap:56px}
   #loc .lsec:not(.zsec){grid-column:1}
   #loc .zsec{grid-column:2;grid-row:2/4}
-  .lopts{flex-direction:column;align-items:stretch}
+  .lopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .lopts button{padding:0 14px;font-size:21px;min-height:52px}
+  #loc{row-gap:18px}
+  .lhead svg{width:52px;height:52px}
+  .lhead h3{font-size:34px}
 }
 #pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;justify-content:center}
 #zipField{grid-column:1/-1;text-align:center;font:600 44px/1 var(--serif);letter-spacing:.18em;min-height:60px;border-bottom:1px solid var(--soft);margin-bottom:8px}
