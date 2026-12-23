@@ -379,11 +379,24 @@ function drawPad() {
     <button data-d="back" aria-label="Delete">&#x2039;</button><button data-d="0">0</button><button data-d="ok" aria-label="Done">&#x2713;</button>
     <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(${S.places.length > 3 ? 3 : S.places.length},1fr);gap:12px">${pres}</div>`;
 }
+// a short card naming the chosen place, then a quick fade back to the birds
+let placeT;
+function showPlace() {
+  const p = place(), by = store.get('locBy', 'zip'), st = p.name.split(',').pop().trim();
+  const title = by === 'house' && p.house ? p.house : by === 'city' && p.city ? p.city : p.zip;
+  const sub = by === 'house' ? `${p.city || p.name.split(',')[0]}, ${st}` : by === 'city' ? `${st} · ${p.zip}` : p.name;
+  const el = $('placeCard');
+  el.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><h2>${esc(title)}</h2><p>${esc(sub)}</p>`;
+  clearTimeout(placeT); el.classList.remove('out'); el.classList.add('on');
+  placeT = setTimeout(() => { el.classList.add('out'); placeT = setTimeout(() => el.classList.remove('on', 'out'), 700); }, 1500);
+}
 function useZip(z) {
   if (!S.places.some(p => p.zip === z)) {   // offline ZCTA lookup for other zips comes later; unknown zips shake
     const f = $('zipField'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); typed = ''; setTimeout(() => { f.innerHTML = '&nbsp;'; }, 450); return;
   }
-  S.zip = z; store.set('zip', z); typed = ''; $('zip').classList.remove('on'); S.sightings = []; draw(); refresh(); night();
+  S.zip = z; store.set('zip', z); typed = ''; S.sightings = [];
+  showPlace(); setTimeout(() => $('zip').classList.remove('on'), 350);   // the card covers the panel, then fades to home
+  draw(); refresh(); night();
 }
 ['houses', 'cities'].forEach(id => $(id).onclick = e => {   // whichever section was tapped last sets the location
   const b = e.target.closest('button[data-z]'); if (!b) return;
