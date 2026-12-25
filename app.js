@@ -624,13 +624,19 @@ const BILL = {
 };
 const BILL_SAY = {
   hook: 'A hooked bill, strong enough to tear food apart.', hummer: 'A long, thin bill for reaching into flowers.', spear: 'A long, pointed bill for catching fish and other prey.',
-  duck: 'A broad, flat bill for feeding at the water.', corm: 'A long bill with a hooked tip for gripping fish.', chisel: 'A straight, sturdy bill for working on wood.',
-  cone: 'A short, cone-shaped bill for cracking seeds.', dove: 'A small, slender bill for picking up seeds.', wren: 'A thin, curved bill for poking into small gaps.',
+  duck: 'A broad, flat bill for feeding at the water.', corm: 'A long bill with a hooked tip for gripping fish.', chisel: 'A strong, pointed bill for digging out insects.',
+  cone: 'A short, cone-shaped bill for cracking seeds.', dove: 'A small, slender bill for picking up seeds.', wren: 'A thin, slightly curved bill for poking into small gaps.',
   tit: 'A short, sturdy bill for seeds and insects.',
-  stout: 'A strong, all-purpose bill for many kinds of food.', thin: 'A small, slim bill for catching insects.'
+  stout: 'A strong, all-purpose bill for many kinds of food.', thin: 'A small bill for catching insects.',
+  monpar1: 'A strong, curved bill for cracking seeds.'
 };
 const billOf = sp => Object.keys(BILL).find(k => BILL[k].includes(sp.id)) || sp.id;
-const EASY_BILLS = ['hook', 'hummer', 'spear', 'duck', 'corm', 'cone'];   // round 1 skulls: shapes a child can spot
+const BOLD = ['hook', 'hummer', 'spear', 'duck', 'corm', 'cone'];   // bills a child can spot; round 1 skulls come only from these
+// Plates that do not match the real bird, found in the accuracy check of 2026-12-25. The game skips them until they are redrawn.
+const SKIP = {
+  skull: ['annhum', 'yerwar', 'coohaw'],                          // bill drawn curved instead of straight (two), hook far too long
+  third: ['doccor', 'eursta', 'cedwax', 'indbun', 'paibun']       // hind toe not webbed; feather patterns that are not this bird's
+};
 const KIN = [   // birds of one color or build, for round 3
   ['norcar', 'scatan', 'verfly', 'houfin'], ['lesgol', 'amegfi', 'balori', 'yerwar'], ['amecro', 'grtgra', 'eursta', 'rewbla', 'blkpho'],
   ['blujay', 'cowscj1', 'easblu', 'indbun', 'belkin'], ['tuftit', 'bkctit', 'bkcchi', 'normoc', 'daejun'],
@@ -646,12 +652,13 @@ function dealRound(pool, level) {   // returns [{ sp, kind }] with the skull fir
   const kin = level === 3 ? shuffle(KIN) : [null];
   for (const k of kin) {
     const from = k ? pool.filter(s => k.includes(s.id)) : pool;
-    for (const a of shuffle(from.filter(s => BILL[billOf(s)] && (level > 1 || EASY_BILLS.includes(billOf(s)))))) {
-      const rest = shuffle(from.filter(s => s !== a && billOf(s) !== billOf(a)));
+    for (const a of shuffle(from.filter(s => BILL[billOf(s)] && !SKIP.skull.includes(s.id) && (level > 1 || BOLD.includes(billOf(s)))))) {
+      const rest = shuffle(from.filter(s => s !== a && !SKIP.third.includes(s.id) && billOf(s) !== billOf(a)));
       for (const b of rest) for (const c of rest) {
         if (b === c || thirdOf(b) === thirdOf(c)) continue;
         const blind = isBlind(b) + isBlind(c);
         if (level === 1 ? blind : level === 2 ? blind !== 1 : blind > 1) continue;
+        if ([b, c].some(x => isBlind(x) && !BOLD.includes(billOf(a)) && !BOLD.includes(billOf(x)))) continue;   // a foot or feather is found by ruling out the skull, so that skull must be unmistakable
         if (level < 3 && [[a, b], [a, c], [b, c]].some(([x, y]) => billOf(x) === billOf(y) || (kinOf(x) >= 0 && kinOf(x) === kinOf(y)))) continue;   // no lookalikes yet
         return [{ sp: a, kind: 'skull' }, { sp: b, kind: 'third' }, { sp: c, kind: 'third' }];
       }
@@ -719,7 +726,7 @@ function tapTile(b) {
   }
   const { sp, kind } = G.rounds[G.round].find(x => x.sp.id === a.dataset.id), au = S.approved[sp.id].audio;
   [a, b].forEach(t => t.classList.add('hit2')); $('game').classList.add('listen');
-  say(sp.com, (kind === 'skull' && BILL_SAY[billOf(sp)]) || thirdOf(sp));
+  say(sp.com, (kind === 'skull' && (BILL_SAY[sp.id] || BILL_SAY[billOf(sp)])) || thirdOf(sp));
   G.left--;
   let started = false;
   const hold = () => { if (started) return; started = true; after(4000, () => {   // the song plays for four seconds, then the pair fades
