@@ -436,15 +436,8 @@ $('setupClose').onclick = () => $('setup').classList.remove('on');
 
 // ---------- night dimming (F-09), burn-in drift (N-05) ----------
 let wakeUntil = 0;
-function night() {
-  const p = place(), now = new Date(), { rise, set } = sunTimes(p.lat, p.lon, now);
-  const dark = (now < rise || now > set) && Date.now() > wakeUntil;
-  const preview = window.top !== window || location.hash === '#preview';   // no dimming in the claude.ai preview
-  $('night').style.opacity = dark && !preview ? .9 : 0;
-  $('night').style.pointerEvents = dark && !preview ? 'auto' : 'none'; return;
-}
-$('night').onclick = () => { wakeUntil = Date.now() + 120000; night(); };
-setInterval(night, 60000);
+function night() { }   // night dimming turned off at chris's request (2026-12-25)
+
 setInterval(buildTree, 3600000);   // season changes over at midnight-ish
 setInterval(() => { const a = () => Math.round(Math.random() * 16 - 8); $('stage').style.transform = `translate(${a()}px,${a()}px)`; }, 600000);
 
@@ -548,7 +541,7 @@ function openAbout() {
       <div>${k.pin}<span><b>Lower right: location</b>Choose a family house, a city, or type a zip code. Whichever you tap last is used.</span></div>
       <div>${k.info}<span><b>Upper left: about</b>Opens this page.</span></div>
     </div>
-    <p style="margin-top:14px">The branch follows the seasons on its own, from spring blossom to bare winter limbs, and the screen dims at night. Tap a dark screen to wake it for two minutes.</p>
+    <p style="margin-top:14px">The branch follows the seasons on its own, from spring blossom to bare winter limbs.</p>
     <h3>The watercolor card</h3>
     ${aboutDemo('wc')}
     <h3>The anatomical card</h3>
