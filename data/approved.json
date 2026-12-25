@@ -3,7 +3,8 @@
  "species": {
   "bewwre": {
    "wc": {
-    "m": "species/bewwre/wc-m.jpg"
+    "m": "species/bewwre/wc-m.jpg",
+    "feather": "species/bewwre/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -27,7 +28,8 @@
     "full": "species/bewwre/an-full.jpg",
     "skull": "species/bewwre/an-skull.jpg",
     "third": "species/bewwre/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/bewwre/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -215,6 +217,62 @@
       "y": 737,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 388,
+      "y": 145,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 334,
+      "y": 418,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 364,
+      "y": 461,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 392,
+      "y": 762,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 806,
+      "y": 65,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 833,
+      "y": 390,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 770,
+      "y": 676,
+      "u": false
+     },
+     {
+      "t": "Dark bars on outer vane",
+      "x": 338,
+      "y": 390,
+      "u": true
+     },
+     {
+      "t": "Whitish marks at tip",
+      "x": 776,
+      "y": 143,
+      "u": true
+     }
     ]
    },
    "size": 0.78,
@@ -227,7 +285,8 @@
   },
   "moudov": {
    "wc": {
-    "m": "species/moudov/wc-m.jpg"
+    "m": "species/moudov/wc-m.jpg",
+    "feather": "species/moudov/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -251,7 +310,8 @@
     "full": "species/moudov/an-full.jpg",
     "skull": "species/moudov/an-skull.jpg",
     "third": "species/moudov/an-third.jpg",
-    "thirdName": "Skeleton"
+    "thirdName": "Skeleton",
+    "feather": "species/moudov/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -445,6 +505,62 @@
       "y": 502,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 452,
+      "y": 53,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 355,
+      "y": 392,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 389,
+      "y": 400,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 418,
+      "y": 781,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 792,
+      "y": 73,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 756,
+      "y": 466,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 738,
+      "y": 659,
+      "u": false
+     },
+     {
+      "t": "White tip",
+      "x": 798,
+      "y": 157,
+      "u": true
+     },
+     {
+      "t": "Black band",
+      "x": 798,
+      "y": 291,
+      "u": true
+     }
     ]
    },
    "size": 1.05,
@@ -458,7 +574,8 @@
   "houfin": {
    "wc": {
     "m": "species/houfin/wc-m.jpg",
-    "f": "species/houfin/wc-f.jpg"
+    "f": "species/houfin/wc-f.jpg",
+    "feather": "species/houfin/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -482,7 +599,8 @@
     "full": "species/houfin/an-full.jpg",
     "skull": "species/houfin/an-skull.jpg",
     "third": "species/houfin/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/houfin/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -670,6 +788,50 @@
       "y": 369,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 424,
+      "y": 59,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 366,
+      "y": 385,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 385,
+      "y": 428,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 431,
+      "y": 778,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 749,
+      "y": 73,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 786,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 798,
+      "y": 659,
+      "u": false
+     }
     ]
    },
    "size": 0.85,
@@ -683,7 +845,8 @@
   "lesgol": {
    "wc": {
     "m": "species/lesgol/wc-m.jpg",
-    "f": "species/lesgol/wc-f.jpg"
+    "f": "species/lesgol/wc-f.jpg",
+    "feather": "species/lesgol/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -707,7 +870,8 @@
     "full": "species/lesgol/an-full.jpg",
     "skull": "species/lesgol/an-skull.jpg",
     "third": "species/lesgol/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/lesgol/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -895,6 +1059,62 @@
       "y": 213,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 420,
+      "y": 65,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 354,
+      "y": 314,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 382,
+      "y": 479,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 410,
+      "y": 744,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 786,
+      "y": 93,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 750,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 727,
+      "y": 674,
+      "u": false
+     },
+     {
+      "t": "Black tip",
+      "x": 786,
+      "y": 179,
+      "u": true
+     },
+     {
+      "t": "White base",
+      "x": 438,
+      "y": 511,
+      "u": true
+     }
     ]
    },
    "size": 0.75,
@@ -907,7 +1127,8 @@
   },
   "amecro": {
    "wc": {
-    "m": "species/amecro/wc-m.jpg"
+    "m": "species/amecro/wc-m.jpg",
+    "feather": "species/amecro/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -931,7 +1152,8 @@
     "full": "species/amecro/an-full.jpg",
     "skull": "species/amecro/an-skull.jpg",
     "third": "species/amecro/an-third.jpg",
-    "thirdName": "Skeleton"
+    "thirdName": "Skeleton",
+    "feather": "species/amecro/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -1131,6 +1353,50 @@
       "y": 461,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 434,
+      "y": 57,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 306,
+      "y": 385,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 336,
+      "y": 444,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 364,
+      "y": 771,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 815,
+      "y": 69,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 780,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 766,
+      "y": 634,
+      "u": false
+     }
     ]
    },
    "size": 1.15,
@@ -1143,7 +1409,8 @@
   },
   "eurcol": {
    "wc": {
-    "m": "species/eurcol/wc-m.jpg"
+    "m": "species/eurcol/wc-m.jpg",
+    "feather": "species/eurcol/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -1167,7 +1434,8 @@
     "full": "species/eurcol/an-full.jpg",
     "skull": "species/eurcol/an-skull.jpg",
     "third": "species/eurcol/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/eurcol/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -1337,6 +1605,62 @@
       "y": 638,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 398,
+      "y": 52,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 302,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 335,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 355,
+      "y": 771,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 833,
+      "y": 79,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 876,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 782,
+      "y": 684,
+      "u": false
+     },
+     {
+      "t": "White outer half",
+      "x": 858,
+      "y": 215,
+      "u": true
+     },
+     {
+      "t": "Dark basal half",
+      "x": 870,
+      "y": 475,
+      "u": true
+     }
     ]
    },
    "size": 1.1,
@@ -1350,7 +1674,8 @@
   "houspa": {
    "wc": {
     "m": "species/houspa/wc-m.jpg",
-    "f": "species/houspa/wc-f.jpg"
+    "f": "species/houspa/wc-f.jpg",
+    "feather": "species/houspa/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -1374,7 +1699,8 @@
     "full": "species/houspa/an-full.jpg",
     "skull": "species/houspa/an-skull.jpg",
     "third": "species/houspa/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/houspa/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -1556,6 +1882,56 @@
       "y": 326,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 463,
+      "y": 74,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 350,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 394,
+      "y": 435,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 420,
+      "y": 744,
+      "u": false
+     },
+     {
+      "t": "Pale outer edge (buff-chestnut in life)",
+      "x": 368,
+      "y": 220,
+      "u": true
+     },
+     {
+      "t": "Tail feather",
+      "x": 763,
+      "y": 83,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 834,
+      "y": 390,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 730,
+      "y": 647,
+      "u": false
+     }
     ]
    },
    "size": 0.85,
@@ -1568,7 +1944,8 @@
   },
   "eursta": {
    "wc": {
-    "m": "species/eursta/wc-m.jpg"
+    "m": "species/eursta/wc-m.jpg",
+    "feather": "species/eursta/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -1721,39 +2098,45 @@
     ],
     "third": [
      {
-      "t": "Feather tip",
-      "x": 532,
-      "y": 125,
+      "t": "Wing feather",
+      "x": 485,
+      "y": 27,
       "u": false
      },
      {
       "t": "Outer vane",
-      "x": 337,
-      "y": 459,
-      "u": false
-     },
-     {
-      "t": "Inner vane",
-      "x": 433,
-      "y": 436,
+      "x": 394,
+      "y": 466,
       "u": false
      },
      {
       "t": "Rachis (shaft)",
-      "x": 337,
-      "y": 520,
+      "x": 424,
+      "y": 475,
       "u": false
      },
      {
       "t": "Calamus (quill)",
-      "x": 277,
-      "y": 733,
+      "x": 452,
+      "y": 771,
       "u": false
      },
      {
-      "t": "Barbs",
-      "x": 457,
-      "y": 313,
+      "t": "Tail feather",
+      "x": 739,
+      "y": 132,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 714,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 725,
+      "y": 659,
       "u": false
      }
     ]
@@ -1768,7 +2151,8 @@
   },
   "rethaw": {
    "wc": {
-    "m": "species/rethaw/wc-m.jpg"
+    "m": "species/rethaw/wc-m.jpg",
+    "feather": "species/rethaw/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -1792,7 +2176,8 @@
     "full": "species/rethaw/an-full.jpg",
     "skull": "species/rethaw/an-skull.jpg",
     "third": "species/rethaw/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/rethaw/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -1956,6 +2341,62 @@
       "y": 590,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 442,
+      "y": 59,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 344,
+      "y": 401,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 384,
+      "y": 475,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 404,
+      "y": 749,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 809,
+      "y": 88,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 847,
+      "y": 372,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 714,
+      "y": 636,
+      "u": false
+     },
+     {
+      "t": "Narrow dark bars",
+      "x": 420,
+      "y": 430,
+      "u": true
+     },
+     {
+      "t": "Narrow black band",
+      "x": 756,
+      "y": 159,
+      "u": true
+     }
     ]
    },
    "size": 1.15,
@@ -1969,7 +2410,8 @@
   "yerwar": {
    "wc": {
     "m": "species/yerwar/wc-m.jpg",
-    "f": "species/yerwar/wc-f.jpg"
+    "f": "species/yerwar/wc-f.jpg",
+    "feather": "species/yerwar/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -1993,7 +2435,8 @@
     "full": "species/yerwar/an-full.jpg",
     "skull": "species/yerwar/an-skull.jpg",
     "third": "species/yerwar/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/yerwar/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -2175,6 +2618,62 @@
       "y": 375,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 370,
+      "y": 73,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 298,
+      "y": 423,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 330,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 352,
+      "y": 773,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 810,
+      "y": 65,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 847,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 774,
+      "y": 661,
+      "u": false
+     },
+     {
+      "t": "Large white patch",
+      "x": 853,
+      "y": 238,
+      "u": true
+     },
+     {
+      "t": "Pale outer edge",
+      "x": 289,
+      "y": 327,
+      "u": true
+     }
     ]
    },
    "size": 0.78,
@@ -2188,7 +2687,8 @@
   "ruckin": {
    "wc": {
     "m": "species/ruckin/wc-m.jpg",
-    "f": "species/ruckin/wc-f.jpg"
+    "f": "species/ruckin/wc-f.jpg",
+    "feather": "species/ruckin/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -2212,7 +2712,8 @@
     "full": "species/ruckin/an-full.jpg",
     "skull": "species/ruckin/an-skull.jpg",
     "third": "species/ruckin/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/ruckin/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -2406,6 +2907,50 @@
       "y": 393,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 463,
+      "y": 73,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 366,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 388,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 425,
+      "y": 748,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 751,
+      "y": 96,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 738,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 804,
+      "y": 648,
+      "u": false
+     }
     ]
    },
    "size": 0.7,
@@ -2418,7 +2963,8 @@
   },
   "cedwax": {
    "wc": {
-    "m": "species/cedwax/wc-m.jpg"
+    "m": "species/cedwax/wc-m.jpg",
+    "feather": "species/cedwax/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -2571,40 +3117,64 @@
     ],
     "third": [
      {
-      "t": "Calamus (quill)",
-      "x": 444,
-      "y": 747,
-      "u": false
-     },
-     {
-      "t": "Rachis (shaft)",
-      "x": 416,
-      "y": 526,
-      "u": false
-     },
-     {
-      "t": "Feather tip",
-      "x": 480,
-      "y": 125,
-      "u": false
-     },
-     {
-      "t": "Inner vane",
-      "x": 851,
-      "y": 435,
+      "t": "Wing feather",
+      "x": 402,
+      "y": 88,
       "u": false
      },
      {
       "t": "Outer vane",
-      "x": 761,
-      "y": 407,
+      "x": 322,
+      "y": 421,
       "u": false
      },
      {
-      "t": "Barbs",
-      "x": 847,
-      "y": 333,
+      "t": "Rachis (shaft)",
+      "x": 355,
+      "y": 455,
       "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 377,
+      "y": 744,
+      "u": false
+     },
+     {
+      "t": "Waxy droplet (red in life)",
+      "x": 403,
+      "y": 90,
+      "u": true
+     },
+     {
+      "t": "Tail feather",
+      "x": 816,
+      "y": 100,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 785,
+      "y": 408,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 770,
+      "y": 661,
+      "u": false
+     },
+     {
+      "t": "Pale tip (yellow in life)",
+      "x": 812,
+      "y": 115,
+      "u": true
+     },
+     {
+      "t": "Dark subterminal band",
+      "x": 816,
+      "y": 185,
+      "u": true
      }
     ]
    },
@@ -2618,7 +3188,8 @@
   },
   "normoc": {
    "wc": {
-    "m": "species/normoc/wc-m.jpg"
+    "m": "species/normoc/wc-m.jpg",
+    "feather": "species/normoc/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -2642,7 +3213,8 @@
     "full": "species/normoc/an-full.jpg",
     "skull": "species/normoc/an-skull.jpg",
     "third": "species/normoc/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/normoc/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -2830,6 +3402,62 @@
       "y": 273,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 500,
+      "y": 64,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 432,
+      "y": 332,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 460,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 492,
+      "y": 748,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 737,
+      "y": 63,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 714,
+      "y": 385,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 696,
+      "y": 681,
+      "u": false
+     },
+     {
+      "t": "White basal half",
+      "x": 516,
+      "y": 493,
+      "u": true
+     },
+     {
+      "t": "Dark outer vane patch",
+      "x": 778,
+      "y": 515,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -2843,7 +3471,8 @@
   "amerob": {
    "wc": {
     "m": "species/amerob/wc-m.jpg",
-    "f": "species/amerob/wc-f.jpg"
+    "f": "species/amerob/wc-f.jpg",
+    "feather": "species/amerob/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -2867,7 +3496,8 @@
     "full": "species/amerob/an-full.jpg",
     "skull": "species/amerob/an-skull.jpg",
     "third": "species/amerob/an-third.jpg",
-    "thirdName": "Skeleton"
+    "thirdName": "Skeleton",
+    "feather": "species/amerob/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -3061,6 +3691,62 @@
       "y": 432,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 374,
+      "y": 61,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 294,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 329,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 358,
+      "y": 775,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 844,
+      "y": 69,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 816,
+      "y": 390,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 811,
+      "y": 665,
+      "u": false
+     },
+     {
+      "t": "Pale outer edge",
+      "x": 262,
+      "y": 345,
+      "u": true
+     },
+     {
+      "t": "White inner tip",
+      "x": 806,
+      "y": 125,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -3074,7 +3760,8 @@
   "norfli": {
    "wc": {
     "m": "species/norfli/wc-m.jpg",
-    "f": "species/norfli/wc-f.jpg"
+    "f": "species/norfli/wc-f.jpg",
+    "feather": "species/norfli/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -3098,7 +3785,8 @@
     "full": "species/norfli/an-full.jpg",
     "skull": "species/norfli/an-skull.jpg",
     "third": "species/norfli/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/norfli/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -3280,6 +3968,62 @@
       "y": 390,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 414,
+      "y": 44,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 312,
+      "y": 423,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 348,
+      "y": 435,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 377,
+      "y": 781,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 832,
+      "y": 54,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 859,
+      "y": 480,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 786,
+      "y": 668,
+      "u": false
+     },
+     {
+      "t": "Pale notches (buff in life)",
+      "x": 294,
+      "y": 364,
+      "u": true
+     },
+     {
+      "t": "Solid black end",
+      "x": 832,
+      "y": 195,
+      "u": true
+     }
     ]
    },
    "size": 1.1,
@@ -3292,7 +4036,8 @@
   },
   "herthr": {
    "wc": {
-    "m": "species/herthr/wc-m.jpg"
+    "m": "species/herthr/wc-m.jpg",
+    "feather": "species/herthr/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -3316,7 +4061,8 @@
     "full": "species/herthr/an-full.jpg",
     "skull": "species/herthr/an-skull.jpg",
     "third": "species/herthr/an-third.jpg",
-    "thirdName": "Skeleton"
+    "thirdName": "Skeleton",
+    "feather": "species/herthr/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -3516,6 +4262,56 @@
       "y": 760,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 450,
+      "y": 72,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 366,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 394,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 431,
+      "y": 760,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 760,
+      "y": 84,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 810,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 740,
+      "y": 672,
+      "u": false
+     },
+     {
+      "t": "Pale base (buff in life)",
+      "x": 466,
+      "y": 551,
+      "u": true
+     }
     ]
    },
    "size": 0.9,
@@ -3529,7 +4325,8 @@
   "rewbla": {
    "wc": {
     "m": "species/rewbla/wc-m.jpg",
-    "f": "species/rewbla/wc-f.jpg"
+    "f": "species/rewbla/wc-f.jpg",
+    "feather": "species/rewbla/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -3553,7 +4350,8 @@
     "full": "species/rewbla/an-full.jpg",
     "skull": "species/rewbla/an-skull.jpg",
     "third": "species/rewbla/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/rewbla/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -3741,6 +4539,56 @@
       "y": 666,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 466,
+      "y": 164,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 364,
+      "y": 345,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 420,
+      "y": 461,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 452,
+      "y": 685,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 775,
+      "y": 106,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 806,
+      "y": 381,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 727,
+      "y": 622,
+      "u": false
+     },
+     {
+      "t": "Dark tip (red in life)",
+      "x": 475,
+      "y": 256,
+      "u": true
+     }
     ]
    },
    "size": 0.95,
@@ -3753,7 +4601,8 @@
   },
   "whcspa": {
    "wc": {
-    "m": "species/whcspa/wc-m.jpg"
+    "m": "species/whcspa/wc-m.jpg",
+    "feather": "species/whcspa/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -3777,7 +4626,8 @@
     "full": "species/whcspa/an-full.jpg",
     "skull": "species/whcspa/an-skull.jpg",
     "third": "species/whcspa/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/whcspa/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -3965,6 +4815,50 @@
       "y": 257,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 460,
+      "y": 121,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 390,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 413,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 450,
+      "y": 775,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 733,
+      "y": 58,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 756,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 696,
+      "y": 703,
+      "u": false
+     }
     ]
    },
    "size": 0.9,
@@ -3977,7 +4871,8 @@
   },
   "turvul": {
    "wc": {
-    "m": "species/turvul/wc-m.jpg"
+    "m": "species/turvul/wc-m.jpg",
+    "feather": "species/turvul/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -4001,7 +4896,8 @@
     "full": "species/turvul/an-full.jpg",
     "skull": "species/turvul/an-skull.jpg",
     "third": "species/turvul/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/turvul/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -4189,6 +5085,50 @@
       "y": 576,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 452,
+      "y": 39,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 350,
+      "y": 399,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 385,
+      "y": 461,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 406,
+      "y": 782,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 785,
+      "y": 65,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 762,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 751,
+      "y": 686,
+      "u": false
+     }
     ]
    },
    "size": 1.15,
@@ -4201,7 +5141,8 @@
   },
   "coohaw": {
    "wc": {
-    "m": "species/coohaw/wc-m.jpg"
+    "m": "species/coohaw/wc-m.jpg",
+    "feather": "species/coohaw/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -4225,7 +5166,8 @@
     "full": "species/coohaw/an-full.jpg",
     "skull": "species/coohaw/an-skull.jpg",
     "third": "species/coohaw/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/coohaw/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -4395,6 +5337,56 @@
       "y": 587,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 461,
+      "y": 70,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 372,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 403,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 420,
+      "y": 748,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 764,
+      "y": 59,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 796,
+      "y": 435,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 727,
+      "y": 665,
+      "u": false
+     },
+     {
+      "t": "White tip",
+      "x": 764,
+      "y": 81,
+      "u": true
+     }
     ]
    },
    "size": 1.15,
@@ -4408,7 +5400,8 @@
   "dowwoo": {
    "wc": {
     "m": "species/dowwoo/wc-m.jpg",
-    "f": "species/dowwoo/wc-f.jpg"
+    "f": "species/dowwoo/wc-f.jpg",
+    "feather": "species/dowwoo/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -4432,7 +5425,8 @@
     "full": "species/dowwoo/an-full.jpg",
     "skull": "species/dowwoo/an-skull.jpg",
     "third": "species/dowwoo/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/dowwoo/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -4602,6 +5596,62 @@
       "y": 582,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 434,
+      "y": 111,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 377,
+      "y": 421,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 400,
+      "y": 461,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 434,
+      "y": 758,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 779,
+      "y": 127,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 810,
+      "y": 401,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 742,
+      "y": 665,
+      "u": false
+     },
+     {
+      "t": "Rounded white spots",
+      "x": 443,
+      "y": 473,
+      "u": true
+     },
+     {
+      "t": "Irregular black spots",
+      "x": 793,
+      "y": 547,
+      "u": true
+     }
     ]
    },
    "size": 0.85,
@@ -4615,7 +5665,8 @@
   "norcar": {
    "wc": {
     "m": "species/norcar/wc-m.jpg",
-    "f": "species/norcar/wc-f.jpg"
+    "f": "species/norcar/wc-f.jpg",
+    "feather": "species/norcar/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -4639,7 +5690,8 @@
     "full": "species/norcar/an-full.jpg",
     "skull": "species/norcar/an-skull.jpg",
     "third": "species/norcar/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/norcar/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -4827,6 +5879,50 @@
       "y": 587,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 408,
+      "y": 80,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 322,
+      "y": 358,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 358,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 390,
+      "y": 757,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 806,
+      "y": 56,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 840,
+      "y": 421,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 770,
+      "y": 674,
+      "u": false
+     }
     ]
    },
    "size": 0.95,
@@ -4839,7 +5935,8 @@
   },
   "whwdov": {
    "wc": {
-    "m": "species/whwdov/wc-m.jpg"
+    "m": "species/whwdov/wc-m.jpg",
+    "feather": "species/whwdov/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -4863,7 +5960,8 @@
     "full": "species/whwdov/an-full.jpg",
     "skull": "species/whwdov/an-skull.jpg",
     "third": "species/whwdov/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/whwdov/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -5057,6 +6155,68 @@
       "y": 236,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 410,
+      "y": 59,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 320,
+      "y": 367,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 348,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 373,
+      "y": 746,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 828,
+      "y": 70,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 870,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 785,
+      "y": 659,
+      "u": false
+     },
+     {
+      "t": "White outer edge",
+      "x": 317,
+      "y": 296,
+      "u": true
+     },
+     {
+      "t": "Black band",
+      "x": 870,
+      "y": 285,
+      "u": true
+     },
+     {
+      "t": "Broad white tip",
+      "x": 858,
+      "y": 143,
+      "u": true
+     }
     ]
    },
    "size": 1.05,
@@ -5069,7 +6229,8 @@
   },
   "carwre": {
    "wc": {
-    "m": "species/carwre/wc-m.jpg"
+    "m": "species/carwre/wc-m.jpg",
+    "feather": "species/carwre/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -5093,7 +6254,8 @@
     "full": "species/carwre/an-full.jpg",
     "skull": "species/carwre/an-skull.jpg",
     "third": "species/carwre/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/carwre/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -5269,6 +6431,56 @@
       "y": 600,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 413,
+      "y": 135,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 334,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 368,
+      "y": 461,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 395,
+      "y": 735,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 786,
+      "y": 69,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 828,
+      "y": 390,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 816,
+      "y": 694,
+      "u": false
+     },
+     {
+      "t": "Narrow dark bars",
+      "x": 823,
+      "y": 227,
+      "u": true
+     }
     ]
    },
    "size": 0.8,
@@ -5282,7 +6494,8 @@
   "grtgra": {
    "wc": {
     "m": "species/grtgra/wc-m.jpg",
-    "f": "species/grtgra/wc-f.jpg"
+    "f": "species/grtgra/wc-f.jpg",
+    "feather": "species/grtgra/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -5306,7 +6519,8 @@
     "full": "species/grtgra/an-full.jpg",
     "skull": "species/grtgra/an-skull.jpg",
     "third": "species/grtgra/an-third.jpg",
-    "thirdName": "Tail"
+    "thirdName": "Tail",
+    "feather": "species/grtgra/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -5482,6 +6696,50 @@
       "y": 692,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 296,
+      "y": 79,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 234,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 254,
+      "y": 439,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 292,
+      "y": 771,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 900,
+      "y": 40,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 924,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 858,
+      "y": 735,
+      "u": false
+     }
     ]
    },
    "size": 1.1,
@@ -5494,7 +6752,8 @@
   },
   "blujay": {
    "wc": {
-    "m": "species/blujay/wc-m.jpg"
+    "m": "species/blujay/wc-m.jpg",
+    "feather": "species/blujay/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -5647,40 +6906,58 @@
     ],
     "third": [
      {
-      "t": "Feather tip",
-      "x": 484,
-      "y": 122,
+      "t": "Wing feather",
+      "x": 370,
+      "y": 75,
       "u": false
      },
      {
       "t": "Outer vane",
-      "x": 398,
-      "y": 403,
-      "u": false
-     },
-     {
-      "t": "Inner vane",
-      "x": 492,
-      "y": 414,
+      "x": 306,
+      "y": 373,
       "u": false
      },
      {
       "t": "Rachis (shaft)",
-      "x": 427,
-      "y": 437,
+      "x": 319,
+      "y": 451,
       "u": false
      },
      {
       "t": "Calamus (quill)",
-      "x": 463,
-      "y": 750,
+      "x": 373,
+      "y": 784,
       "u": false
      },
      {
-      "t": "Barbs",
-      "x": 402,
-      "y": 513,
+      "t": "Tail feather",
+      "x": 838,
+      "y": 74,
       "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 846,
+      "y": 401,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 785,
+      "y": 692,
+      "u": false
+     },
+     {
+      "t": "White tip",
+      "x": 847,
+      "y": 123,
+      "u": true
+     },
+     {
+      "t": "Black bars",
+      "x": 828,
+      "y": 391,
+      "u": true
      }
     ]
    },
@@ -5694,7 +6971,8 @@
   },
   "cowscj1": {
    "wc": {
-    "m": "species/cowscj1/wc-m.jpg"
+    "m": "species/cowscj1/wc-m.jpg",
+    "feather": "species/cowscj1/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -5718,7 +6996,8 @@
     "full": "species/cowscj1/an-full.jpg",
     "skull": "species/cowscj1/an-skull.jpg",
     "third": "species/cowscj1/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/cowscj1/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -5894,6 +7173,50 @@
       "y": 586,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 448,
+      "y": 123,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 379,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 396,
+      "y": 439,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 432,
+      "y": 753,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 757,
+      "y": 52,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 786,
+      "y": 399,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 738,
+      "y": 721,
+      "u": false
+     }
     ]
    },
    "size": 1.05,
@@ -5906,7 +7229,8 @@
   },
   "caltow": {
    "wc": {
-    "m": "species/caltow/wc-m.jpg"
+    "m": "species/caltow/wc-m.jpg",
+    "feather": "species/caltow/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -5930,7 +7254,8 @@
     "full": "species/caltow/an-full.jpg",
     "skull": "species/caltow/an-skull.jpg",
     "third": "species/caltow/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/caltow/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -6100,6 +7425,50 @@
       "y": 621,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 355,
+      "y": 62,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 286,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 310,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 340,
+      "y": 778,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 858,
+      "y": 57,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 888,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 826,
+      "y": 730,
+      "u": false
+     }
     ]
    },
    "size": 0.95,
@@ -6113,7 +7482,8 @@
   "annhum": {
    "wc": {
     "m": "species/annhum/wc-m.jpg",
-    "f": "species/annhum/wc-f.jpg"
+    "f": "species/annhum/wc-f.jpg",
+    "feather": "species/annhum/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -6137,7 +7507,8 @@
     "full": "species/annhum/an-full.jpg",
     "skull": "species/annhum/an-skull.jpg",
     "third": "species/annhum/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/annhum/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -6319,6 +7690,56 @@
       "y": 338,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 466,
+      "y": 66,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 358,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 389,
+      "y": 439,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 431,
+      "y": 774,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 763,
+      "y": 149,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 822,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 754,
+      "y": 676,
+      "u": false
+     },
+     {
+      "t": "Paler gray margin",
+      "x": 857,
+      "y": 484,
+      "u": true
+     }
     ]
    },
    "size": 0.65,
@@ -6331,7 +7752,8 @@
   },
   "blkpho": {
    "wc": {
-    "m": "species/blkpho/wc-m.jpg"
+    "m": "species/blkpho/wc-m.jpg",
+    "feather": "species/blkpho/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -6355,7 +7777,8 @@
     "full": "species/blkpho/an-full.jpg",
     "skull": "species/blkpho/an-skull.jpg",
     "third": "species/blkpho/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/blkpho/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -6549,6 +7972,56 @@
       "y": 269,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 364,
+      "y": 74,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 294,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 317,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 344,
+      "y": 782,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 823,
+      "y": 82,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 858,
+      "y": 376,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 784,
+      "y": 677,
+      "u": false
+     },
+     {
+      "t": "Thin white edge",
+      "x": 784,
+      "y": 318,
+      "u": true
+     }
     ]
    },
    "size": 0.85,
@@ -6562,7 +8035,8 @@
   "wiltur": {
    "wc": {
     "m": "species/wiltur/wc-m.jpg",
-    "f": "species/wiltur/wc-f.jpg"
+    "f": "species/wiltur/wc-f.jpg",
+    "feather": "species/wiltur/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -6586,7 +8060,8 @@
     "full": "species/wiltur/an-full.jpg",
     "skull": "species/wiltur/an-skull.jpg",
     "third": "species/wiltur/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/wiltur/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -6762,6 +8237,62 @@
       "y": 737,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 414,
+      "y": 61,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 328,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 355,
+      "y": 493,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 377,
+      "y": 753,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 796,
+      "y": 90,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 834,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 784,
+      "y": 672,
+      "u": false
+     },
+     {
+      "t": "Broad black band",
+      "x": 800,
+      "y": 184,
+      "u": true
+     },
+     {
+      "t": "Pale tip (buff-tan in life)",
+      "x": 800,
+      "y": 122,
+      "u": true
+     }
     ]
    },
    "size": 1.15,
@@ -6774,7 +8305,8 @@
   },
   "monpar1": {
    "wc": {
-    "m": "species/monpar1/wc-m.jpg"
+    "m": "species/monpar1/wc-m.jpg",
+    "feather": "species/monpar1/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -6798,7 +8330,8 @@
     "full": "species/monpar1/an-full.jpg",
     "skull": "species/monpar1/an-skull.jpg",
     "third": "species/monpar1/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/monpar1/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -6992,6 +8525,50 @@
       "y": 237,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 364,
+      "y": 74,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 282,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 302,
+      "y": 439,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 323,
+      "y": 753,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 900,
+      "y": 47,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 907,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 918,
+      "y": 681,
+      "u": false
+     }
     ]
    },
    "size": 1,
@@ -7004,7 +8581,8 @@
   },
   "grbher3": {
    "wc": {
-    "m": "species/grbher3/wc-m.jpg"
+    "m": "species/grbher3/wc-m.jpg",
+    "feather": "species/grbher3/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -7028,7 +8606,8 @@
     "full": "species/grbher3/an-full.jpg",
     "skull": "species/grbher3/an-skull.jpg",
     "third": "species/grbher3/an-third.jpg",
-    "thirdName": "Skeleton"
+    "thirdName": "Skeleton",
+    "feather": "species/grbher3/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -7210,6 +8789,50 @@
       "y": 811,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 400,
+      "y": 39,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 312,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 336,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 370,
+      "y": 797,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 877,
+      "y": 107,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 882,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 792,
+      "y": 699,
+      "u": false
+     }
     ]
    },
    "size": 1,
@@ -7222,7 +8845,8 @@
   },
   "greegr": {
    "wc": {
-    "m": "species/greegr/wc-m.jpg"
+    "m": "species/greegr/wc-m.jpg",
+    "feather": "species/greegr/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -7416,7 +9040,8 @@
   },
   "ycnher": {
    "wc": {
-    "m": "species/ycnher/wc-m.jpg"
+    "m": "species/ycnher/wc-m.jpg",
+    "feather": "species/ycnher/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -7440,7 +9065,8 @@
     "full": "species/ycnher/an-full.jpg",
     "skull": "species/ycnher/an-skull.jpg",
     "third": "species/ycnher/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/ycnher/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -7628,6 +9254,56 @@
       "y": 349,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 377,
+      "y": 61,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 323,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 340,
+      "y": 439,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 373,
+      "y": 755,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 823,
+      "y": 87,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 858,
+      "y": 421,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 796,
+      "y": 688,
+      "u": false
+     },
+     {
+      "t": "Thin pale edge",
+      "x": 304,
+      "y": 336,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -7640,7 +9316,8 @@
   },
   "doccor": {
    "wc": {
-    "m": "species/doccor/wc-m.jpg"
+    "m": "species/doccor/wc-m.jpg",
+    "feather": "species/doccor/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -7664,7 +9341,8 @@
     "full": "species/doccor/an-full.jpg",
     "skull": "species/doccor/an-skull.jpg",
     "third": "species/doccor/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/doccor/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -7840,6 +9518,50 @@
       "y": 692,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 364,
+      "y": 65,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 310,
+      "y": 345,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 329,
+      "y": 414,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 348,
+      "y": 753,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 854,
+      "y": 47,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 870,
+      "y": 340,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 869,
+      "y": 615,
+      "u": false
+     }
     ]
    },
    "size": 1,
@@ -7853,7 +9575,8 @@
   "belkin": {
    "wc": {
     "m": "species/belkin/wc-m.jpg",
-    "f": "species/belkin/wc-f.jpg"
+    "f": "species/belkin/wc-f.jpg",
+    "feather": "species/belkin/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -7877,7 +9600,8 @@
     "full": "species/belkin/an-full.jpg",
     "skull": "species/belkin/an-skull.jpg",
     "third": "species/belkin/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/belkin/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -8077,6 +9801,68 @@
       "y": 575,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 432,
+      "y": 79,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 370,
+      "y": 414,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 389,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 418,
+      "y": 753,
+      "u": false
+     },
+     {
+      "t": "Large white patch",
+      "x": 426,
+      "y": 484,
+      "u": true
+     },
+     {
+      "t": "Tail feather",
+      "x": 757,
+      "y": 72,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 796,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 797,
+      "y": 699,
+      "u": false
+     },
+     {
+      "t": "Narrow white tip",
+      "x": 778,
+      "y": 85,
+      "u": true
+     },
+     {
+      "t": "White spots and bars",
+      "x": 790,
+      "y": 336,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -8089,7 +9875,8 @@
   },
   "bkcchi": {
    "wc": {
-    "m": "species/bkcchi/wc-m.jpg"
+    "m": "species/bkcchi/wc-m.jpg",
+    "feather": "species/bkcchi/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -8113,7 +9900,8 @@
     "full": "species/bkcchi/an-full.jpg",
     "skull": "species/bkcchi/an-skull.jpg",
     "third": "species/bkcchi/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/bkcchi/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -8313,6 +10101,56 @@
       "y": 420,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 446,
+      "y": 174,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 420,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 443,
+      "y": 475,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 457,
+      "y": 726,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 757,
+      "y": 97,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 775,
+      "y": 340,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 726,
+      "y": 643,
+      "u": false
+     },
+     {
+      "t": "Whitish outer edge",
+      "x": 404,
+      "y": 376,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -8325,7 +10163,8 @@
   },
   "tuftit": {
    "wc": {
-    "m": "species/tuftit/wc-m.jpg"
+    "m": "species/tuftit/wc-m.jpg",
+    "feather": "species/tuftit/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -8349,7 +10188,8 @@
     "full": "species/tuftit/an-full.jpg",
     "skull": "species/tuftit/an-skull.jpg",
     "third": "species/tuftit/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/tuftit/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -8537,6 +10377,50 @@
       "y": 170,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 410,
+      "y": 65,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 295,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 329,
+      "y": 418,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 350,
+      "y": 748,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 838,
+      "y": 80,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 787,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 786,
+      "y": 650,
+      "u": false
+     }
     ]
    },
    "size": 1,
@@ -8549,7 +10433,8 @@
   },
   "whbnut": {
    "wc": {
-    "m": "species/whbnut/wc-m.jpg"
+    "m": "species/whbnut/wc-m.jpg",
+    "feather": "species/whbnut/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -8573,7 +10458,8 @@
     "full": "species/whbnut/an-full.jpg",
     "skull": "species/whbnut/an-skull.jpg",
     "third": "species/whbnut/an-third.jpg",
-    "thirdName": "Foot"
+    "thirdName": "Foot",
+    "feather": "species/whbnut/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -8743,6 +10629,68 @@
       "y": 575,
       "u": false
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 413,
+      "y": 70,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 366,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 389,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 414,
+      "y": 780,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 787,
+      "y": 155,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 816,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 749,
+      "y": 659,
+      "u": false
+     },
+     {
+      "t": "Small white patch",
+      "x": 414,
+      "y": 636,
+      "u": true
+     },
+     {
+      "t": "White slanting patch",
+      "x": 816,
+      "y": 251,
+      "u": true
+     },
+     {
+      "t": "Dark tip corner",
+      "x": 766,
+      "y": 181,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -8756,7 +10704,8 @@
   "daejun": {
    "wc": {
     "m": "species/daejun/wc-m.jpg",
-    "f": "species/daejun/wc-f.jpg"
+    "f": "species/daejun/wc-f.jpg",
+    "feather": "species/daejun/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -8780,7 +10729,8 @@
     "full": "species/daejun/an-full.jpg",
     "skull": "species/daejun/an-skull.jpg",
     "third": "species/daejun/an-third.jpg",
-    "thirdName": "Tail"
+    "thirdName": "Tail",
+    "feather": "species/daejun/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -8962,6 +10912,56 @@
       "y": 170,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 397,
+      "y": 70,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 312,
+      "y": 388,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 338,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 382,
+      "y": 784,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 787,
+      "y": 73,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 854,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 750,
+      "y": 676,
+      "u": false
+     },
+     {
+      "t": "Pale outer edge",
+      "x": 311,
+      "y": 269,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -8975,7 +10975,8 @@
   "easblu": {
    "wc": {
     "m": "species/easblu/wc-m.jpg",
-    "f": "species/easblu/wc-f.jpg"
+    "f": "species/easblu/wc-f.jpg",
+    "feather": "species/easblu/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -8999,7 +11000,8 @@
     "full": "species/easblu/an-full.jpg",
     "skull": "species/easblu/an-skull.jpg",
     "third": "species/easblu/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/easblu/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -9193,6 +11195,62 @@
       "y": 622,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 442,
+      "y": 52,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 366,
+      "y": 408,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 382,
+      "y": 479,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 406,
+      "y": 780,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 786,
+      "y": 83,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 816,
+      "y": 385,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 798,
+      "y": 710,
+      "u": false
+     },
+     {
+      "t": "Dusky tip",
+      "x": 451,
+      "y": 121,
+      "u": true
+     },
+     {
+      "t": "Dusky inner vane",
+      "x": 450,
+      "y": 340,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -9206,7 +11264,8 @@
   "rebwoo": {
    "wc": {
     "m": "species/rebwoo/wc-m.jpg",
-    "f": "species/rebwoo/wc-f.jpg"
+    "f": "species/rebwoo/wc-f.jpg",
+    "feather": "species/rebwoo/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -9230,7 +11289,8 @@
     "full": "species/rebwoo/an-full.jpg",
     "skull": "species/rebwoo/an-skull.jpg",
     "third": "species/rebwoo/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/rebwoo/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -9418,6 +11478,62 @@
       "y": 202,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 427,
+      "y": 67,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 364,
+      "y": 391,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 380,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 408,
+      "y": 776,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 808,
+      "y": 60,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 858,
+      "y": 385,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 770,
+      "y": 695,
+      "u": false
+     },
+     {
+      "t": "Black notches",
+      "x": 448,
+      "y": 550,
+      "u": true
+     },
+     {
+      "t": "Black bars",
+      "x": 870,
+      "y": 527,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -9431,7 +11547,8 @@
   "amegfi": {
    "wc": {
     "m": "species/amegfi/wc-m.jpg",
-    "f": "species/amegfi/wc-f.jpg"
+    "f": "species/amegfi/wc-f.jpg",
+    "feather": "species/amegfi/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -9455,7 +11572,8 @@
     "full": "species/amegfi/an-full.jpg",
     "skull": "species/amegfi/an-skull.jpg",
     "third": "species/amegfi/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/amegfi/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -9649,6 +11767,62 @@
       "y": 312,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 358,
+      "y": 82,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 295,
+      "y": 390,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 319,
+      "y": 479,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 353,
+      "y": 763,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 832,
+      "y": 95,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 876,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 860,
+      "y": 681,
+      "u": false
+     },
+     {
+      "t": "White outer edge",
+      "x": 306,
+      "y": 242,
+      "u": true
+     },
+     {
+      "t": "Solid white patch",
+      "x": 884,
+      "y": 224,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -9662,7 +11836,8 @@
   "balori": {
    "wc": {
     "m": "species/balori/wc-m.jpg",
-    "f": "species/balori/wc-f.jpg"
+    "f": "species/balori/wc-f.jpg",
+    "feather": "species/balori/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -9686,7 +11861,8 @@
     "full": "species/balori/an-full.jpg",
     "skull": "species/balori/an-skull.jpg",
     "third": "species/balori/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/balori/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -9874,6 +12050,68 @@
       "y": 257,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 440,
+      "y": 75,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 382,
+      "y": 399,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 403,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 442,
+      "y": 751,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 766,
+      "y": 93,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 798,
+      "y": 269,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 731,
+      "y": 692,
+      "u": false
+     },
+     {
+      "t": "White outer edge",
+      "x": 372,
+      "y": 327,
+      "u": true
+     },
+     {
+      "t": "Pale upper half (yellow in life)",
+      "x": 786,
+      "y": 224,
+      "u": true
+     },
+     {
+      "t": "Black slanted area",
+      "x": 792,
+      "y": 461,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -9887,7 +12125,8 @@
   "scatan": {
    "wc": {
     "m": "species/scatan/wc-m.jpg",
-    "f": "species/scatan/wc-f.jpg"
+    "f": "species/scatan/wc-f.jpg",
+    "feather": "species/scatan/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -9911,7 +12150,8 @@
     "full": "species/scatan/an-full.jpg",
     "skull": "species/scatan/an-skull.jpg",
     "third": "species/scatan/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/scatan/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -10099,6 +12339,56 @@
       "y": 271,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 350,
+      "y": 69,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 302,
+      "y": 369,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 323,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 350,
+      "y": 774,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 832,
+      "y": 78,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 858,
+      "y": 399,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 798,
+      "y": 699,
+      "u": false
+     },
+     {
+      "t": "Whitish inner margin",
+      "x": 368,
+      "y": 659,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -10112,7 +12402,8 @@
   "robgro": {
    "wc": {
     "m": "species/robgro/wc-m.jpg",
-    "f": "species/robgro/wc-f.jpg"
+    "f": "species/robgro/wc-f.jpg",
+    "feather": "species/robgro/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -10136,7 +12427,8 @@
     "full": "species/robgro/an-full.jpg",
     "skull": "species/robgro/an-skull.jpg",
     "third": "species/robgro/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/robgro/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -10324,6 +12616,62 @@
       "y": 285,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 376,
+      "y": 69,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 312,
+      "y": 385,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 330,
+      "y": 439,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 366,
+      "y": 784,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 816,
+      "y": 69,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 864,
+      "y": 305,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 854,
+      "y": 685,
+      "u": false
+     },
+     {
+      "t": "White base",
+      "x": 374,
+      "y": 573,
+      "u": true
+     },
+     {
+      "t": "White patch",
+      "x": 858,
+      "y": 215,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -10337,7 +12685,8 @@
   "indbun": {
    "wc": {
     "m": "species/indbun/wc-m.jpg",
-    "f": "species/indbun/wc-f.jpg"
+    "f": "species/indbun/wc-f.jpg",
+    "feather": "species/indbun/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -10484,39 +12833,45 @@
     ],
     "third": [
      {
-      "t": "Feather tip",
-      "x": 475,
-      "y": 95,
-      "u": false
-     },
-     {
-      "t": "Calamus (quill)",
-      "x": 452,
-      "y": 775,
-      "u": false
-     },
-     {
-      "t": "Rachis (shaft)",
-      "x": 413,
-      "y": 479,
+      "t": "Wing feather",
+      "x": 428,
+      "y": 85,
       "u": false
      },
      {
       "t": "Outer vane",
-      "x": 378,
-      "y": 392,
+      "x": 367,
+      "y": 437,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 385,
+      "y": 488,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 426,
+      "y": 771,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 775,
+      "y": 87,
       "u": false
      },
      {
       "t": "Inner vane",
-      "x": 490,
-      "y": 396,
+      "x": 802,
+      "y": 336,
       "u": false
      },
      {
-      "t": "Barbs",
-      "x": 486,
-      "y": 327,
+      "t": "Downy barbs",
+      "x": 737,
+      "y": 672,
       "u": false
      }
     ]
@@ -10532,7 +12887,8 @@
   "wooduc": {
    "wc": {
     "m": "species/wooduc/wc-m.jpg",
-    "f": "species/wooduc/wc-f.jpg"
+    "f": "species/wooduc/wc-f.jpg",
+    "feather": "species/wooduc/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -10556,7 +12912,8 @@
     "full": "species/wooduc/an-full.jpg",
     "skull": "species/wooduc/an-skull.jpg",
     "third": "species/wooduc/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/wooduc/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -10744,6 +13101,56 @@
       "y": 558,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 416,
+      "y": 73,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 283,
+      "y": 391,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 323,
+      "y": 459,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 382,
+      "y": 772,
+      "u": false
+     },
+     {
+      "t": "White tip",
+      "x": 420,
+      "y": 106,
+      "u": true
+     },
+     {
+      "t": "Tail feather",
+      "x": 836,
+      "y": 83,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 770,
+      "y": 380,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 776,
+      "y": 663,
+      "u": false
+     }
     ]
    },
    "size": 1,
@@ -10756,7 +13163,8 @@
   },
   "bkctit": {
    "wc": {
-    "m": "species/bkctit/wc-m.jpg"
+    "m": "species/bkctit/wc-m.jpg",
+    "feather": "species/bkctit/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -10780,7 +13188,8 @@
     "full": "species/bkctit/an-full.jpg",
     "skull": "species/bkctit/an-skull.jpg",
     "third": "species/bkctit/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/bkctit/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -10974,6 +13383,50 @@
       "y": 403,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 450,
+      "y": 71,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 347,
+      "y": 423,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 380,
+      "y": 435,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 414,
+      "y": 753,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 784,
+      "y": 72,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 751,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 746,
+      "y": 663,
+      "u": false
+     }
     ]
    },
    "size": 0.8,
@@ -10987,7 +13440,8 @@
   "paibun": {
    "wc": {
     "m": "species/paibun/wc-m.jpg",
-    "f": "species/paibun/wc-f.jpg"
+    "f": "species/paibun/wc-f.jpg",
+    "feather": "species/paibun/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -11134,39 +13588,45 @@
     ],
     "third": [
      {
-      "t": "Feather tip",
-      "x": 506,
-      "y": 121,
+      "t": "Wing feather",
+      "x": 451,
+      "y": 79,
       "u": false
      },
      {
       "t": "Outer vane",
-      "x": 414,
-      "y": 372,
-      "u": false
-     },
-     {
-      "t": "Inner vane",
-      "x": 498,
-      "y": 394,
+      "x": 394,
+      "y": 403,
       "u": false
      },
      {
       "t": "Rachis (shaft)",
-      "x": 450,
-      "y": 475,
+      "x": 410,
+      "y": 448,
       "u": false
      },
      {
       "t": "Calamus (quill)",
-      "x": 476,
-      "y": 762,
+      "x": 442,
+      "y": 771,
       "u": false
      },
      {
-      "t": "Barbs",
-      "x": 512,
-      "y": 206,
+      "t": "Tail feather",
+      "x": 746,
+      "y": 77,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 774,
+      "y": 358,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 726,
+      "y": 685,
       "u": false
      }
     ]
@@ -11181,7 +13641,8 @@
   },
   "stfly": {
    "wc": {
-    "m": "species/stfly/wc-m.jpg"
+    "m": "species/stfly/wc-m.jpg",
+    "feather": "species/stfly/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -11205,7 +13666,8 @@
     "full": "species/stfly/an-full.jpg",
     "skull": "species/stfly/an-skull.jpg",
     "third": "species/stfly/an-third.jpg",
-    "thirdName": "Tail"
+    "thirdName": "Tail",
+    "feather": "species/stfly/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -11375,6 +13837,62 @@
       "y": 328,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 373,
+      "y": 312,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 341,
+      "y": 511,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 356,
+      "y": 547,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 382,
+      "y": 793,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 746,
+      "y": 30,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 726,
+      "y": 502,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 740,
+      "y": 740,
+      "u": false
+     },
+     {
+      "t": "Solid black tip",
+      "x": 734,
+      "y": 161,
+      "u": true
+     },
+     {
+      "t": "Thin pale edge",
+      "x": 334,
+      "y": 430,
+      "u": true
+     }
     ]
    },
    "size": 1,
@@ -11388,7 +13906,8 @@
   "verfly": {
    "wc": {
     "m": "species/verfly/wc-m.jpg",
-    "f": "species/verfly/wc-f.jpg"
+    "f": "species/verfly/wc-f.jpg",
+    "feather": "species/verfly/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -11412,7 +13931,8 @@
     "full": "species/verfly/an-full.jpg",
     "skull": "species/verfly/an-skull.jpg",
     "third": "species/verfly/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/verfly/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -11600,6 +14120,50 @@
       "y": 255,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 448,
+      "y": 59,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 348,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 383,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 413,
+      "y": 757,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 806,
+      "y": 85,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 756,
+      "y": 412,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 738,
+      "y": 668,
+      "u": false
+     }
     ]
    },
    "size": 0.78,
@@ -11613,7 +14177,8 @@
   "gofwoo": {
    "wc": {
     "m": "species/gofwoo/wc-m.jpg",
-    "f": "species/gofwoo/wc-f.jpg"
+    "f": "species/gofwoo/wc-f.jpg",
+    "feather": "species/gofwoo/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -11637,7 +14202,8 @@
     "full": "species/gofwoo/an-full.jpg",
     "skull": "species/gofwoo/an-skull.jpg",
     "third": "species/gofwoo/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/gofwoo/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -11837,6 +14403,68 @@
       "y": 635,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 373,
+      "y": 64,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 286,
+      "y": 381,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 306,
+      "y": 488,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 342,
+      "y": 781,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 854,
+      "y": 59,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 884,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 806,
+      "y": 699,
+      "u": false
+     },
+     {
+      "t": "Black outer half",
+      "x": 370,
+      "y": 197,
+      "u": true
+     },
+     {
+      "t": "White lower half",
+      "x": 348,
+      "y": 461,
+      "u": true
+     },
+     {
+      "t": "Black notches",
+      "x": 358,
+      "y": 558,
+      "u": true
+     }
     ]
    },
    "size": 0.95,
@@ -11850,7 +14478,8 @@
   "bkchum": {
    "wc": {
     "m": "species/bkchum/wc-m.jpg",
-    "f": "species/bkchum/wc-f.jpg"
+    "f": "species/bkchum/wc-f.jpg",
+    "feather": "species/bkchum/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -11874,7 +14503,8 @@
     "full": "species/bkchum/an-full.jpg",
     "skull": "species/bkchum/an-skull.jpg",
     "third": "species/bkchum/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/bkchum/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -12044,6 +14674,50 @@
       "y": 417,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 500,
+      "y": 73,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 350,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 374,
+      "y": 448,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 395,
+      "y": 751,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 808,
+      "y": 167,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 828,
+      "y": 475,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 774,
+      "y": 636,
+      "u": false
+     }
     ]
    },
    "size": 0.62,
@@ -12057,7 +14731,8 @@
   "pilwoo": {
    "wc": {
     "m": "species/pilwoo/wc-m.jpg",
-    "f": "species/pilwoo/wc-f.jpg"
+    "f": "species/pilwoo/wc-f.jpg",
+    "feather": "species/pilwoo/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -12081,7 +14756,8 @@
     "full": "species/pilwoo/an-full.jpg",
     "skull": "species/pilwoo/an-skull.jpg",
     "third": "species/pilwoo/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/pilwoo/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -12275,6 +14951,56 @@
       "y": 596,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 444,
+      "y": 64,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 368,
+      "y": 392,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 398,
+      "y": 409,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 420,
+      "y": 764,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 779,
+      "y": 70,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 798,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 802,
+      "y": 672,
+      "u": false
+     },
+     {
+      "t": "White vane base",
+      "x": 442,
+      "y": 575,
+      "u": true
+     }
     ]
    },
    "size": 1.1,
@@ -12288,7 +15014,8 @@
   "purfin": {
    "wc": {
     "m": "species/purfin/wc-m.jpg",
-    "f": "species/purfin/wc-f.jpg"
+    "f": "species/purfin/wc-f.jpg",
+    "feather": "species/purfin/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -12312,7 +15039,8 @@
     "full": "species/purfin/an-full.jpg",
     "skull": "species/purfin/an-skull.jpg",
     "third": "species/purfin/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/purfin/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -12500,6 +15228,50 @@
       "y": 370,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 448,
+      "y": 76,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 390,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 408,
+      "y": 466,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 442,
+      "y": 735,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 738,
+      "y": 100,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 774,
+      "y": 376,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 702,
+      "y": 659,
+      "u": false
+     }
     ]
    },
    "size": 0.82,
@@ -12513,7 +15285,8 @@
   "eastow": {
    "wc": {
     "m": "species/eastow/wc-m.jpg",
-    "f": "species/eastow/wc-f.jpg"
+    "f": "species/eastow/wc-f.jpg",
+    "feather": "species/eastow/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -12537,7 +15310,8 @@
     "full": "species/eastow/an-full.jpg",
     "skull": "species/eastow/an-skull.jpg",
     "third": "species/eastow/an-third.jpg",
-    "thirdName": "Wings spread"
+    "thirdName": "Wings spread",
+    "feather": "species/eastow/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -12731,6 +15505,62 @@
       "y": 462,
       "u": true
      }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 472,
+      "y": 98,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 420,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 436,
+      "y": 493,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 469,
+      "y": 758,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 722,
+      "y": 64,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 766,
+      "y": 439,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 702,
+      "y": 701,
+      "u": false
+     },
+     {
+      "t": "Thin white edge",
+      "x": 414,
+      "y": 520,
+      "u": true
+     },
+     {
+      "t": "White terminal patch",
+      "x": 750,
+      "y": 179,
+      "u": true
+     }
     ]
    },
    "size": 0.92,
@@ -12744,7 +15574,8 @@
   "yelwar": {
    "wc": {
     "m": "species/yelwar/wc-m.jpg",
-    "f": "species/yelwar/wc-f.jpg"
+    "f": "species/yelwar/wc-f.jpg",
+    "feather": "species/yelwar/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -12963,7 +15794,8 @@
   "rthhum": {
    "wc": {
     "m": "species/rthhum/wc-m.jpg",
-    "f": "species/rthhum/wc-f.jpg"
+    "f": "species/rthhum/wc-f.jpg",
+    "feather": "species/rthhum/wc-feather.jpg"
    },
    "home": {
     "wc": {
@@ -12987,7 +15819,8 @@
     "full": "species/rthhum/an-full.jpg",
     "skull": "species/rthhum/an-skull.jpg",
     "third": "species/rthhum/an-third.jpg",
-    "thirdName": "Head"
+    "thirdName": "Head",
+    "feather": "species/rthhum/an-feather.jpg"
    },
    "labels": {
     "full": [
@@ -13180,6 +16013,50 @@
       "x": 654,
       "y": 466,
       "u": true
+     }
+    ],
+    "feather": [
+     {
+      "t": "Wing feather",
+      "x": 500,
+      "y": 61,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 395,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 420,
+      "y": 466,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 460,
+      "y": 753,
+      "u": false
+     },
+     {
+      "t": "Tail feather",
+      "x": 752,
+      "y": 169,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 736,
+      "y": 556,
+      "u": false
+     },
+     {
+      "t": "Downy barbs",
+      "x": 728,
+      "y": 685,
+      "u": false
      }
     ]
    },

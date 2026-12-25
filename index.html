@@ -159,6 +159,7 @@ body.an .gt.sel,body.an .gt.hit2,body.an .gt:focus-visible{border-color:var(--in
 .card h2{font:600 clamp(30px,4.5vw,46px)/1.05 var(--serif);margin:0}
 .sci{font:italic 500 20px var(--serif);color:var(--soft);margin:2px 0 14px}
 .plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:18px;margin:6px 0 10px;position:relative}
+@media(max-width:620px){.plates.n3{grid-template-columns:1fr 1fr}.plates.n3 .plate:last-child{grid-column:1/-1;width:calc(50% - 9px);justify-self:center}}
 .plate{text-align:center;font:500 13px var(--sans);color:var(--soft)}
 .plate .fig{position:relative}
 .plate svg,.plate img{width:100%;height:auto;display:block}
