@@ -636,7 +636,7 @@ const BOLD = ['hook', 'hummer', 'spear', 'duck', 'corm', 'cone'];   // bills a c
 // Plates that do not match the real bird, found in the accuracy check of 2026-12-25. The game skips them until they are redrawn.
 const SKIP = {
   skull: ['annhum', 'yerwar', 'coohaw'],                          // bill drawn curved instead of straight (two), hook far too long
-  third: ['doccor', 'eursta', 'cedwax', 'indbun', 'paibun']       // hind toe not webbed; feather patterns that are not this bird's
+  third: ['doccor']                                              // hind toe not webbed
 };
 const KIN = [   // birds of one color or build, for round 3
   ['norcar', 'scatan', 'verfly', 'houfin'], ['lesgol', 'amegfi', 'balori', 'yerwar'], ['amecro', 'grtgra', 'eursta', 'rewbla', 'blkpho'],
