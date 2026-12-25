@@ -48,6 +48,7 @@ g.bird:active .tapdot{fill:var(--ochre)}
 #infoBtn{left:calc(18px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top))}
 .ic svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 #modeBtn{left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom))}
+#gameBtn{right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top))}
 #zipBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
 #night{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 30s}
 .veil{position:fixed;inset:0;background:color-mix(in srgb,var(--paper) 70%,transparent);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -69,6 +70,43 @@ g.bird:active .tapdot{fill:var(--ochre)}
 #placeCard svg{width:64px;height:64px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
 #placeCard h2{margin:0;font:600 clamp(38px,7vw,64px)/1.1 var(--serif)}
 #placeCard p{margin:8px 0 0;font:500 clamp(18px,2.6vw,24px) var(--serif);color:var(--soft)}
+/* ---------- Matching game ---------- */
+#game{z-index:12;padding:0;background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+#game>.xbtn{position:absolute;z-index:3;margin:0;float:none;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right))}
+.gboard{--sq:min((100dvh - 64px) / 3,(100vw - 420px) / 2,300px);display:grid;grid-template:"l m r" auto / var(--sq) minmax(240px,320px) var(--sq);align-items:center;justify-content:center;width:100%}
+.gcol{display:grid;gap:14px}
+.gcol.l{grid-area:l}.gcol.r{grid-area:r}
+.gmid{grid-area:m;text-align:center;padding:0 22px;display:grid;gap:22px;justify-items:center}
+.gdots{display:flex;gap:12px}
+.gdots i{width:11px;height:11px;border-radius:50%;border:1.4px solid var(--ink);opacity:.55}
+.gdots i.on{background:var(--ochre);border-color:var(--ochre);opacity:1}
+body.an .gdots i.on{background:var(--ink);border-color:var(--ink)}
+.gsay{min-height:150px;display:grid;align-content:center;gap:6px}
+.gsay h2{margin:0;font:600 clamp(28px,3.4vw,38px)/1.08 var(--serif)}
+.gsay p{margin:0;font:500 20px/1.35 var(--serif);color:var(--soft)}
+.gt{position:relative;width:var(--sq);height:var(--sq);padding:0;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:6px;background:transparent;cursor:pointer;overflow:hidden;opacity:0;transition:opacity .9s,box-shadow .2s,border-color .2s}
+.gt.in{opacity:1}
+.gt img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-mask:linear-gradient(transparent 12.7%,#000 20%,#000 80%,transparent 87.3%);mask:linear-gradient(transparent 12.7%,#000 20%,#000 80%,transparent 87.3%)}
+.gt.sel,.gt.hit2,.gt:focus-visible{border-color:var(--ochre);box-shadow:0 0 0 4px var(--ochre);outline:none}
+.gt.hit2{border-color:var(--sage);box-shadow:0 0 0 4px var(--sage)}
+body.an .gt.sel,body.an .gt.hit2,body.an .gt:focus-visible{border-color:var(--ink);box-shadow:0 0 0 4px var(--ink)}
+.gt.no{border-color:var(--terra);animation:nudge .5s}
+@keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.listen .gt.in:not(.hit2):not(.gone){opacity:.4}
+.gt.gone{opacity:0;pointer-events:none}
+.gend{width:min(760px,100%);padding:32px;text-align:center}
+.gend h2{margin:0;font:600 clamp(40px,6vw,58px)/1.05 var(--serif)}
+.gseen{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;margin:0 0 26px}
+.gseen figure{margin:0;width:min(200px,28%);font:500 17px/1.2 var(--serif)}
+.gseen img{width:100%;display:block;mix-blend-mode:multiply}
+.gbtns{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.gbtns .pill{min-height:56px;padding:0 28px;font:500 21px var(--serif)}
+.gbtns .pill svg{width:26px;height:26px;stroke-linecap:round;stroke-linejoin:round}
+.gbtns .pill.main{background:color-mix(in srgb,var(--ochre) 24%,transparent);border-color:color-mix(in srgb,var(--ochre) 60%,transparent)}
+@media (max-aspect-ratio:1/1){
+  .gboard{--sq:min((100dvh - 300px) / 3,(100vw - 72px) / 2,380px);grid-template:"m m" auto "l r" auto / var(--sq) var(--sq);column-gap:clamp(20px,8vw,96px);row-gap:16px}
+  .gmid{gap:8px;padding:0 60px}.gsay{min-height:112px}
+}
 /* ---------- About page ---------- */
 .v-wc{--paper:#F5F2EB;--ink:#4A3527;--soft:#8C7663}
 .v-an{--paper:#F3F0E8;--ink:#2B2621;--soft:#6B6258}
@@ -196,6 +234,7 @@ g.bird:active .tapdot{fill:var(--ochre)}
 </main>
 
 <button class="ic" id="infoBtn" aria-label="About this app"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
+<button class="ic" id="gameBtn" aria-label="Matching game"><svg viewBox="0 0 24 24"><path d="M4 8h4.2a2.3 2.3 0 1 1 4.4 0H17v4.4a2.3 2.3 0 1 1 0 4.4V21H4v-4.2a2.3 2.3 0 1 0 0-4.4z"/></svg></button>
 <button class="ic" id="modeBtn" aria-label="Switch art mode"></button>
 <button class="ic" id="zipBtn" aria-label="Set location"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
 
@@ -204,6 +243,7 @@ g.bird:active .tapdot{fill:var(--ochre)}
 
 <div class="veil" id="about" role="dialog" aria-modal="true" aria-label="About Bird Friends"><div class="aboutpg" id="aboutpg"></div></div>
 
+<div class="veil" id="game" role="dialog" aria-modal="true" aria-label="Matching game"></div>
 <div id="placeCard" aria-live="polite"></div>
 <div class="veil" id="zip" role="dialog" aria-modal="true" aria-label="Location">
   <div id="loc">

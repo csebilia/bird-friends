@@ -444,6 +444,7 @@ setInterval(() => { const a = () => Math.round(Math.random() * 16 - 8); $('stage
 // ---------- About page (info button, upper left) ----------
 let aboutT;
 const KEY_ICONS = {
+  game: '<svg viewBox="0 0 24 24"><path d="M4 8h4.2a2.3 2.3 0 1 1 4.4 0H17v4.4a2.3 2.3 0 1 1 0 4.4V21H4v-4.2a2.3 2.3 0 1 0 0-4.4z"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>',
   pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
   bird: '<svg viewBox="0 0 24 24"><path d="M4 15c3 0 5-1 6.5-3.5C12 9 13.5 7 16 7c1.6 0 2.6.8 3.2 1.6L21.5 9l-2 .9c0 4.6-3.6 8.1-8.5 8.1H4z"/><path d="M9 18l-1.5 3M12 18l-.5 3"/><circle cx="16.3" cy="9" r=".5" fill="currentColor"/></svg>'
@@ -539,6 +540,7 @@ function openAbout() {
       <div>${k.bird}<span><b>Tap a bird</b>Opens its card. The birds change as new sightings come in, about every 10 minutes.</span></div>
       <div>${ICON.wc}<span><b>Lower left: art style</b>Switches between watercolor and black-and-white anatomical engraving. In engraving style, each bird is labeled with its name.</span></div>
       <div>${k.pin}<span><b>Lower right: location</b>Choose a family house, a city, or type a zip code. Whichever you tap last is used.</span></div>
+      <div>${k.game}<span><b>Upper right: matching game</b>Three rounds of matching each bird to a drawing of its skull, head, foot, wings or feathers. The first round uses the birds at your location.</span></div>
       <div>${k.info}<span><b>Upper left: about</b>Opens this page.</span></div>
     </div>
     <p style="margin-top:14px">The branch follows the seasons on its own, from spring blossom to bare winter limbs.</p>
@@ -559,6 +561,138 @@ function closeAbout() { $('about').classList.remove('on'); clearTimeout(aboutT);
 $('infoBtn').onclick = openAbout;
 $('about').addEventListener('scroll', () => { clearTimeout(aboutT); aboutT = setTimeout(closeAbout, 300000); }, { passive: true });
 addEventListener('resize', () => { if ($('about').classList.contains('on')) wireLeads(); });
+
+// ---------- matching game (puzzle button, upper right) ----------
+// Three rounds of three pairs: a watercolor on the left, one engraving of the same bird on the right.
+// Every round mixes parts (chris 2026-12-25): one skull and two of the plates special to each bird.
+// Round 1 uses the birds of the chosen place; rounds 2 and 3 use every bird and get harder.
+// Made for a five-year-old: no score, no timer, and every round can be solved by looking, because the skull's bill
+// never resembles another bill in the round and at most one plate is a foot, skeleton or loose feather.
+// A new bird needs a line in BILL before its skull is used; without one its other plate still appears.
+const BILL = {
+  hook: ['rethaw', 'coohaw', 'turvul', 'monpar1'], hummer: ['annhum', 'bkchum'], spear: ['grbher3', 'greegr', 'ycnher', 'belkin'],
+  duck: ['wooduc'], corm: ['doccor'], chisel: ['norfli', 'dowwoo', 'rebwoo', 'gofwoo'],
+  cone: ['houfin', 'lesgol', 'houspa', 'whcspa', 'norcar', 'caltow', 'amegfi', 'robgro', 'indbun', 'paibun', 'daejun'],
+  dove: ['moudov', 'eurcol', 'whwdov'], wren: ['bewwre', 'carwre'], stout: ['amecro', 'grtgra', 'blujay', 'cowscj1', 'eursta'],
+  thin: ['yerwar', 'ruckin', 'blkpho', 'verfly', 'stfly'], tit: ['bkcchi', 'tuftit', 'bkctit']
+};
+const BILL_SAY = {
+  hook: 'A hooked bill, strong enough to tear food apart.', hummer: 'A long, thin bill for reaching into flowers.', spear: 'A long, pointed bill for catching fish and other prey.',
+  duck: 'A broad, flat bill for feeding at the water.', corm: 'A long bill with a hooked tip for gripping fish.', chisel: 'A straight, sturdy bill for working on wood.',
+  cone: 'A short, cone-shaped bill for cracking seeds.', dove: 'A small, slender bill for picking up seeds.', wren: 'A thin, curved bill for poking into small gaps.',
+  tit: 'A short, sturdy bill for seeds and insects.',
+  stout: 'A strong, all-purpose bill for many kinds of food.', thin: 'A small, slim bill for catching insects.'
+};
+const billOf = sp => Object.keys(BILL).find(k => BILL[k].includes(sp.id)) || sp.id;
+const EASY_BILLS = ['hook', 'hummer', 'spear', 'duck', 'corm', 'cone'];   // round 1 skulls: shapes a child can spot
+const KIN = [   // birds of one color or build, for round 3
+  ['norcar', 'scatan', 'verfly', 'houfin'], ['lesgol', 'amegfi', 'balori', 'yerwar'], ['amecro', 'grtgra', 'eursta', 'rewbla', 'blkpho'],
+  ['blujay', 'cowscj1', 'easblu', 'indbun', 'belkin'], ['tuftit', 'bkctit', 'bkcchi', 'normoc', 'daejun'],
+  ['bewwre', 'carwre', 'herthr', 'houspa', 'whcspa', 'caltow'], ['grbher3', 'greegr', 'ycnher', 'doccor']
+];
+const kinOf = sp => KIN.findIndex(k => k.includes(sp.id));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+const AGAIN = '<svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.5v4h-4"/></svg>';
+const G = { round: 0, sel: null, busy: false, left: 0, rounds: [], run: 0 };
+let gameT, gAudio;
+const thirdOf = s => S.approved[s.id].an.thirdName, isBlind = s => ['Foot', 'Skeleton', 'Feathers'].includes(thirdOf(s));   // plates that show no face or plumage pattern
+function dealRound(pool, level) {   // returns [{ sp, kind }] with the skull first, or null
+  const kin = level === 3 ? shuffle(KIN) : [null];
+  for (const k of kin) {
+    const from = k ? pool.filter(s => k.includes(s.id)) : pool;
+    for (const a of shuffle(from.filter(s => BILL[billOf(s)] && (level > 1 || EASY_BILLS.includes(billOf(s)))))) {
+      const rest = shuffle(from.filter(s => s !== a && billOf(s) !== billOf(a)));
+      for (const b of rest) for (const c of rest) {
+        if (b === c || thirdOf(b) === thirdOf(c)) continue;
+        const blind = isBlind(b) + isBlind(c);
+        if (level === 1 ? blind : level === 2 ? blind !== 1 : blind > 1) continue;
+        if (level < 3 && [[a, b], [a, c], [b, c]].some(([x, y]) => billOf(x) === billOf(y) || (kinOf(x) >= 0 && kinOf(x) === kinOf(y)))) continue;   // no lookalikes yet
+        return [{ sp: a, kind: 'skull' }, { sp: b, kind: 'third' }, { sp: c, kind: 'third' }];
+      }
+    }
+  }
+  return null;
+}
+function dealGame() {
+  const p = place(), out = [];
+  let pool = S.lib.filter(s => S.approved[s.id]?.wc?.m && S.approved[s.id].an?.skull && S.approved[s.id].an.third);
+  for (const level of [1, 2, 3]) {
+    const r = dealRound(level === 1 ? pool.filter(s => stOf(s, p)) : pool, level);
+    if (r) { out.push(r); pool = pool.filter(s => !r.some(x => x.sp === s)); }   // no bird twice in a game
+  }
+  return out;
+}
+const stopSong = () => { if (gAudio) { gAudio.pause(); gAudio = null; } };
+const gameIdle = () => { clearTimeout(gameT); gameT = setTimeout(closeGame, 180000); };   // a wall display always finds its way back to the birds
+const after = (ms, f) => { const run = G.run; setTimeout(() => { if (run === G.run) f(); }, ms); };   // dropped if the game was closed or restarted
+function openGame() {
+  G.run++; G.rounds = dealGame(); G.round = 0;
+  if (!G.rounds.length) return;
+  stopSong(); $('game').classList.add('on'); gameIdle(); startRound();
+}
+function closeGame() { G.run++; stopSong(); clearTimeout(gameT); $('game').classList.remove('on'); $('game').innerHTML = ''; }
+const say = (h, p = '') => { $('gsay').innerHTML = `<h2>${esc(h)}</h2>${p ? `<p>${esc(p)}</p>` : ''}`; };
+function gameShell(html) {
+  $('game').innerHTML = `<button class="xbtn" id="gx" aria-label="Back to the birds">${ICON.close}</button>${html}`;
+  $('gx').onclick = closeGame;
+}
+function matchPaper(b, im) {   // plates are wider than the square: continue each plate's own paper color above and below it
+  try {
+    const c = document.createElement('canvas'), n = 12; c.width = n; c.height = 9;
+    const x = c.getContext('2d'); x.drawImage(im, 0, 0, n, 9);
+    const row = y => { const d = x.getImageData(0, y, n, 1).data, m = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) m[k] += d[i + k] / n; return `rgb(${m.map(Math.round).join(',')})`; };
+    b.style.background = `linear-gradient(${row(0)} 20%,${row(8)} 80%)`;
+  } catch {}
+}
+function startRound() {
+  const pairs = G.rounds[G.round];
+  G.sel = null; G.busy = false; G.left = pairs.length;
+  const tile = side => ({ sp: s, kind }, i) => { const ap = S.approved[s.id];   // the label never names the bird
+    return `<button class="gt" data-side="${side}" data-id="${esc(s.id)}" aria-label="${side === 'l' ? 'Bird' : 'Drawing'} ${i + 1}"><img src="${esc(side === 'l' ? ap.wc.m : ap.an[kind])}" alt="" draggable="false"></button>`; };
+  gameShell(`<div class="gboard"><div class="gcol l">${shuffle(pairs).map(tile('l')).join('')}</div>
+    <div class="gmid"><div class="gdots" role="img" aria-label="Round ${G.round + 1} of ${G.rounds.length}">${G.rounds.map((_, i) => `<i class="${i <= G.round ? 'on' : ''}"></i>`).join('')}</div><div class="gsay" id="gsay" aria-live="polite"></div></div>
+    <div class="gcol r">${shuffle(pairs).map(tile('r')).join('')}</div></div>`);
+  say(`Round ${G.round + 1}`, 'Tap a bird, then tap the drawing that belongs to it.');
+  const run = G.run;
+  document.querySelectorAll('#game .gt').forEach(b => {
+    b.onclick = () => tapTile(b);
+    const im = b.firstElementChild, show = () => { matchPaper(b, im); if (run === G.run) b.classList.add('in'); };
+    im.decode ? im.decode().then(show, show) : show();
+  });
+}
+function tapTile(b) {
+  gameIdle();
+  if (G.busy || b.classList.contains('gone') || b.classList.contains('hit2')) return;
+  const a = G.sel;
+  if (a === b) { b.classList.remove('sel'); G.sel = null; return; }
+  if (!a || a.dataset.side === b.dataset.side) { a?.classList.remove('sel'); b.classList.add('sel'); G.sel = b; return; }
+  G.sel = null; G.busy = true; a.classList.remove('sel');
+  if (a.dataset.id !== b.dataset.id) {
+    [a, b].forEach(t => t.classList.add('no'));
+    return after(600, () => { [a, b].forEach(t => t.classList.remove('no')); G.busy = false; });
+  }
+  const { sp, kind } = G.rounds[G.round].find(x => x.sp.id === a.dataset.id), au = S.approved[sp.id].audio;
+  [a, b].forEach(t => t.classList.add('hit2')); $('game').classList.add('listen');
+  say(sp.com, (kind === 'skull' && BILL_SAY[billOf(sp)]) || thirdOf(sp));
+  G.left--;
+  let started = false;
+  const hold = () => { if (started) return; started = true; after(4000, () => {   // the song plays for four seconds, then the pair fades
+    stopSong(); [a, b].forEach(t => { t.classList.add('gone'); t.classList.remove('hit2'); t.tabIndex = -1; });
+    $('game').classList.remove('listen'); G.busy = false;
+    if (!G.left) after(1100, () => { G.round++; G.round < G.rounds.length ? startRound() : endGame(); });
+  }); };
+  stopSong();
+  if (au) { gAudio = new Audio(au.src); gAudio.volume = .6; gAudio.onplaying = hold; gAudio.play().catch(hold); }
+  after(au ? 1500 : 0, hold);   // no sound, or a slow one, never holds up the game
+}
+function endGame() {
+  const birds = G.rounds.flat().map(x => x.sp);
+  gameShell(`<div class="gend"><div class="gseen">${birds.map(s => `<figure><img src="${esc(S.approved[s.id].wc.m)}" alt="">${esc(s.com)}</figure>`).join('')}</div>
+    <h2>Play again?</h2>
+    <div class="gbtns"><button class="pill main" id="gy">${AGAIN}Play again</button><button class="pill" id="gn">${KEY_ICONS.bird}Back to the birds</button></div></div>`);
+  $('gy').onclick = openGame; $('gn').onclick = closeGame; gameIdle();
+}
+$('gameBtn').onclick = openGame;
 
 // ---------- boot ----------
 (async () => {
