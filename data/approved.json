@@ -10747,6 +10747,1306 @@
     "xc": "XC332246",
     "license": "CC BY-NC-SA 4.0"
    }
+  },
+  "bkctit": {
+   "wc": {
+    "m": "species/bkctit/wc-m.jpg"
+   },
+   "home": {
+    "wc": {
+     "src": "species/bkctit/home-wc.webp",
+     "w": 506,
+     "h": 389,
+     "bare": true,
+     "fx": 0.452,
+     "fy": 0.99
+    },
+    "an": {
+     "src": "species/bkctit/home-an.webp",
+     "w": 481,
+     "h": 378,
+     "bare": true,
+     "fx": 0.416,
+     "fy": 0.989
+    }
+   },
+   "an": {
+    "full": "species/bkctit/an-full.jpg",
+    "skull": "species/bkctit/an-skull.jpg",
+    "third": "species/bkctit/an-third.jpg",
+    "thirdName": "Head"
+   },
+   "labels": {
+    "full": [
+     {
+      "t": "tall pointed black crest",
+      "x": 398,
+      "y": 200,
+      "u": true
+     },
+     {
+      "t": "pale whitish forehead patch",
+      "x": 320,
+      "y": 283,
+      "u": true
+     },
+     {
+      "t": "Bill",
+      "x": 284,
+      "y": 311,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 364,
+      "y": 289,
+      "u": false
+     },
+     {
+      "t": "Nape",
+      "x": 475,
+      "y": 292,
+      "u": false
+     },
+     {
+      "t": "Mantle (upper back)",
+      "x": 572,
+      "y": 346,
+      "u": false
+     },
+     {
+      "t": "Wing coverts",
+      "x": 542,
+      "y": 432,
+      "u": false
+     },
+     {
+      "t": "Primaries",
+      "x": 780,
+      "y": 472,
+      "u": false
+     },
+     {
+      "t": "Tail",
+      "x": 941,
+      "y": 547,
+      "u": false
+     },
+     {
+      "t": "Breast",
+      "x": 413,
+      "y": 452,
+      "u": false
+     },
+     {
+      "t": "Belly",
+      "x": 521,
+      "y": 526,
+      "u": false
+     },
+     {
+      "t": "Legs",
+      "x": 601,
+      "y": 644,
+      "u": false
+     }
+    ],
+    "skull": [
+     {
+      "t": "Premaxilla (upper bill bone)",
+      "x": 271,
+      "y": 478,
+      "u": false
+     },
+     {
+      "t": "Nasal opening",
+      "x": 354,
+      "y": 439,
+      "u": false
+     },
+     {
+      "t": "Eye socket (orbit)",
+      "x": 582,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Sclerotic ring",
+      "x": 654,
+      "y": 313,
+      "u": false
+     },
+     {
+      "t": "Braincase",
+      "x": 900,
+      "y": 319,
+      "u": false
+     },
+     {
+      "t": "Jugal bar",
+      "x": 640,
+      "y": 563,
+      "u": false
+     },
+     {
+      "t": "Lower jaw (mandible)",
+      "x": 590,
+      "y": 597,
+      "u": false
+     },
+     {
+      "t": "Jaw hinge (quadrate)",
+      "x": 848,
+      "y": 564,
+      "u": false
+     }
+    ],
+    "third": [
+     {
+      "t": "Upper mandible",
+      "x": 330,
+      "y": 479,
+      "u": false
+     },
+     {
+      "t": "Lower mandible",
+      "x": 348,
+      "y": 520,
+      "u": false
+     },
+     {
+      "t": "Nostril",
+      "x": 397,
+      "y": 480,
+      "u": false
+     },
+     {
+      "t": "Lores",
+      "x": 450,
+      "y": 452,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 558,
+      "y": 450,
+      "u": false
+     },
+     {
+      "t": "Crown",
+      "x": 552,
+      "y": 300,
+      "u": false
+     },
+     {
+      "t": "Ear coverts",
+      "x": 660,
+      "y": 506,
+      "u": false
+     },
+     {
+      "t": "Throat",
+      "x": 504,
+      "y": 636,
+      "u": false
+     },
+     {
+      "t": "Nape",
+      "x": 834,
+      "y": 529,
+      "u": false
+     },
+     {
+      "t": "tall pointed black crest",
+      "x": 660,
+      "y": 161,
+      "u": true
+     },
+     {
+      "t": "pale whitish forehead patch",
+      "x": 426,
+      "y": 403,
+      "u": true
+     }
+    ]
+   },
+   "size": 0.8,
+   "audio": {
+    "src": "species/bkctit/song.mp3",
+    "recordist": "Jacob R. Saucier",
+    "xc": "XC404703",
+    "license": "CC BY-NC-SA 4.0"
+   }
+  },
+  "paibun": {
+   "wc": {
+    "m": "species/paibun/wc-m.jpg",
+    "f": "species/paibun/wc-f.jpg"
+   },
+   "home": {
+    "wc": {
+     "src": "species/paibun/home-wc.webp",
+     "w": 491,
+     "h": 345,
+     "bare": true,
+     "fx": 0.371,
+     "fy": 0.988
+    },
+    "an": {
+     "src": "species/paibun/home-an.webp",
+     "w": 498,
+     "h": 296,
+     "bare": true,
+     "fx": 0.459,
+     "fy": 0.986
+    }
+   },
+   "an": {
+    "full": "species/paibun/an-full.jpg",
+    "skull": "species/paibun/an-skull.jpg",
+    "third": "species/paibun/an-third.jpg",
+    "thirdName": "Feathers"
+   },
+   "labels": {
+    "full": [
+     {
+      "t": "Crown",
+      "x": 331,
+      "y": 202,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 320,
+      "y": 245,
+      "u": false
+     },
+     {
+      "t": "Bill",
+      "x": 245,
+      "y": 260,
+      "u": false
+     },
+     {
+      "t": "Breast",
+      "x": 382,
+      "y": 388,
+      "u": false
+     },
+     {
+      "t": "Belly",
+      "x": 516,
+      "y": 481,
+      "u": false
+     },
+     {
+      "t": "Wing coverts",
+      "x": 524,
+      "y": 374,
+      "u": false
+     },
+     {
+      "t": "Primaries",
+      "x": 746,
+      "y": 430,
+      "u": false
+     },
+     {
+      "t": "Tail",
+      "x": 934,
+      "y": 282,
+      "u": false
+     },
+     {
+      "t": "Legs",
+      "x": 618,
+      "y": 578,
+      "u": false
+     },
+     {
+      "t": "distinct pale eye-ring",
+      "x": 325,
+      "y": 233,
+      "u": true
+     },
+     {
+      "t": "darker toned head patch",
+      "x": 366,
+      "y": 285,
+      "u": true
+     }
+    ],
+    "skull": [
+     {
+      "t": "Premaxilla (upper bill bone)",
+      "x": 320,
+      "y": 437,
+      "u": false
+     },
+     {
+      "t": "Nasal opening",
+      "x": 414,
+      "y": 401,
+      "u": false
+     },
+     {
+      "t": "Eye socket (orbit)",
+      "x": 642,
+      "y": 406,
+      "u": false
+     },
+     {
+      "t": "Sclerotic ring",
+      "x": 766,
+      "y": 399,
+      "u": false
+     },
+     {
+      "t": "Braincase",
+      "x": 884,
+      "y": 321,
+      "u": false
+     },
+     {
+      "t": "Jugal bar",
+      "x": 714,
+      "y": 563,
+      "u": false
+     },
+     {
+      "t": "Lower jaw (mandible)",
+      "x": 420,
+      "y": 572,
+      "u": false
+     },
+     {
+      "t": "Jaw hinge (quadrate)",
+      "x": 937,
+      "y": 539,
+      "u": false
+     }
+    ],
+    "third": [
+     {
+      "t": "Feather tip",
+      "x": 506,
+      "y": 121,
+      "u": false
+     },
+     {
+      "t": "Outer vane",
+      "x": 414,
+      "y": 372,
+      "u": false
+     },
+     {
+      "t": "Inner vane",
+      "x": 498,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Rachis (shaft)",
+      "x": 450,
+      "y": 475,
+      "u": false
+     },
+     {
+      "t": "Calamus (quill)",
+      "x": 476,
+      "y": 762,
+      "u": false
+     },
+     {
+      "t": "Barbs",
+      "x": 512,
+      "y": 206,
+      "u": false
+     }
+    ]
+   },
+   "size": 0.78,
+   "audio": {
+    "src": "species/paibun/song.mp3",
+    "recordist": "Jacob R. Saucier",
+    "xc": "XC404576",
+    "license": "CC BY-NC-SA 4.0"
+   }
+  },
+  "stfly": {
+   "wc": {
+    "m": "species/stfly/wc-m.jpg"
+   },
+   "home": {
+    "wc": {
+     "src": "species/stfly/home-wc.webp",
+     "w": 470,
+     "h": 406,
+     "bare": true,
+     "fx": 0.284,
+     "fy": 0.783
+    },
+    "an": {
+     "src": "species/stfly/home-an.webp",
+     "w": 546,
+     "h": 322,
+     "bare": true,
+     "fx": 0.57,
+     "fy": 0.783
+    }
+   },
+   "an": {
+    "full": "species/stfly/an-full.jpg",
+    "skull": "species/stfly/an-skull.jpg",
+    "third": "species/stfly/an-third.jpg",
+    "thirdName": "Tail"
+   },
+   "labels": {
+    "full": [
+     {
+      "t": "Bill",
+      "x": 235,
+      "y": 223,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 306,
+      "y": 216,
+      "u": false
+     },
+     {
+      "t": "Crown",
+      "x": 323,
+      "y": 185,
+      "u": false
+     },
+     {
+      "t": "Nape",
+      "x": 392,
+      "y": 242,
+      "u": false
+     },
+     {
+      "t": "Breast",
+      "x": 317,
+      "y": 356,
+      "u": false
+     },
+     {
+      "t": "Wing coverts",
+      "x": 414,
+      "y": 361,
+      "u": false
+     },
+     {
+      "t": "Belly",
+      "x": 410,
+      "y": 442,
+      "u": false
+     },
+     {
+      "t": "Primaries",
+      "x": 616,
+      "y": 481,
+      "u": false
+     },
+     {
+      "t": "Legs",
+      "x": 457,
+      "y": 523,
+      "u": false
+     },
+     {
+      "t": "Tail",
+      "x": 780,
+      "y": 479,
+      "u": false
+     },
+     {
+      "t": "deeply forked scissor tail",
+      "x": 918,
+      "y": 587,
+      "u": true
+     }
+    ],
+    "skull": [
+     {
+      "t": "Premaxilla (upper bill bone)",
+      "x": 298,
+      "y": 459,
+      "u": false
+     },
+     {
+      "t": "Nasal opening",
+      "x": 396,
+      "y": 425,
+      "u": false
+     },
+     {
+      "t": "Eye socket (orbit)",
+      "x": 666,
+      "y": 406,
+      "u": false
+     },
+     {
+      "t": "Sclerotic ring",
+      "x": 730,
+      "y": 311,
+      "u": false
+     },
+     {
+      "t": "Braincase",
+      "x": 882,
+      "y": 306,
+      "u": false
+     },
+     {
+      "t": "Jaw hinge (quadrate)",
+      "x": 866,
+      "y": 554,
+      "u": false
+     },
+     {
+      "t": "Lower jaw (mandible)",
+      "x": 642,
+      "y": 602,
+      "u": false
+     },
+     {
+      "t": "Jugal bar",
+      "x": 631,
+      "y": 535,
+      "u": false
+     }
+    ],
+    "third": [
+     {
+      "t": "Back",
+      "x": 858,
+      "y": 372,
+      "u": false
+     },
+     {
+      "t": "Rump",
+      "x": 708,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Undertail coverts",
+      "x": 678,
+      "y": 497,
+      "u": false
+     },
+     {
+      "t": "Central tail feathers",
+      "x": 540,
+      "y": 452,
+      "u": false
+     },
+     {
+      "t": "Outer tail feathers",
+      "x": 288,
+      "y": 233,
+      "u": false
+     },
+     {
+      "t": "Tail feathers (rectrices)",
+      "x": 414,
+      "y": 569,
+      "u": false
+     },
+     {
+      "t": "extremely long forked tail",
+      "x": 390,
+      "y": 300,
+      "u": true
+     },
+     {
+      "t": "small dark bill",
+      "x": 1080,
+      "y": 328,
+      "u": true
+     }
+    ]
+   },
+   "size": 1,
+   "audio": {
+    "src": "species/stfly/song.mp3",
+    "recordist": "Andrew Spencer",
+    "xc": "XC140968",
+    "license": "CC BY-NC-SA 3.0"
+   }
+  },
+  "verfly": {
+   "wc": {
+    "m": "species/verfly/wc-m.jpg",
+    "f": "species/verfly/wc-f.jpg"
+   },
+   "home": {
+    "wc": {
+     "src": "species/verfly/home-wc.webp",
+     "w": 453,
+     "h": 276,
+     "bare": true,
+     "fx": 0.281,
+     "fy": 0.986
+    },
+    "an": {
+     "src": "species/verfly/home-an.webp",
+     "w": 520,
+     "h": 326,
+     "bare": true,
+     "fx": 0.446,
+     "fy": 0.988
+    }
+   },
+   "an": {
+    "full": "species/verfly/an-full.jpg",
+    "skull": "species/verfly/an-skull.jpg",
+    "third": "species/verfly/an-third.jpg",
+    "thirdName": "Head"
+   },
+   "labels": {
+    "full": [
+     {
+      "t": "Bill",
+      "x": 244,
+      "y": 219,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 344,
+      "y": 205,
+      "u": false
+     },
+     {
+      "t": "Crown",
+      "x": 382,
+      "y": 154,
+      "u": false
+     },
+     {
+      "t": "Mantle (upper back)",
+      "x": 542,
+      "y": 285,
+      "u": false
+     },
+     {
+      "t": "Wing coverts",
+      "x": 530,
+      "y": 365,
+      "u": false
+     },
+     {
+      "t": "Primaries",
+      "x": 826,
+      "y": 504,
+      "u": false
+     },
+     {
+      "t": "Tail",
+      "x": 972,
+      "y": 492,
+      "u": false
+     },
+     {
+      "t": "Breast",
+      "x": 408,
+      "y": 383,
+      "u": false
+     },
+     {
+      "t": "Legs",
+      "x": 607,
+      "y": 573,
+      "u": false
+     },
+     {
+      "t": "dark mask through eye",
+      "x": 403,
+      "y": 222,
+      "u": true
+     },
+     {
+      "t": "pale finely hatched underparts",
+      "x": 434,
+      "y": 421,
+      "u": true
+     }
+    ],
+    "skull": [
+     {
+      "t": "Premaxilla (upper bill bone)",
+      "x": 288,
+      "y": 493,
+      "u": false
+     },
+     {
+      "t": "Nasal opening",
+      "x": 402,
+      "y": 449,
+      "u": false
+     },
+     {
+      "t": "Eye socket (orbit)",
+      "x": 638,
+      "y": 297,
+      "u": false
+     },
+     {
+      "t": "Sclerotic ring",
+      "x": 778,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "Braincase",
+      "x": 858,
+      "y": 287,
+      "u": false
+     },
+     {
+      "t": "Jaw hinge (quadrate)",
+      "x": 886,
+      "y": 560,
+      "u": false
+     },
+     {
+      "t": "Lower jaw (mandible)",
+      "x": 672,
+      "y": 609,
+      "u": false
+     },
+     {
+      "t": "Jugal bar",
+      "x": 744,
+      "y": 573,
+      "u": false
+     }
+    ],
+    "third": [
+     {
+      "t": "Upper mandible",
+      "x": 306,
+      "y": 374,
+      "u": false
+     },
+     {
+      "t": "Lower mandible",
+      "x": 330,
+      "y": 396,
+      "u": false
+     },
+     {
+      "t": "Nostril",
+      "x": 378,
+      "y": 361,
+      "u": false
+     },
+     {
+      "t": "Lores",
+      "x": 461,
+      "y": 359,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 578,
+      "y": 350,
+      "u": false
+     },
+     {
+      "t": "Crown",
+      "x": 610,
+      "y": 193,
+      "u": false
+     },
+     {
+      "t": "Ear coverts",
+      "x": 684,
+      "y": 426,
+      "u": false
+     },
+     {
+      "t": "Throat",
+      "x": 516,
+      "y": 502,
+      "u": false
+     },
+     {
+      "t": "Nape",
+      "x": 888,
+      "y": 403,
+      "u": false
+     },
+     {
+      "t": "dark eye mask",
+      "x": 744,
+      "y": 390,
+      "u": true
+     },
+     {
+      "t": "pale finely hatched crown",
+      "x": 678,
+      "y": 255,
+      "u": true
+     }
+    ]
+   },
+   "size": 0.78,
+   "audio": {
+    "src": "species/verfly/song.mp3",
+    "recordist": "Radek Grochowski",
+    "xc": "XC898083",
+    "license": "CC BY-NC-SA 4.0"
+   }
+  },
+  "gofwoo": {
+   "wc": {
+    "m": "species/gofwoo/wc-m.jpg",
+    "f": "species/gofwoo/wc-f.jpg"
+   },
+   "home": {
+    "wc": {
+     "src": "species/gofwoo/home-wc.webp",
+     "w": 246,
+     "h": 414,
+     "bare": true,
+     "fx": 0.333,
+     "fy": 0.993
+    },
+    "an": {
+     "src": "species/gofwoo/home-an.webp",
+     "w": 488,
+     "h": 383,
+     "bare": true,
+     "fx": 0.384,
+     "fy": 0.786
+    }
+   },
+   "an": {
+    "full": "species/gofwoo/an-full.jpg",
+    "skull": "species/gofwoo/an-skull.jpg",
+    "third": "species/gofwoo/an-third.jpg",
+    "thirdName": "Head"
+   },
+   "labels": {
+    "full": [
+     {
+      "t": "Bill",
+      "x": 233,
+      "y": 189,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 355,
+      "y": 180,
+      "u": false
+     },
+     {
+      "t": "Crown",
+      "x": 406,
+      "y": 144,
+      "u": false
+     },
+     {
+      "t": "Nape",
+      "x": 484,
+      "y": 216,
+      "u": false
+     },
+     {
+      "t": "Breast",
+      "x": 415,
+      "y": 346,
+      "u": false
+     },
+     {
+      "t": "Belly",
+      "x": 542,
+      "y": 483,
+      "u": false
+     },
+     {
+      "t": "Wing coverts",
+      "x": 553,
+      "y": 383,
+      "u": false
+     },
+     {
+      "t": "Primaries",
+      "x": 847,
+      "y": 517,
+      "u": false
+     },
+     {
+      "t": "Tail",
+      "x": 876,
+      "y": 640,
+      "u": false
+     },
+     {
+      "t": "Legs",
+      "x": 524,
+      "y": 596,
+      "u": false
+     },
+     {
+      "t": "small red crown patch",
+      "x": 360,
+      "y": 143,
+      "u": true
+     },
+     {
+      "t": "black-and-white zebra-barred back",
+      "x": 572,
+      "y": 301,
+      "u": true
+     }
+    ],
+    "skull": [
+     {
+      "t": "Premaxilla (upper bill bone)",
+      "x": 337,
+      "y": 459,
+      "u": false
+     },
+     {
+      "t": "Nasal opening",
+      "x": 456,
+      "y": 436,
+      "u": false
+     },
+     {
+      "t": "Eye socket (orbit)",
+      "x": 709,
+      "y": 311,
+      "u": false
+     },
+     {
+      "t": "Sclerotic ring",
+      "x": 720,
+      "y": 419,
+      "u": false
+     },
+     {
+      "t": "Braincase",
+      "x": 950,
+      "y": 311,
+      "u": false
+     },
+     {
+      "t": "Jaw hinge (quadrate)",
+      "x": 910,
+      "y": 567,
+      "u": false
+     },
+     {
+      "t": "Lower jaw (mandible)",
+      "x": 662,
+      "y": 568,
+      "u": false
+     },
+     {
+      "t": "Jugal bar",
+      "x": 746,
+      "y": 545,
+      "u": false
+     }
+    ],
+    "third": [
+     {
+      "t": "Upper mandible",
+      "x": 348,
+      "y": 336,
+      "u": false
+     },
+     {
+      "t": "Lower mandible",
+      "x": 396,
+      "y": 372,
+      "u": false
+     },
+     {
+      "t": "Nostril",
+      "x": 456,
+      "y": 327,
+      "u": false
+     },
+     {
+      "t": "Lores",
+      "x": 534,
+      "y": 329,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 620,
+      "y": 334,
+      "u": false
+     },
+     {
+      "t": "Crown",
+      "x": 756,
+      "y": 264,
+      "u": false
+     },
+     {
+      "t": "Ear coverts",
+      "x": 732,
+      "y": 399,
+      "u": false
+     },
+     {
+      "t": "Throat",
+      "x": 564,
+      "y": 466,
+      "u": false
+     },
+     {
+      "t": "Nape",
+      "x": 870,
+      "y": 457,
+      "u": false
+     },
+     {
+      "t": "golden-yellow patch above bill",
+      "x": 527,
+      "y": 276,
+      "u": true
+     },
+     {
+      "t": "small red crown patch",
+      "x": 656,
+      "y": 240,
+      "u": true
+     },
+     {
+      "t": "zebra-barred back",
+      "x": 848,
+      "y": 635,
+      "u": true
+     }
+    ]
+   },
+   "size": 0.95,
+   "audio": {
+    "src": "species/gofwoo/song.mp3",
+    "recordist": "Andrew Spencer",
+    "xc": "XC143907",
+    "license": "CC BY-NC-SA 3.0"
+   }
+  },
+  "bkchum": {
+   "wc": {
+    "m": "species/bkchum/wc-m.jpg",
+    "f": "species/bkchum/wc-f.jpg"
+   },
+   "home": {
+    "wc": {
+     "src": "species/bkchum/home-wc.webp",
+     "w": 448,
+     "h": 314,
+     "bare": true,
+     "fx": 0.485,
+     "fy": 0.924
+    },
+    "an": {
+     "src": "species/bkchum/home-an.webp",
+     "w": 517,
+     "h": 393,
+     "bare": true,
+     "fx": 0.528,
+     "fy": 0.822
+    }
+   },
+   "an": {
+    "full": "species/bkchum/an-full.jpg",
+    "skull": "species/bkchum/an-skull.jpg",
+    "third": "species/bkchum/an-third.jpg",
+    "thirdName": "Wings spread"
+   },
+   "labels": {
+    "full": [
+     {
+      "t": "Bill",
+      "x": 302,
+      "y": 183,
+      "u": false
+     },
+     {
+      "t": "Eye",
+      "x": 511,
+      "y": 186,
+      "u": false
+     },
+     {
+      "t": "Crown",
+      "x": 512,
+      "y": 145,
+      "u": false
+     },
+     {
+      "t": "black chin and throat",
+      "x": 500,
+      "y": 261,
+      "u": true
+     },
+     {
+      "t": "white collar",
+      "x": 596,
+      "y": 302,
+      "u": true
+     },
+     {
+      "t": "Breast",
+      "x": 533,
+      "y": 388,
+      "u": false
+     },
+     {
+      "t": "Belly",
+      "x": 638,
+      "y": 505,
+      "u": false
+     },
+     {
+      "t": "Wing coverts",
+      "x": 690,
+      "y": 374,
+      "u": false
+     },
+     {
+      "t": "Primaries",
+      "x": 906,
+      "y": 573,
+      "u": false
+     },
+     {
+      "t": "Tail",
+      "x": 943,
+      "y": 685,
+      "u": false
+     },
+     {
+      "t": "Legs",
+      "x": 654,
+      "y": 607,
+      "u": false
+     }
+    ],
+    "skull": [
+     {
+      "t": "Premaxilla (upper bill bone)",
+      "x": 331,
+      "y": 460,
+      "u": false
+     },
+     {
+      "t": "Nasal opening",
+      "x": 521,
+      "y": 414,
+      "u": false
+     },
+     {
+      "t": "Eye socket (orbit)",
+      "x": 736,
+      "y": 414,
+      "u": false
+     },
+     {
+      "t": "Sclerotic ring",
+      "x": 844,
+      "y": 394,
+      "u": false
+     },
+     {
+      "t": "Braincase",
+      "x": 895,
+      "y": 278,
+      "u": false
+     },
+     {
+      "t": "Jaw hinge (quadrate)",
+      "x": 906,
+      "y": 499,
+      "u": false
+     },
+     {
+      "t": "Lower jaw (mandible)",
+      "x": 638,
+      "y": 557,
+      "u": false
+     },
+     {
+      "t": "Jugal bar",
+      "x": 748,
+      "y": 521,
+      "u": false
+     }
+    ],
+    "third": [
+     {
+      "t": "Bill",
+      "x": 908,
+      "y": 254,
+      "u": false
+     },
+     {
+      "t": "Crown",
+      "x": 726,
+      "y": 245,
+      "u": false
+     },
+     {
+      "t": "Primaries",
+      "x": 263,
+      "y": 182,
+      "u": false
+     },
+     {
+      "t": "Secondaries",
+      "x": 410,
+      "y": 381,
+      "u": false
+     },
+     {
+      "t": "Greater coverts",
+      "x": 475,
+      "y": 342,
+      "u": false
+     },
+     {
+      "t": "Tail feathers",
+      "x": 530,
+      "y": 739,
+      "u": false
+     },
+     {
+      "t": "black chin",
+      "x": 736,
+      "y": 343,
+      "u": true
+     },
+     {
+      "t": "white collar",
+      "x": 676,
+      "y": 417,
+      "u": true
+     }
+    ]
+   },
+   "size": 0.62,
+   "audio": {
+    "src": "species/bkchum/song.mp3",
+    "recordist": "Ross Gallardy",
+    "xc": "XC297544",
+    "license": "CC BY-NC-SA 4.0"
+   }
   }
  }
 }

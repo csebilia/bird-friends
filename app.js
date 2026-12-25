@@ -72,6 +72,7 @@ function labelLayer(sp, given) {
 
 // ---------- places, time ----------
 const place = () => S.places.find(p => p.zip === S.zip) || S.places[0];
+const stOf = (s, p) => s.st?.[p.as || p.id];   // a place can share another place's bird list (Albie's House uses Austin's)
 function sunTimes(lat, lon, day = new Date()) {   // NOAA approximation, returns Date objects
   const rad = Math.PI / 180, start = new Date(day.getFullYear(), 0, 0);
   const n = Math.floor((day - start) / 864e5), g = 2 * Math.PI / 365 * (n - 1);
@@ -108,7 +109,7 @@ async function ebird(p) {
   return (await r.json()).map(o => ({ sci: o.sciName, t: new Date(String(o.obsDt).replace(' ', 'T')), n: o.howMany || 1, src: 'rep' }));
 }
 function demo(p) {
-  const pool = S.lib.filter(s => s.st?.[p.id]), out = [], now = Date.now();
+  const pool = S.lib.filter(s => stOf(s, p)), out = [], now = Date.now();
   let seed = Math.floor(now / 6e5) + p.zip.length;
   const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const k = 4 + Math.floor(rnd() * 4);
@@ -125,14 +126,14 @@ const seasonNow = () => { const m = new Date().getMonth() + 1; return m >= 11 ||
 function usual(p) {
   const se = seasonNow(), fits = st => st === 'Resident' || (st === 'Winter' && se === 'winter') || (st === 'Summer' && se === 'summer') ||
     (/Migrant/.test(st || '') && (se === 'spring' || se === 'fall'));
-  const pool = S.lib.filter(s => fits(s.st?.[p.id]) && S.approved[s.id]), out = [];
+  const pool = S.lib.filter(s => fits(stOf(s, p)) && S.approved[s.id]), out = [];
   let seed = Math.floor(Date.now() / 18e5) + p.zip.length;   // a new set of birds every 30 minutes
   const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   for (let i = 0; i < 6 && pool.length; i++) out.push({ sci: pool.splice(Math.floor(rnd() * pool.length), 1)[0].sci, t: null, n: 0, src: 'usual' });
   return out;
 }
 async function refresh() {
-  const p = place(), allow = new Set(S.lib.filter(s => !p.id || s.st?.[p.id]).map(s => s.sci));
+  const p = place(), allow = new Set(S.lib.filter(s => !p.id || stOf(s, p)).map(s => s.sci));
   let raw = [], src = 'demo';
   if (!S.cfg.demo) {
     try { raw = (await birdweather(p)).filter(r => allow.has(r.sci) && !(r.conf < S.cfg.thr)); src = 'BirdWeather stations near ' + p.zip; } catch {}
@@ -298,7 +299,7 @@ function renderCard(x) {
     plates = `<div class="plates ${an && page === 2 ? 'lab' : ''}">${sexes.slice(0, an && page === 2 ? 1 : 2).map(([k, t]) => `<div class="plate"><div class="fig">${silhouette(sp, 0)}${an && page === 2 ? labelLayer(sp) : ''}</div>${t}</div>`).join('')}</div>`;
   }
   const au = ap.audio;
-  const status = sp.st?.[p.id] || 'Not on this location’s list';
+  const status = stOf(sp, p) || 'Not on this location’s list';
   const s = x.s;
   $('card').innerHTML = `
     <button class="xbtn" id="cx" aria-label="Back to the birds">${ICON.close}</button>

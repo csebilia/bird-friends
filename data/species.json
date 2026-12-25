@@ -45,6 +45,15 @@
    "lon": -71.4378,
    "house": "Rose and Ellie's House",
    "city": "Westford"
+  },
+  {
+   "id": "aus2",
+   "as": "aus",
+   "zip": "78702",
+   "name": "Austin, TX",
+   "lat": 30.2626,
+   "lon": -97.7163,
+   "house": "Albie's House"
   }
  ],
  "species": [
@@ -682,6 +691,68 @@
    },
    "alike": false,
    "profile": "The most colorful duck in North America, and one that perches in trees. It nests in tree holes near water; a day after hatching, the ducklings jump to the ground, sometimes from 50 feet up."
+  },
+  {
+   "id": "bkctit",
+   "com": "Black-crested Titmouse",
+   "sci": "Baeolophus atricristatus",
+   "st": {
+    "aus": "Resident"
+   },
+   "alike": true,
+   "profile": "Central Texas's own titmouse: a tiny gray bird with a tall black crest and big dark eyes. It calls peter-peter-peter from live oaks all year and often hangs upside down to pick insects from leaves."
+  },
+  {
+   "id": "paibun",
+   "com": "Painted Bunting",
+   "sci": "Passerina ciris",
+   "st": {
+    "aus": "Summer",
+    "dal": "Summer"
+   },
+   "alike": false,
+   "profile": "Often called the most colorful bird in North America: a blue head, green back and red belly, like a child colored it with every crayon. It nests in thickets around Austin and Dallas in summer and winters in Mexico."
+  },
+  {
+   "id": "stfly",
+   "com": "Scissor-tailed Flycatcher",
+   "sci": "Tyrannus forficatus",
+   "st": {
+    "aus": "Summer",
+    "dal": "Summer"
+   },
+   "alike": true,
+   "profile": "A pearl-gray bird with salmon-pink sides and a tail longer than its body, which opens like scissors as it twists after insects. It perches on wires along Texas roads from spring to fall."
+  },
+  {
+   "id": "verfly",
+   "com": "Vermilion Flycatcher",
+   "sci": "Pyrocephalus obscurus",
+   "st": {
+    "aus": "Resident"
+   },
+   "alike": false,
+   "profile": "A tiny flycatcher with a flame-red body and a dark bandit mask. Males flutter up singing and puff out their red feathers like a ball. Look for them near water on Austin's east side."
+  },
+  {
+   "id": "gofwoo",
+   "com": "Golden-fronted Woodpecker",
+   "sci": "Melanerpes aurifrons",
+   "st": {
+    "aus": "Resident"
+   },
+   "alike": false,
+   "profile": "The Texas cousin of the Red-bellied Woodpecker, with a golden nose patch and a golden-orange nape. It drums on poles and gutters and calls a loud rolling churr from pecan and oak trees."
+  },
+  {
+   "id": "bkchum",
+   "com": "Black-chinned Hummingbird",
+   "sci": "Archilochus alexandri",
+   "st": {
+    "aus": "Summer"
+   },
+   "alike": false,
+   "profile": "Austin's summer hummingbird. The male's black chin flashes a thin violet band when the light hits it. It hums between feeders and flowers and perches on the very tip of a bare twig to watch its patch."
   }
  ],
  "parts": [
