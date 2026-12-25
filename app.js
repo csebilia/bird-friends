@@ -289,12 +289,13 @@ function renderCard(x) {
   const sp = x.sp, ap = S.approved[sp.id] || {}, p = place(), an = S.mode === 'an';
   const sexes = sp.alike ? [['m', 'Sexes look alike']] : [['m', 'Male'], ['f', 'Female']];
   let plates;
-  if (an && ap.an) {   // anatomical study sheet: full bird, skull, and one plate special to this bird
-    const set = [['full', 'Full bird'], ['skull', 'Skull'], ['third', ap.an.thirdName || 'Study']].filter(([k]) => ap.an[k]);
+  if (an && ap.an) {   // anatomical study sheet: full bird, skull, one plate special to this bird, and its feathers
+    const set = [['full', 'Full bird'], ['skull', 'Skull'], ['third', ap.an.thirdName || 'Study'], ['feather', 'Feathers']].filter(([k]) => ap.an[k]);
     plates = `<div class="sheet ${page === 2 ? 'bare' : ''}" id="sheet">${set.map(([k, t]) => `<figure class="plate">${labeledPlate(ap.an[k], ap.labels?.[k])}<figcaption>${t}</figcaption></figure>`).join('')}</div>
       <div class="dots">${set.map((_, i) => `<button class="dot" data-i="${i}" aria-label="Plate ${i + 1}"></button>`).join('')}</div>`;
   } else if (!an && ap.wc) {
-    plates = `<div class="plates">${sexes.map(([k, t]) => `<div class="plate"><div class="fig"><img src="${esc(ap.wc[k] || ap.wc.m)}" alt=""></div>${t}</div>`).join('')}</div>`;
+    const set = ap.wc.feather ? [...sexes, ['feather', 'Feathers']] : sexes;
+    plates = `<div class="plates n${set.length}">${set.map(([k, t]) => `<div class="plate"><div class="fig"><img src="${esc(ap.wc[k] || ap.wc.m)}" alt=""></div>${t}</div>`).join('')}</div>`;
   } else {
     plates = `<div class="plates ${an && page === 2 ? 'lab' : ''}">${sexes.slice(0, an && page === 2 ? 1 : 2).map(([k, t]) => `<div class="plate"><div class="fig">${silhouette(sp, 0)}${an && page === 2 ? labelLayer(sp) : ''}</div>${t}</div>`).join('')}</div>`;
   }
@@ -517,7 +518,7 @@ const NOTES = {
   wc: [
     ['Close', 'The circled X takes you back to the birds on the branch. Cards also close on their own after a minute.'],
     ['Names', 'The common name, with the scientific (Latin) name in italics below it.'],
-    ['Plates', 'Watercolor of the male and the female, or one plate when they look alike. Tap a picture to open it full screen, then pinch or double-tap to zoom.'],
+    ['Plates', 'Watercolor of the male and the female, or one plate when they look alike, with one wing feather and one tail feather. Tap a picture to open it full screen, then pinch or double-tap to zoom.'],
     ['Play song', 'Plays a five-second field recording of the bird once.'],
     ['Where and when', 'How this bird occurs at your location (for example, resident all year), when it was last heard or reported nearby, and how many times today.'],
     ['Profile', 'A short field-guide note on what to look and listen for.'],
@@ -526,8 +527,8 @@ const NOTES = {
   an: [
     ['Close', 'Back to the birds on the branch.'],
     ['Names', 'Common and scientific name.'],
-    ['Labeled plate', 'An antique-style engraving with leader-line labels. Labels in italics mark features special to this bird. Tap to open it full screen, then swipe left or right for the other two plates, or pinch to zoom.'],
-    ['Plate dots', 'Each bird has three plates: the full bird, the skull, and one study chosen for that bird, such as the head, foot or wing. Swipe or tap a dot to turn the page.'],
+    ['Labeled plate', 'An antique-style engraving with leader-line labels. Labels in italics mark features special to this bird. Tap to open it full screen, then swipe left or right for the other plates, or pinch to zoom.'],
+    ['Plate dots', 'Each bird has the full bird, the skull, one study chosen for that bird, such as the head, foot or wing, and a wing and tail feather. Swipe or tap a dot to turn the page.'],
     ['Play song', 'Plays a five-second field recording once.'],
     ['Hide labels', 'Shows the plates without their labels, so you can test yourself. Tap again to bring them back.'],
     ['Where and when', 'Status at your location, last heard or reported, and count today.']
