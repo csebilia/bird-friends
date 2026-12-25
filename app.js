@@ -617,11 +617,11 @@ addEventListener('resize', () => { if ($('about').classList.contains('on')) wire
 // never resembles another bill in the round and at most one plate is a foot, skeleton or loose feather.
 // A new bird needs a line in BILL before its skull is used; without one its other plate still appears.
 const BILL = {
-  hook: ['rethaw', 'coohaw', 'turvul', 'monpar1'], hummer: ['annhum', 'bkchum'], spear: ['grbher3', 'greegr', 'ycnher', 'belkin'],
-  duck: ['wooduc'], corm: ['doccor'], chisel: ['norfli', 'dowwoo', 'rebwoo', 'gofwoo'],
-  cone: ['houfin', 'lesgol', 'houspa', 'whcspa', 'norcar', 'caltow', 'amegfi', 'robgro', 'indbun', 'paibun', 'daejun'],
+  hook: ['rethaw', 'coohaw', 'turvul', 'monpar1'], hummer: ['annhum', 'bkchum', 'rthhum'], spear: ['grbher3', 'greegr', 'ycnher', 'belkin'],
+  duck: ['wooduc'], corm: ['doccor'], chisel: ['norfli', 'dowwoo', 'rebwoo', 'gofwoo', 'pilwoo'],
+  cone: ['houfin', 'lesgol', 'houspa', 'whcspa', 'norcar', 'caltow', 'amegfi', 'robgro', 'indbun', 'paibun', 'daejun', 'purfin', 'eastow'],
   dove: ['moudov', 'eurcol', 'whwdov'], wren: ['bewwre', 'carwre'], stout: ['amecro', 'grtgra', 'blujay', 'cowscj1', 'eursta'],
-  thin: ['yerwar', 'ruckin', 'blkpho', 'verfly', 'stfly'], tit: ['bkcchi', 'tuftit', 'bkctit']
+  thin: ['yerwar', 'ruckin', 'blkpho', 'verfly', 'stfly', 'yelwar'], tit: ['bkcchi', 'tuftit', 'bkctit']
 };
 const BILL_SAY = {
   hook: 'A hooked bill, strong enough to tear food apart.', hummer: 'A long, thin bill for reaching into flowers.', spear: 'A long, pointed bill for catching fish and other prey.',
@@ -639,9 +639,10 @@ const SKIP = {
   third: ['doccor']                                              // hind toe not webbed
 };
 const KIN = [   // birds of one color or build, for round 3
-  ['norcar', 'scatan', 'verfly', 'houfin'], ['lesgol', 'amegfi', 'balori', 'yerwar'], ['amecro', 'grtgra', 'eursta', 'rewbla', 'blkpho'],
+  ['norcar', 'scatan', 'verfly', 'houfin', 'purfin'], ['lesgol', 'amegfi', 'balori', 'yerwar', 'yelwar'], ['amecro', 'grtgra', 'eursta', 'rewbla', 'blkpho'],
   ['blujay', 'cowscj1', 'easblu', 'indbun', 'belkin'], ['tuftit', 'bkctit', 'bkcchi', 'normoc', 'daejun'],
-  ['bewwre', 'carwre', 'herthr', 'houspa', 'whcspa', 'caltow'], ['grbher3', 'greegr', 'ycnher', 'doccor']
+  ['bewwre', 'carwre', 'herthr', 'houspa', 'whcspa', 'caltow'], ['grbher3', 'greegr', 'ycnher', 'doccor'],
+  ['eastow', 'amerob', 'robgro', 'balori'], ['pilwoo', 'rebwoo', 'gofwoo', 'dowwoo', 'norfli'], ['rthhum', 'annhum', 'bkchum']
 ];
 const kinOf = sp => KIN.findIndex(k => k.includes(sp.id));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
