@@ -59,9 +59,13 @@ g.bird:active .tapdot{fill:var(--ochre)}
 #card .plate{cursor:zoom-in}
 #zoom{position:fixed;inset:0;z-index:20;display:none;background:var(--paper);touch-action:none;overflow:hidden}
 #zoom.on{display:block;animation:fade .3s}
-#zin{position:absolute;inset:0;display:grid;place-items:center;padding:24px;transform-origin:50% 50%}
-#zin>svg,#zin>img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+#zin{position:absolute;inset:0}
+.zs{position:absolute;inset:0;display:grid;place-items:center;padding:24px;transform-origin:50% 50%}
+.zs>svg,.zs>img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
 #zin.bare .labels2{display:none}
+#zoom.many .zs{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+#zdots{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;pointer-events:none}
+#zdots .dot{pointer-events:auto}#zdots .dot[aria-current=true]::after{background:var(--ink);opacity:1}
 #zoom .xbtn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));margin:0;float:none}
 @keyframes fade{from{opacity:0}}
 #placeCard{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--paper);color:var(--ink);pointer-events:none}
@@ -239,7 +243,7 @@ body.an .gt.sel,body.an .gt.hit2,body.an .gt:focus-visible{border-color:var(--in
 <button class="ic" id="zipBtn" aria-label="Set location"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
 
 <div class="veil" id="detail" role="dialog" aria-modal="true" aria-label="Bird details"><div class="card" id="card"></div></div>
-<div id="zoom" role="dialog" aria-modal="true" aria-label="Plate, enlarged"><div id="zin"></div><button class="xbtn" id="zx" aria-label="Back to the bird card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></button></div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Plate, enlarged"><div id="zin"></div><div id="zdots"></div><button class="xbtn" id="zx" aria-label="Back to the bird card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></button></div>
 
 <div class="veil" id="about" role="dialog" aria-modal="true" aria-label="About Bird Friends"><div class="aboutpg" id="aboutpg"></div></div>
 

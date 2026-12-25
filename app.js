@@ -321,7 +321,9 @@ function renderCard(x) {
   $('cx').onclick = e => { e.stopPropagation(); closeCard(); };
   document.querySelectorAll('#card .plate').forEach(f => f.onclick = e => {   // tap a plate to see it full screen
     const art = f.querySelector('svg.lp, .fig img, .fig svg'); if (!art) return;
-    e.stopPropagation(); openZoom(art.cloneNode(true), $('sheet')?.classList.contains('bare'));
+    e.stopPropagation();
+    if (!sh) return openZoom([art.cloneNode(true)]);
+    openZoom([...sh.querySelectorAll('svg.lp')].map(a => a.cloneNode(true)), [...sh.children].indexOf(f), sh.classList.contains('bare'));   // the bird's anatomical plates open as a carousel
   });
   $('cm').onclick = e => { e.stopPropagation(); page = 1; setMode(S.mode === 'wc' ? 'an' : 'wc'); renderCard(x); $('card').scrollTop = 0; clearTimeout(closeT); closeT = setTimeout(closeCard, 60000); };   // same bird, other art style
   const pg = $('pg'); if (pg) pg.onclick = e => { e.stopPropagation(); page = page === 1 ? 2 : 1; renderCard(x); };
@@ -334,15 +336,38 @@ function renderCard(x) {
     audio.play().catch(() => {}); sb.innerHTML = ICON.stop + '<span>Stop</span>';
   };
 }
-// ---------- full-screen plate: pinch, drag, double-tap or scroll to zoom ----------
-const Z = { k: 1, x: 0, y: 0, pts: new Map(), d0: 0, k0: 1, lastTap: 0 };
-function zApply() { $('zin').style.transform = `translate(${Z.x}px,${Z.y}px) scale(${Z.k})`; }
-function zClamp() { Z.k = Math.min(4, Math.max(1, Z.k)); if (Z.k === 1) { Z.x = 0; Z.y = 0; } }
-function openZoom(node, bare) {
-  const zin = $('zin'); zin.innerHTML = ''; zin.appendChild(node); zin.classList.toggle('bare', !!bare);
-  Object.assign(Z, { k: 1, x: 0, y: 0 }); Z.pts.clear(); zApply(); $('zoom').classList.add('on');
+// ---------- full-screen plate: pinch, drag, double-tap or scroll to zoom; swipe for the bird's other plates ----------
+// i = plate being shown or moved to, pos = where the carousel is now (fractional mid-swipe). Both run past the ends, and zApply wraps them.
+const Z = { k: 1, x: 0, y: 0, pts: new Map(), d0: 0, k0: 1, lastTap: 0, n: 0, i: 0, pos: 0, raf: 0, sw: null };
+const zMod = i => ((i % Z.n) + Z.n) % Z.n;
+function zApply() {   // each plate sits at its shortest distance around the loop, so the last one leads into the first
+  [...$('zin').children].forEach((el, j) => {
+    const off = zMod(j - Z.pos + Z.n / 2) - Z.n / 2, cur = j === zMod(Z.i);
+    el.style.transform = `translate(calc(${off * 100}% + ${cur ? Z.x : 0}px),${cur ? Z.y : 0}px) scale(${cur ? Z.k : 1})`;
+    el.style.visibility = Math.abs(off) < 1 ? '' : 'hidden';
+  });
 }
-function closeZoom() { $('zoom').classList.remove('on'); $('zin').innerHTML = ''; }
+function zClamp() { Z.k = Math.min(4, Math.max(1, Z.k)); if (Z.k === 1) { Z.x = 0; Z.y = 0; } }
+function openZoom(nodes, i = 0, bare = false) {
+  const zin = $('zin'); cancelAnimationFrame(Z.raf);
+  zin.replaceChildren(...nodes.map(n => { const d = document.createElement('div'); d.className = 'zs'; d.appendChild(n); return d; }));
+  zin.classList.toggle('bare', bare); $('zoom').classList.toggle('many', nodes.length > 1);
+  $('zdots').innerHTML = nodes.length > 1 ? nodes.map((_, j) => `<button class="dot" data-i="${j}" aria-label="Plate ${j + 1}"></button>`).join('') : '';
+  Object.assign(Z, { k: 1, x: 0, y: 0, k0: 1, lastTap: 0, n: nodes.length, i, pos: i, sw: null }); Z.pts.clear(); zApply(); zDots(); $('zoom').classList.add('on');
+}
+function zDots() { [...$('zdots').children].forEach((d, j) => d.setAttribute('aria-current', j === zMod(Z.i))); }
+function zGo(i) {   // glide to plate i and leave the card behind on the same plate
+  cancelAnimationFrame(Z.raf);
+  if (i !== Z.i) { Object.assign(Z, { k: 1, x: 0, y: 0, k0: 1, i }); zDots(); const sh = $('sheet'); if (sh) sh.scrollLeft = sh.children[zMod(i)].offsetLeft - sh.children[0].offsetLeft; }
+  const from = Z.pos, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 320;
+  const step = now => {
+    const t = ms ? Math.min(1, Math.max(0, now - t0) / ms) : 1;
+    Z.pos = t < 1 ? from + (i - from) * (1 - (1 - t) ** 3) : i; zApply();
+    if (t < 1) Z.raf = requestAnimationFrame(step);
+  };
+  step(t0);
+}
+function closeZoom() { cancelAnimationFrame(Z.raf); $('zoom').classList.remove('on'); $('zin').innerHTML = ''; }
 function zoomAt(k, cx, cy) {   // keep the point under the finger still while scaling
   const r = $('zoom').getBoundingClientRect(), ox = cx - r.left - r.width / 2, oy = cy - r.top - r.height / 2, k1 = Math.min(4, Math.max(1, k));
   Z.x = ox - (ox - Z.x) * k1 / Z.k; Z.y = oy - (oy - Z.y) * k1 / Z.k; Z.k = k1; zClamp(); zApply();
@@ -350,20 +375,41 @@ function zoomAt(k, cx, cy) {   // keep the point under the finger still while sc
 (() => {
   const zv = $('zoom');
   $('zx').onclick = e => { e.stopPropagation(); closeZoom(); clearTimeout(closeT); closeT = setTimeout(closeCard, 60000); };   // back to the bird card
+  $('zdots').onclick = e => {
+    const d = e.target.closest('.dot'); if (!d) return;
+    clearTimeout(closeT); closeT = setTimeout(closeCard, 60000);
+    let s = +d.dataset.i - zMod(Z.i); if (Math.abs(s) > Z.n / 2) s -= Math.sign(s) * Z.n;   // the short way around
+    zGo(Z.i + s);
+  };
   zv.addEventListener('pointerdown', e => {
-    if (e.target.closest('#zx')) return;
+    if (e.target.closest('#zx, .dot')) return;
     zv.setPointerCapture(e.pointerId); Z.pts.set(e.pointerId, [e.clientX, e.clientY]);
     clearTimeout(closeT); closeT = setTimeout(closeCard, 60000);
-    if (Z.pts.size === 2) { const [a, b] = [...Z.pts.values()]; Z.d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); Z.k0 = Z.k; }
+    if (Z.pts.size === 2) { const [a, b] = [...Z.pts.values()]; Z.d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); Z.k0 = Z.k; if (Z.sw) { Z.sw = null; zGo(Z.i); } }
     if (Z.pts.size === 1) { const now = Date.now(); if (now - Z.lastTap < 300) zoomAt(Z.k > 1.2 ? 1 : 2.5, e.clientX, e.clientY); Z.lastTap = now; }
+    if (Z.pts.size === 1 && Z.k === 1 && Z.n > 1) { cancelAnimationFrame(Z.raf); Z.sw = { x: e.clientX, y: e.clientY, pos: Z.pos, on: false, v: 0, t: e.timeStamp }; }
   });
   zv.addEventListener('pointermove', e => {
     if (!Z.pts.has(e.pointerId)) return;
     const prev = Z.pts.get(e.pointerId); Z.pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (Z.pts.size === 2) { const [a, b] = [...Z.pts.values()]; zoomAt(Z.k0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / Z.d0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
     else if (Z.k > 1) { Z.x += e.clientX - prev[0]; Z.y += e.clientY - prev[1]; zApply(); }
+    else if (Z.sw) {
+      const s = Z.sw, dx = e.clientX - s.x;
+      if (!s.on && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - s.y)) { s.on = true; Z.lastTap = 0; }   // a swipe never counts as half of a double tap
+      s.v = (e.clientX - prev[0]) / Math.max(1, e.timeStamp - s.t); s.t = e.timeStamp;
+      if (s.on) { Z.pos = s.pos - dx / zv.clientWidth; zApply(); }
+    }
   });
-  const up = e => { Z.pts.delete(e.pointerId); if (Z.pts.size < 2) Z.k0 = Z.k; };
+  const up = e => {
+    if (!Z.pts.delete(e.pointerId)) return;
+    if (Z.pts.size < 2) Z.k0 = Z.k;
+    if (!Z.pts.size && Z.k > 1 && Z.k < 1.08) { Z.k = 1; zClamp(); zApply(); }   // a pinch that ends almost at full size lands there, so swiping works again
+    const s = Z.sw; Z.sw = null; if (!s) return;
+    const dx = e.clientX - s.x, v = e.timeStamp - s.t < 80 ? s.v : 0, dir = Math.sign(dx);
+    const turn = s.on && e.type === 'pointerup' && (Math.abs(v) > .3 ? Math.sign(v) === dir : Math.abs(dx) > zv.clientWidth * .18);   // a flick, or a slow drag far enough
+    zGo(turn ? Z.i - dir : Z.i);
+  };
   zv.addEventListener('pointerup', up); zv.addEventListener('pointercancel', up);
   zv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Z.k * Math.exp(-e.deltaY / 300), e.clientX, e.clientY); }, { passive: false });
 })();
@@ -480,7 +526,7 @@ const NOTES = {
   an: [
     ['Close', 'Back to the birds on the branch.'],
     ['Names', 'Common and scientific name.'],
-    ['Labeled plate', 'An antique-style engraving with leader-line labels. Labels in italics mark features special to this bird. Tap to open it full screen and zoom.'],
+    ['Labeled plate', 'An antique-style engraving with leader-line labels. Labels in italics mark features special to this bird. Tap to open it full screen, then swipe left or right for the other two plates, or pinch to zoom.'],
     ['Plate dots', 'Each bird has three plates: the full bird, the skull, and one study chosen for that bird, such as the head, foot or wing. Swipe or tap a dot to turn the page.'],
     ['Play song', 'Plays a five-second field recording once.'],
     ['Hide labels', 'Shows the plates without their labels, so you can test yourself. Tap again to bring them back.'],
