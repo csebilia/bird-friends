@@ -744,8 +744,8 @@ function tapTile(b) {
 function endGame() {
   const birds = G.rounds.flat().map(x => x.sp);
   gameShell(`<div class="gend"><div class="gseen">${birds.map(s => `<figure><img src="${esc(S.approved[s.id].wc.m)}" alt="">${esc(s.com)}</figure>`).join('')}</div>
-    ${endButtons}</div>`);
-  wireEnd(openGame);
+    ${endButtons('song')}</div>`);
+  wireEnd(openGame, openSongs);
 }
 
 // ---------- games card and song identification game ----------
@@ -753,9 +753,9 @@ const GAME_ICON = {   // two columns of three boxes; one zigzag sound line
   match: '<svg viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="5" height="5" rx=".8"/><rect x="4.5" y="9.5" width="5" height="5" rx=".8"/><rect x="4.5" y="16.5" width="5" height="5" rx=".8"/><rect x="14.5" y="2.5" width="5" height="5" rx=".8"/><rect x="14.5" y="9.5" width="5" height="5" rx=".8"/><rect x="14.5" y="16.5" width="5" height="5" rx=".8"/></svg>',
   song: '<svg viewBox="0 0 24 24"><path d="M1.5 12h2.2L5.6 8.5 8 16.5 10.6 3.5 13.6 20.5 16.2 7 18.4 15.2 20.2 12h2.3"/></svg>'
 };
-const endButtons = `<h2>Play again?</h2>
-    <div class="gbtns"><button class="pill main" id="gy">${AGAIN}Play again</button><button class="pill" id="go">${KEY_ICONS.game}Other game</button><button class="pill" id="gn">${KEY_ICONS.bird}Back to the birds</button></div>`;
-function wireEnd(again) { $('gy').onclick = again; $('go').onclick = openGames; $('gn').onclick = closeGame; gameIdle(); }
+const endButtons = other => `<h2>Play again?</h2>
+    <div class="gbtns"><button class="pill main" id="gy">${AGAIN}Play again</button><button class="pill" id="go">${GAME_ICON[other]}${other === 'match' ? 'Matching' : 'Song Identification'}</button><button class="pill" id="gn">${KEY_ICONS.bird}Back to the birds</button></div>`;
+function wireEnd(again, other) { $('gy').onclick = again; $('go').onclick = other; $('gn').onclick = closeGame; gameIdle(); }
 function openGames() {
   G.run++; stopSong();
   $('game').setAttribute('aria-label', 'Games'); $('game').classList.remove('listen');
@@ -819,12 +819,30 @@ function playQuestion() {
   const b = $('sp'); b.classList.remove('ask');
   playClip(Q.cards[Q.i].sp, () => b.classList.add('on'), () => b.classList.remove('on'));
 }
+// The bough along the bottom: each bird found flies down and perches, left to right, until all nine are there.
+const BOUGH = [[95, 108], [290, 93], [468, 130], [640, 123], [820, 117], [1000, 131], [1192, 122], [1392, 118], [1585, 128]];   // where toes rest, in 1680 x 205 units
+function boughBird(sp, i, fly = '') {
+  const A = S.approved[sp.id], hm = A.home?.wc, [px, py] = BOUGH[i]; if (!hm) return '';
+  const k = Math.min(150 * Math.min(A.size || 1, 1) / hm.w, 135 / hm.h), w = hm.w * k, h = hm.h * k;
+  return `<g class="bb ${fly ? 'fly' : ''}" data-id="${esc(sp.id)}" style="transform-origin:${px}px ${py}px;${fly}"><image href="${esc(hm.src)}" x="${(px - w * hm.fx).toFixed(1)}" y="${(py + 5 - h * hm.fy).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g>`;
+}
+const bough = n => `<svg class="bough" id="bough" viewBox="0 0 1680 205" role="img" aria-label="${n} of ${Q.cards.length} birds on the branch"><image href="branch/bough.webp" width="1680" height="205"/>${Q.cards.slice(0, n).map((c, i) => boughBird(c.sp, i)).join('')}</svg>`;
+function land(sp, from) {   // the bird leaves its picture and glides down to the next free perch
+  const el = $('bough'), box = el.getBoundingClientRect(), f = from.getBoundingClientRect(), u = 1680 / (box.width || 1680), [px, py] = BOUGH[Q.i] || [];
+  if (px === undefined) return;
+  const dx = (f.left + f.width / 2 - box.left) * u - px, dy = (f.top + f.height * .7 - box.top) * u - py;
+  el.insertAdjacentHTML('beforeend', boughBird(sp, Q.i, `--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px`));
+  el.setAttribute('aria-label', `${Q.i + 1} of ${Q.cards.length} birds on the branch`);
+}
+const NOTE = ['<path d="M9 18V5l8-2v4l-8 2"/><ellipse cx="6.6" cy="18.2" rx="2.7" ry="2.1"/>', '<path d="M8 18V6l11-2.5V16"/><path d="M8 9.5L19 7"/><ellipse cx="5.6" cy="18.2" rx="2.6" ry="2"/><ellipse cx="16.6" cy="16.2" rx="2.6" ry="2"/>'];
+const notes = n => `<span class="notes5" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<svg viewBox="0 0 24 24" style="left:${Math.round(12 + 76 * i / Math.max(1, n - 1))}%;animation-delay:${(i * 7 % n) * .28}s">${NOTE[i % 2]}</svg>`).join('')}</span>`;
+
 function songCard() {
   const { sp, picks, level } = Q.cards[Q.i], round = Q.cards.filter(c => c.level === level), k = round.indexOf(Q.cards[Q.i]);
   Q.busy = false; gameIdle();
   gameShell(`<div class="sround"><b>Round ${level}</b><div class="gdots" role="img" aria-label="Question ${k + 1} of ${round.length}">${round.map((_, i) => `<i class="${i <= k ? 'on' : ''}"></i>`).join('')}</div></div>
     <div class="sboard"><button class="splay" id="sp" aria-label="Play the song again">${ICON.play}</button><h2 id="sq" aria-live="polite">Which bird is singing?</h2>
-    <div class="stri">${picks.map((s, i) => `<button class="sb" data-id="${esc(s.id)}" aria-label="Bird ${i + 1}"><span class="pic"><img src="${esc(S.approved[s.id].wc.m)}" alt="" draggable="false"></span><span class="nm" aria-live="polite"></span></button>`).join('')}</div></div>`);
+    <div class="stri">${picks.map((s, i) => `<button class="sb" data-id="${esc(s.id)}" aria-label="Bird ${i + 1}"><span class="pic"><img src="${esc(S.approved[s.id].wc.m)}" alt="" draggable="false"></span><span class="nm" aria-live="polite"></span></button>`).join('')}</div></div>${bough(Q.i)}`);
   $('sp').onclick = () => { gameIdle(); if (!Q.busy) playQuestion(); };
   playQuestion();   // called directly from the tap on the first card, which is what allows sound on iPad
   document.querySelectorAll('#game .sb').forEach(b => {
@@ -845,25 +863,47 @@ function pickBird(b, sp) {
   Q.busy = true;
   document.querySelectorAll('#game .sb').forEach(x => x.classList.add(x === b ? 'yes' : 'out'));
   const nm = b.querySelector('.nm'); nm.textContent = sp.com; void nm.offsetWidth; nm.classList.add('in');
+  b.insertAdjacentHTML('beforeend', notes(6));   // it hops while its song plays, with notes floating up
   let started = false;
   const hold = () => { if (started) return; started = true; after(4000, () => {   // four seconds of song, as in the matching game
-    stopSong(); document.querySelector('#game .sboard').classList.add('bye');
-    after(600, () => { Q.i++; Q.i < Q.cards.length ? songCard() : endSongs(); });
+    stopSong(); land(sp, b); document.querySelector('#game .sboard').classList.add('bye');
+    after(1500, () => { Q.i++; Q.i < Q.cards.length ? songCard() : endSongs(); });
   }); };
   $('sp').classList.remove('on', 'ask');
   playClip(sp, hold, null);
   after(1500, hold);   // a missing or slow song never holds up the game
 }
+// Seconds into the clip where the liveliest three seconds begin, for songs that start slowly. Others start at 0.
+const CHORUS_FROM = { amecro: 1.1, carwre: 2, cedwax: 1.5, coohaw: 1.4, daejun: 1.2, dowwoo: 1, easblu: 1.7, grtgra: 1.4, norcar: 1.7, normoc: 1.4, purfin: 1.6, rethaw: 1.6, stfly: 1.4 };
 function endSongs() {
-  gameShell(`<div class="gend"><div class="gseen">${Q.cards.map(({ sp: s }) => `<button data-id="${esc(s.id)}" aria-label="Play the song of the ${esc(s.com)}"><img src="${esc(S.approved[s.id].wc.m)}" alt="">${esc(s.com)}</button>`).join('')}</div>
-    ${endButtons}</div>`);
-  wireEnd(openSongs);
-  document.querySelectorAll('#game .gseen button').forEach(b => b.onclick = () => {   // tap a bird to hear it again
-    gameIdle(); const was = b.classList.contains('on');
-    document.querySelectorAll('#game .gseen button').forEach(x => x.classList.remove('on'));
-    if (was) return stopSong();
-    b.classList.add('on'); playClip(S.lib.find(s => s.id === b.dataset.id), null, () => b.classList.remove('on'));
+  gameShell(`<div class="gend songs"><div class="gseen">${Q.cards.map(({ sp: s }) => `<button data-id="${esc(s.id)}" aria-label="Play the song of the ${esc(s.com)}"><img src="${esc(S.approved[s.id].wc.m)}" alt="">${esc(s.com)}</button>`).join('')}</div>
+    ${endButtons('match')}</div>${bough(Q.cards.length)}`);
+  wireEnd(openSongs, openGame);
+  const tiles = [...document.querySelectorAll('#game .gseen button')];
+  const quiet = () => { document.querySelectorAll('#game .gseen .on, #bough .on').forEach(x => x.classList.remove('on')); document.querySelector('#game .gseen .notes5')?.remove(); };
+  const sing = (b, begin, end) => {   // light up the picture and its bird on the branch while the song plays
+    quiet(); b.classList.add('on'); b.insertAdjacentHTML('beforeend', notes(4));
+    $('bough').querySelector(`.bb[data-id="${b.dataset.id}"]`)?.classList.add('on');
+    playClip(S.lib.find(s => s.id === b.dataset.id), begin, end);
+  };
+  let chorus = true;
+  const turn = i => {   // the dawn chorus: each bird sings for three seconds, then all nine hop together
+    if (!chorus) return;
+    if (i === tiles.length) { stopSong(); quiet(); chorus = false; $('bough').classList.add('all'); return after(2600, () => $('bough').classList.remove('all')); }
+    const from = CHORUS_FROM[tiles[i].dataset.id];
+    let started = false;
+    const hold = () => { if (started) return; started = true; after(3000, () => turn(i + 1)); };
+    sing(tiles[i], hold, null);
+    if (from) player.addEventListener('loadedmetadata', () => { if (chorus) player.currentTime = from; }, { once: true });
+    after(1500, hold);   // a missing song never stops the chorus
+  };
+  tiles.forEach(b => b.onclick = () => {   // tap a bird to hear it again; this ends the chorus
+    gameIdle(); const was = !chorus && b.classList.contains('on');
+    chorus = false; $('bough').classList.remove('all');
+    if (was) { stopSong(); return quiet(); }
+    sing(b, null, quiet);
   });
+  after(900, () => turn(0));
 }
 $('gameBtn').onclick = openGames;
 

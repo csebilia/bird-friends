@@ -121,7 +121,21 @@ body.an .gpick svg{stroke:var(--ink)}
 .gpick button:active,.gpick button:focus-visible{border-color:var(--ochre);box-shadow:0 0 0 3px var(--ochre);outline:none}
 .sround{position:absolute;z-index:2;top:calc(26px + env(safe-area-inset-top));left:calc(28px + env(safe-area-inset-left));display:flex;align-items:center;gap:14px;font-family:var(--serif)}
 .sround b{font-weight:600;font-size:26px;line-height:1}
-.sboard{--w:min((100dvh - 268px) * .66,(100vw - 72px) / 2,470px);display:grid;justify-items:center;transition:opacity .6s}
+#game{--bh:min(12.2vw,20dvh)}
+.bough{position:absolute;left:0;bottom:env(safe-area-inset-bottom);width:100%;height:var(--bh);overflow:visible;pointer-events:none}
+.bb.fly{animation:land 1.3s cubic-bezier(.35,.1,.3,1) backwards}
+.bb.on,.bough.all .bb{animation:bob .75s ease-in-out infinite}
+.bough.all .bb:nth-of-type(even){animation-delay:-.37s}
+@keyframes land{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(2)}15%{opacity:1}78%{transform:translate(0,0) scale(1)}88%{transform:translateY(-9px)}}
+@keyframes bob{40%{transform:translateY(-16px) rotate(-3deg)}70%{transform:translateY(0) rotate(2deg)}}
+.notes5{position:absolute;inset:0;z-index:3;pointer-events:none}
+.notes5 svg{position:absolute;top:0;width:34px;height:34px;margin-left:-17px;opacity:0;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--terra);animation:floatup 2.2s ease-out infinite backwards}
+.notes5 svg:nth-child(3n+2){color:var(--ochre)}.notes5 svg:nth-child(3n){color:var(--sage)}
+body.an .notes5 svg{color:var(--ink)}
+.notes5 path{fill:none}
+.gseen .notes5 svg{width:24px;height:24px;margin-left:-12px}
+@keyframes floatup{0%{opacity:0;transform:translate(0,30px) scale(.6)}25%{opacity:1}60%{opacity:.9;transform:translate(9px,-26px) rotate(9deg)}100%{opacity:0;transform:translate(-7px,-80px) rotate(-8deg)}}
+.sboard{--w:min(max((100dvh - 268px - var(--bh)) * .66,110px),(100vw - 72px) / 2.15,470px);margin-bottom:var(--bh);display:grid;justify-items:center;transition:opacity .6s}
 .sboard.bye{opacity:0}
 .sboard h2{transition:opacity .4s;margin:8px 0 14px;font:600 clamp(24px,3vw,30px)/1.1 var(--serif)}
 .splay{position:relative;width:84px;height:84px;padding:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ochre) 70%,transparent);background:color-mix(in srgb,var(--ochre) 22%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -147,12 +161,21 @@ body.an .splay::after{border-color:var(--ink)}
 .sb.out{opacity:.25;cursor:default}
 .sb.no.out{opacity:1}
 .sb.yes{z-index:2}
-.sb.yes .pic{transform:scale(1.1);transform-origin:50% 100%}
+.sb .pic{transform-origin:50% 100%}
+.sb.yes .pic{transform:scale(1.1);animation:hop .8s .6s ease-in-out infinite}
+@keyframes hop{35%{transform:scale(1.1) translateY(-5%) rotate(-1.6deg)}65%{transform:scale(1.1) rotate(1.2deg)}80%{transform:scale(1.12,1.08)}}
 .sboard:has(.yes) h2{opacity:0}
 .sb.yes .pic{border-color:var(--sage);box-shadow:0 0 0 4px var(--sage)}
 body.an .sb.yes .pic{border-color:var(--ink);box-shadow:0 0 0 4px var(--ink)}
 .gseen button{width:min(200px,28%);padding:0 0 6px;border:0;border-radius:6px;background:none;color:var(--ink);font:500 17px/1.2 var(--serif);cursor:pointer}
 .gseen button.on,.gseen button:focus-visible{box-shadow:0 0 0 3px var(--ochre);outline:none}
+.gend.songs{padding:20px;width:min(1080px,100%);margin-bottom:var(--bh)}
+.gend.songs .gseen{gap:10px 14px;margin-bottom:14px}
+.gend.songs h2{font-size:clamp(32px,4vw,44px)}.gend.songs .gbtns{margin-top:12px}
+.gend.songs .gseen button{position:relative;width:min((100dvh - var(--bh) - 262px) / 2 * 1.3,18%);transition:transform .3s}
+.gend.songs .gseen button.on{transform:scale(1.07);z-index:2}
+@media (max-aspect-ratio:1/1){.gend.songs .gseen button{width:min((100dvh - var(--bh) - 300px) / 3 * 1.2,30%)}}
+@media (max-height:560px){#game{--bh:0px}.bough{display:none}.splay{width:52px;height:52px}.sboard{--w:max((100dvh - 200px) * .66,110px)}.gend.songs .gseen button{width:15%}}
 #game:has(.gend){overflow:auto;align-items:safe center}
 /* ---------- About page ---------- */
 .v-wc{--paper:#F5F2EB;--ink:#4A3527;--soft:#8C7663}
