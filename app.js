@@ -587,7 +587,7 @@ function openAbout() {
       <div>${k.bird}<span><b>Tap a bird</b>Opens its card. The birds change as new sightings come in, about every 10 minutes.</span></div>
       <div>${ICON.wc}<span><b>Lower left: art style</b>Switches between watercolor and black-and-white anatomical engraving. In engraving style, each bird is labeled with its name.</span></div>
       <div>${k.pin}<span><b>Lower right: location</b>Choose a family house, a city, or type a zip code. Whichever you tap last is used.</span></div>
-      <div>${k.game}<span><b>Upper right: matching game</b>Three rounds of matching each bird to a drawing of its skull, head, foot, wings or feathers. The first round uses the birds at your location.</span></div>
+      <div>${k.game}<span><b>Upper right: games</b>Matching pairs each bird with a drawing of its skull, head, foot, wings or feathers. Song Identification plays a song and asks which of three birds at your location is singing.</span></div>
       <div>${k.info}<span><b>Upper left: about</b>Opens this page.</span></div>
     </div>
     <p style="margin-top:14px">The branch follows the seasons on its own, from spring blossom to bare winter limbs.</p>
@@ -609,7 +609,7 @@ $('infoBtn').onclick = openAbout;
 $('about').addEventListener('scroll', () => { clearTimeout(aboutT); aboutT = setTimeout(closeAbout, 300000); }, { passive: true });
 addEventListener('resize', () => { if ($('about').classList.contains('on')) wireLeads(); });
 
-// ---------- matching game (puzzle button, upper right) ----------
+// ---------- matching game (first game behind the puzzle button) ----------
 // Three rounds of three pairs: a watercolor on the left, one engraving of the same bird on the right.
 // Every round mixes parts (chris 2026-12-25): one skull and two of the plates special to each bird.
 // Round 1 uses the birds of the chosen place; rounds 2 and 3 use every bird and get harder.
@@ -677,10 +677,11 @@ function dealGame() {
   }
   return out;
 }
-const stopSong = () => { if (gAudio) { gAudio.pause(); gAudio = null; } };
+const stopSong = () => { if (gAudio) { gAudio.onplaying = gAudio.onended = null; gAudio.pause(); gAudio = null; } };
 const gameIdle = () => { clearTimeout(gameT); gameT = setTimeout(closeGame, 180000); };   // a wall display always finds its way back to the birds
 const after = (ms, f) => { const run = G.run; setTimeout(() => { if (run === G.run) f(); }, ms); };   // dropped if the game was closed or restarted
 function openGame() {
+  $('game').setAttribute('aria-label', 'Matching game');
   G.run++; G.rounds = dealGame(); G.round = 0;
   if (!G.rounds.length) return;
   stopSong(); $('game').classList.add('on'); gameIdle(); startRound();
@@ -743,11 +744,168 @@ function tapTile(b) {
 function endGame() {
   const birds = G.rounds.flat().map(x => x.sp);
   gameShell(`<div class="gend"><div class="gseen">${birds.map(s => `<figure><img src="${esc(S.approved[s.id].wc.m)}" alt="">${esc(s.com)}</figure>`).join('')}</div>
-    <h2>Play again?</h2>
-    <div class="gbtns"><button class="pill main" id="gy">${AGAIN}Play again</button><button class="pill" id="gn">${KEY_ICONS.bird}Back to the birds</button></div></div>`);
-  $('gy').onclick = openGame; $('gn').onclick = closeGame; gameIdle();
+    ${endButtons('song')}</div>`);
+  wireEnd(openGame, openSongs);
 }
-$('gameBtn').onclick = openGame;
+
+// ---------- games card and song identification game ----------
+const GAME_ICON = {   // two columns of three boxes; one zigzag sound line
+  match: '<svg viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="5" height="5" rx=".8"/><rect x="4.5" y="9.5" width="5" height="5" rx=".8"/><rect x="4.5" y="16.5" width="5" height="5" rx=".8"/><rect x="14.5" y="2.5" width="5" height="5" rx=".8"/><rect x="14.5" y="9.5" width="5" height="5" rx=".8"/><rect x="14.5" y="16.5" width="5" height="5" rx=".8"/></svg>',
+  song: '<svg viewBox="0 0 24 24"><path d="M1.5 12h2.2L5.6 8.5 8 16.5 10.6 3.5 13.6 20.5 16.2 7 18.4 15.2 20.2 12h2.3"/></svg>'
+};
+const endButtons = other => `<h2>Play again?</h2>
+    <div class="gbtns"><button class="pill main" id="gy">${AGAIN}Play again</button><button class="pill" id="go">${GAME_ICON[other]}${other === 'match' ? 'Matching' : 'Song Identification'}</button><button class="pill" id="gn">${KEY_ICONS.bird}Back to the birds</button></div>`;
+function wireEnd(again, other) { $('gy').onclick = again; $('go').onclick = other; $('gn').onclick = closeGame; gameIdle(); }
+function openGames() {
+  G.run++; stopSong();
+  $('game').setAttribute('aria-label', 'Games'); $('game').classList.remove('listen');
+  gameShell(`<div class="gmenu"><h2>Games</h2><div class="gpick">
+    <button id="pm">${GAME_ICON.match}<span>Matching</span></button>
+    <button id="ps">${GAME_ICON.song}<span>Song Identification</span></button></div></div>`);
+  $('pm').onclick = openGame; $('ps').onclick = openSongs;
+  $('game').classList.add('on'); gameIdle();
+}
+
+// Song identification: a song plays and the player taps the bird that sings it, out of three watercolors.
+// Three rounds of three songs, always from the birds of the chosen place, never the same answer twice.
+// Round 1: famous sounds against birds that look and sound different. Round 2: less familiar songs, same rule.
+// Round 3: one of the wrong choices has a similar voice (but never similar looks).
+// A new bird can be an answer in round 2 with no extra work; add it to FAMOUS or VOICE to use it in rounds 1 or 3.
+const FAMOUS = ['amecro', 'moudov', 'blujay', 'rethaw', 'wiltur', 'norcar', 'bkcchi', 'grtgra', 'eurcol', 'whwdov', 'amerob', 'norfli', 'dowwoo', 'rebwoo', 'gofwoo', 'pilwoo', 'monpar1', 'cowscj1', 'belkin', 'wooduc', 'grbher3'];
+const NOT_ANSWER = ['turvul', 'doccor', 'bkchum', 'rthhum', 'cedwax'];   // hisses, grunts, wing noise, or too high-pitched for many ears; still used as wrong choices
+const VOICE = [   // birds that sound alike
+  ['moudov', 'eurcol', 'whwdov'], ['norcar', 'carwre', 'tuftit', 'balori'], ['amerob', 'robgro', 'scatan', 'houfin', 'purfin', 'indbun', 'paibun', 'easblu', 'amegfi', 'lesgol'],
+  ['yelwar', 'yerwar', 'ruckin', 'daejun', 'caltow', 'eastow', 'herthr', 'whcspa', 'bewwre'], ['amecro', 'blujay', 'cowscj1', 'grtgra', 'monpar1', 'eursta', 'houspa'],
+  ['norfli', 'dowwoo', 'rebwoo', 'gofwoo', 'pilwoo', 'belkin'], ['bkcchi', 'bkctit', 'whbnut', 'blkpho', 'stfly', 'verfly'], ['rethaw', 'coohaw'],
+  ['grbher3', 'greegr', 'ycnher', 'doccor'], ['annhum', 'bkchum', 'rthhum']
+];
+const voiceOf = s => VOICE.findIndex(k => k.includes(s.id));
+const sameVoice = (a, b) => voiceOf(a) >= 0 && voiceOf(a) === voiceOf(b);
+const sameLook = (a, b) => billOf(a) === billOf(b) || (kinOf(a) >= 0 && kinOf(a) === kinOf(b));
+const sameKin = (a, b) => kinOf(a) >= 0 && kinOf(a) === kinOf(b);
+function dealSongs() {   // returns up to nine cards [{ sp, picks, level }]
+  const p = place(), pool = S.lib.filter(s => stOf(s, p) && S.approved[s.id]?.wc?.m && S.approved[s.id].audio);
+  const cards = [], shown = new Map(), answered = new Set();
+  const fresh = a => shuffle(a).sort((x, y) => (shown.get(x) || 0) - (shown.get(y) || 0));   // birds not yet seen in this game come first
+  for (const level of [1, 3, 2]) {   // round 3 is the choosiest, so it picks before round 2
+    let n = 0;
+    for (const a of fresh(pool.filter(s => !answered.has(s) && !NOT_ANSWER.includes(s.id) && (level === 1) === FAMOUS.includes(s.id)))) {
+      if (n === 3) break;
+      const others = fresh(pool.filter(s => s !== a && !answered.has(s)));
+      const b = others.find(s => level === 3 ? sameVoice(a, s) && !sameKin(a, s) : !sameVoice(a, s) && !sameLook(a, s));
+      const c = b && others.find(s => s !== b && !sameVoice(a, s) && !sameVoice(b, s) && !sameLook(a, s) && !sameLook(b, s));
+      if (!c) continue;
+      cards.push({ sp: a, picks: shuffle([a, b, c]), level }); answered.add(a); n++;
+      [a, b, c].forEach(s => shown.set(s, (shown.get(s) || 0) + 1));
+    }
+  }
+  return cards.sort((x, y) => x.level - y.level);
+}
+const Q = { cards: [], i: 0, busy: false };
+// One player for the whole game: iPad Safari lets a player start by itself only after a tap has started that same player.
+const player = new Audio(); player.preload = 'auto';
+function playClip(sp, begin, end) {
+  stopSong(); gAudio = player;
+  player.src = S.approved[sp.id].audio.src;
+  player.onplaying = begin; player.onended = end;
+  player.play().catch(e => { if (e.name === 'NotAllowedError') $('sp')?.classList.add('ask'); });   // blocked: the button asks for a tap
+}
+function openSongs() {
+  G.run++; Q.cards = dealSongs(); Q.i = 0;
+  if (!Q.cards.length) return;
+  $('game').setAttribute('aria-label', 'Song identification game'); $('game').classList.add('on'); songCard();
+}
+function playQuestion() {
+  const b = $('sp'); b.classList.remove('ask');
+  playClip(Q.cards[Q.i].sp, () => b.classList.add('on'), () => b.classList.remove('on'));
+}
+// The bough along the bottom: each bird found flies down and perches, left to right, until all nine are there.
+const BOUGH = [[95, 108], [290, 93], [468, 130], [640, 123], [820, 117], [1000, 131], [1192, 122], [1392, 118], [1585, 128]];   // where toes rest, in 1680 x 205 units
+function boughBird(sp, i, fly = '') {
+  const A = S.approved[sp.id], hm = A.home?.wc, [px, py] = BOUGH[i]; if (!hm) return '';
+  const k = Math.min(150 * Math.min(A.size || 1, 1) / hm.w, 135 / hm.h), w = hm.w * k, h = hm.h * k;
+  return `<g class="bb ${fly ? 'fly' : ''}" data-id="${esc(sp.id)}" style="transform-origin:${px}px ${py}px;${fly}"><image href="${esc(hm.src)}" x="${(px - w * hm.fx).toFixed(1)}" y="${(py + 5 - h * hm.fy).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g>`;
+}
+const bough = n => `<svg class="bough" id="bough" viewBox="0 0 1680 205" role="img" aria-label="${n} of ${Q.cards.length} birds on the branch"><image href="branch/bough.webp" width="1680" height="205"/>${Q.cards.slice(0, n).map((c, i) => boughBird(c.sp, i)).join('')}</svg>`;
+function land(sp, from) {   // the bird leaves its picture and glides down to the next free perch
+  const el = $('bough'), box = el.getBoundingClientRect(), f = from.getBoundingClientRect(), u = 1680 / (box.width || 1680), [px, py] = BOUGH[Q.i] || [];
+  if (px === undefined) return;
+  const dx = (f.left + f.width / 2 - box.left) * u - px, dy = (f.top + f.height * .7 - box.top) * u - py;
+  el.insertAdjacentHTML('beforeend', boughBird(sp, Q.i, `--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px`));
+  el.setAttribute('aria-label', `${Q.i + 1} of ${Q.cards.length} birds on the branch`);
+}
+const NOTE = ['<path d="M9 18V5l8-2v4l-8 2"/><ellipse cx="6.6" cy="18.2" rx="2.7" ry="2.1"/>', '<path d="M8 18V6l11-2.5V16"/><path d="M8 9.5L19 7"/><ellipse cx="5.6" cy="18.2" rx="2.6" ry="2"/><ellipse cx="16.6" cy="16.2" rx="2.6" ry="2"/>'];
+const notes = n => `<span class="notes5" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<svg viewBox="0 0 24 24" style="left:${Math.round(12 + 76 * i / Math.max(1, n - 1))}%;animation-delay:${(i * 7 % n) * .28}s">${NOTE[i % 2]}</svg>`).join('')}</span>`;
+
+function songCard() {
+  const { sp, picks, level } = Q.cards[Q.i], round = Q.cards.filter(c => c.level === level), k = round.indexOf(Q.cards[Q.i]);
+  Q.busy = false; gameIdle();
+  gameShell(`<div class="sround"><b>Round ${level}</b><div class="gdots" role="img" aria-label="Question ${k + 1} of ${round.length}">${round.map((_, i) => `<i class="${i <= k ? 'on' : ''}"></i>`).join('')}</div></div>
+    <div class="sboard"><button class="splay" id="sp" aria-label="Play the song again">${ICON.play}</button><h2 id="sq" aria-live="polite">Which bird is singing?</h2>
+    <div class="stri">${picks.map((s, i) => `<button class="sb" data-id="${esc(s.id)}" aria-label="Bird ${i + 1}"><span class="pic"><img src="${esc(S.approved[s.id].wc.m)}" alt="" draggable="false"></span><span class="nm" aria-live="polite"></span></button>`).join('')}</div></div>${bough(Q.i)}`);
+  $('sp').onclick = () => { gameIdle(); if (!Q.busy) playQuestion(); };
+  playQuestion();   // called directly from the tap on the first card, which is what allows sound on iPad
+  document.querySelectorAll('#game .sb').forEach(b => {
+    b.onclick = () => pickBird(b, sp);
+    const im = b.querySelector('img'), show = () => b.classList.add('in');
+    im.decode ? im.decode().then(show, show) : show();
+  });
+  const next = Q.cards[Q.i + 1];   // have the next card ready
+  if (next) { next.picks.forEach(s => { new Image().src = S.approved[s.id].wc.m; }); fetch(S.approved[next.sp.id].audio.src).catch(() => {}); }
+}
+function pickBird(b, sp) {
+  gameIdle();
+  if (Q.busy || b.classList.contains('out')) return;
+  if (b.dataset.id !== sp.id) {   // a quick shake, then that bird dims; the others stay in play
+    b.classList.add('no', 'out'); b.setAttribute('aria-disabled', 'true');
+    return after(500, () => b.classList.remove('no'));
+  }
+  Q.busy = true;
+  document.querySelectorAll('#game .sb').forEach(x => x.classList.add(x === b ? 'yes' : 'out'));
+  const nm = b.querySelector('.nm'); nm.textContent = sp.com; void nm.offsetWidth; nm.classList.add('in');
+  b.insertAdjacentHTML('beforeend', notes(6));   // it hops while its song plays, with notes floating up
+  let started = false;
+  const hold = () => { if (started) return; started = true; after(4000, () => {   // four seconds of song, as in the matching game
+    stopSong(); land(sp, b); document.querySelector('#game .sboard').classList.add('bye');
+    after(1500, () => { Q.i++; Q.i < Q.cards.length ? songCard() : endSongs(); });
+  }); };
+  $('sp').classList.remove('on', 'ask');
+  playClip(sp, hold, null);
+  after(1500, hold);   // a missing or slow song never holds up the game
+}
+// Seconds into the clip where the liveliest three seconds begin, for songs that start slowly. Others start at 0.
+const CHORUS_FROM = { amecro: 1.1, carwre: 2, cedwax: 1.5, coohaw: 1.4, daejun: 1.2, dowwoo: 1, easblu: 1.7, grtgra: 1.4, norcar: 1.7, normoc: 1.4, purfin: 1.6, rethaw: 1.6, stfly: 1.4 };
+function endSongs() {
+  gameShell(`<div class="gend songs"><div class="gseen">${Q.cards.map(({ sp: s }) => `<button data-id="${esc(s.id)}" aria-label="Play the song of the ${esc(s.com)}"><img src="${esc(S.approved[s.id].wc.m)}" alt="">${esc(s.com)}</button>`).join('')}</div>
+    ${endButtons('match')}</div>${bough(Q.cards.length)}`);
+  wireEnd(openSongs, openGame);
+  const tiles = [...document.querySelectorAll('#game .gseen button')];
+  const quiet = () => { document.querySelectorAll('#game .gseen .on, #bough .on').forEach(x => x.classList.remove('on')); document.querySelector('#game .gseen .notes5')?.remove(); };
+  const sing = (b, begin, end) => {   // light up the picture and its bird on the branch while the song plays
+    quiet(); b.classList.add('on'); b.insertAdjacentHTML('beforeend', notes(4));
+    $('bough').querySelector(`.bb[data-id="${b.dataset.id}"]`)?.classList.add('on');
+    playClip(S.lib.find(s => s.id === b.dataset.id), begin, end);
+  };
+  let chorus = true;
+  const turn = i => {   // the dawn chorus: each bird sings for three seconds, then all nine hop together
+    if (!chorus) return;
+    if (i === tiles.length) { stopSong(); quiet(); chorus = false; $('bough').classList.add('all'); return after(2600, () => $('bough').classList.remove('all')); }
+    const from = CHORUS_FROM[tiles[i].dataset.id];
+    let started = false;
+    const hold = () => { if (started) return; started = true; after(3000, () => turn(i + 1)); };
+    sing(tiles[i], hold, null);
+    if (from) player.addEventListener('loadedmetadata', () => { if (chorus) player.currentTime = from; }, { once: true });
+    after(1500, hold);   // a missing song never stops the chorus
+  };
+  tiles.forEach(b => b.onclick = () => {   // tap a bird to hear it again; this ends the chorus
+    gameIdle(); const was = !chorus && b.classList.contains('on');
+    chorus = false; $('bough').classList.remove('all');
+    if (was) { stopSong(); return quiet(); }
+    sing(b, null, quiet);
+  });
+  after(900, () => turn(0));
+}
+$('gameBtn').onclick = openGames;
 
 // ---------- boot ----------
 (async () => {
