@@ -162,18 +162,21 @@ async function refresh() {
 // They are chosen so that every bird's tap area (birds are capped at robin size on the branch) stays at least 48 points from its neighbours.
 // A landscape screen shows the branch as painted; a portrait screen turns it about 30 degrees so it climbs from
 // the bottom-left corner into the upper right and fills about 80% of the height. Birds always stay upright.
+// A perch is [x, y, tallest a bird may be there]. cling is a spot on the side of a steep limb, [x, y, lean from upright in degrees],
+// for a bird painted gripping a trunk (home.cling in approved.json); it stands in for the first perch.
 const LAYOUT = {
-  L: { view: '0 0 1440 1000', perch: [[766, 310], [622, 714], [470, 404], [278, 628], [1142, 342], [1054, 747]] },
-  P: { view: '0 0 1000 1440', perch: [[502, 958], [207, 784], [601, 458], [841, 797], [222, 1007], [856, 243]], m: [0.8271, -0.4775, 0.4775, 0.8271, -374.3241, 674.3769] }
+  L: { view: '0 0 1440 1000', perch: [[766, 310], [622, 714], [470, 404], [278, 628], [1142, 342], [1054, 747]], cling: [850, 455, 45] },
+  P: { view: '0 0 1000 1440', perch: [[502, 958], [207, 784], [601, 458], [841, 797], [222, 1007, 225], [856, 243, 240]], cling: [505, 735, 28], m: [0.8271, -0.4775, 0.4775, 0.8271, -374.3241, 674.3769] }
 };
 const BIRD_W = 175;   // 25% larger than before, so birds are the focal point
-let perches = [], orient = '';
+let perches = [], clingAt = null, orient = '';
 function layout() {
   const o = innerHeight > innerWidth ? 'P' : 'L', Lo = LAYOUT[o];
   if (o === orient) return false;
   orient = o; $('scene').setAttribute('viewBox', Lo.view);
   $('tree').setAttribute('transform', Lo.m ? `matrix(${Lo.m.join(' ')})` : '');
-  perches = Lo.perch.map(([x, y]) => ({ x, y, w: BIRD_W }));
+  perches = Lo.perch.map(([x, y, tall = Infinity]) => ({ x, y, tall, edge: +Lo.view.split(' ')[2], w: BIRD_W }));
+  clingAt = { x: Lo.cling[0], y: Lo.cling[1], lean: Lo.cling[2], w: BIRD_W };
   return true;
 }
 function season(d = new Date()) {   // by equinox and solstice dates, northern hemisphere
@@ -186,15 +189,30 @@ function buildTree() {
   const src = `branch/${S.mode === 'an' ? 'an' : season()}.webp`, img = $('branch');
   if (img && img.getAttribute('href') !== src) img.setAttribute('href', src);
 }
-function figure(sp, flip, P) {   // bird drawn so its toes rest on the perch point
+// A bird painted on the side of a trunk: turned so its feet and tail tip both rest on a limb that leans `lean` degrees from upright.
+function clinging(hm, x, y, len, lean) {
+  const k = len / hm.h, [gx, gy, tx, ty] = hm.cling, turn = lean - Math.atan2(gx - tx, ty - gy) * 180 / Math.PI;
+  return { x: x - gx * k, y: y - gy * k, w: hm.w * k, h: len, turn: `rotate(${turn.toFixed(1)} ${x} ${y})` };
+}
+function figure(sp, right, P) {   // bird drawn so its toes rest on the perch point
   figure.box = null;
   const A = S.approved[sp.id], hm = A?.home?.[S.mode];
+  if (hm?.cling && P.lean != null) {
+    const b = clinging(hm, P.x, P.y, P.w * 1.5 * Math.min(A.size || 1, 1), P.lean), a = P.lean * Math.PI / 180;
+    figure.box = { x: b.x, y: b.y, w: b.w, h: b.h, flip: hm.right };
+    return `<g transform="${b.turn}"><circle class="halo" cx="${(b.x + b.w * .3).toFixed(1)}" cy="${(b.y + b.h * .42).toFixed(1)}" r="${(b.h * .5).toFixed(1)}"/>` +
+      `<rect class="hit" x="${(b.x - 12).toFixed(1)}" y="${(b.y - 12).toFixed(1)}" width="${(b.w + 44).toFixed(1)}" height="${(b.h + 24).toFixed(1)}" rx="24"/></g>` +
+      `<circle class="tapdot" cx="${(P.x + 34 * Math.cos(a)).toFixed(1)}" cy="${(P.y + 34 * Math.sin(a)).toFixed(1)}" r="5.5"/>` +
+      `<image href="${esc(hm.src)}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" transform="${b.turn}"/>`;
+  }
+  const flip = hm ? !!right !== !!hm.right : right;   // most birds are painted facing left; home.right marks the others
   if (hm?.bare) {   // twig-free cut-out: toes land on the painted branch, with a soft contact shadow
-    const w = P.w * 1.43 * Math.min(A.size || 1, 1),   // 10% larger again (chris, 21 Dec)
+    const fx = flip ? 1 - hm.fx : hm.fx, fit = Math.min((P.x - 4) / fx, (P.edge - 4 - P.x) / (1 - fx));   // never past the side of the scene
+    const w = Math.min(P.w * 1.43 * Math.min(A.size || 1, 1), P.tall * hm.w / hm.h, fit),   // 10% larger again (chris, 21 Dec)
          // large birds capped at robin size so tap areas keep their spacing
-       h = w * hm.h / hm.w, fx = flip ? 1 - hm.fx : hm.fx;
+       h = w * hm.h / hm.w;
     const x = P.x - w * fx, y = P.y + 8 - h * hm.fy;   // toes sink a little, gripping round the limb
-    figure.box = { x, y, w, h, flip };
+    figure.box = { x, y, w, h, flip: right };
     const cx = x + w / 2, cy = y + h * .5, r = Math.max(w, h) * .62;   // soft halo: clears leaves behind the bird and marks a touch target
     return `<circle class="halo" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"/>` +
       `<rect class="hit" x="${(x - 12).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="${(w + 24).toFixed(1)}" height="${(h * hm.fy + 44).toFixed(1)}" rx="24"/>` +
@@ -254,10 +272,12 @@ function draw() {
     faded = true;
   }
   list = list.slice(0, perches.length);
+  const c = list.findIndex(x => S.approved[x.sp.id]?.home?.[S.mode]?.cling);
+  if (c > 0) [list[0], list[c]] = [list[c], list[0]];   // only one spot to cling to, and no place has two such birds
   const W = orient === 'P' ? 1000 : 1440, H = orient === 'P' ? 1440 : 1000;
   const parts = list.map((x, i) => {
-    const P = perches[i], flip = P.x > W * .62 ? 1 : i % 2;
-    return { x, i, P, html: figure(x.sp, flip, P), box: figure.box };
+    const P = i === 0 && c >= 0 ? clingAt : perches[i], right = P.x > W * .62 ? 1 : i % 2;   // near the right edge birds face out, so tails stay on the screen
+    return { x, i, P, html: figure(x.sp, right, P), box: figure.box };
   });
   const tags = S.mode === 'an' ? callouts(parts, W, H) : [];
   flock.innerHTML = parts.map(({ x, i, P, html }) =>
@@ -823,6 +843,10 @@ function playQuestion() {
 const BOUGH = [[95, 108], [290, 93], [468, 130], [640, 123], [820, 117], [1000, 131], [1192, 122], [1392, 118], [1585, 128]];   // where toes rest, in 1680 x 205 units
 function boughBird(sp, i, fly = '') {
   const A = S.approved[sp.id], hm = A.home?.wc, [px, py] = BOUGH[i]; if (!hm) return '';
+  if (hm.cling) {   // hitching along the bough, feet and tail on the bark
+    const b = clinging(hm, px + 20, py + 5, 165, 90);
+    return `<g class="bb ${fly ? 'fly' : ''}" data-id="${esc(sp.id)}" style="transform-origin:${px}px ${py}px;${fly}"><image href="${esc(hm.src)}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" transform="${b.turn}"/></g>`;
+  }
   const k = Math.min(150 * Math.min(A.size || 1, 1) / hm.w, 135 / hm.h), w = hm.w * k, h = hm.h * k;
   return `<g class="bb ${fly ? 'fly' : ''}" data-id="${esc(sp.id)}" style="transform-origin:${px}px ${py}px;${fly}"><image href="${esc(hm.src)}" x="${(px - w * hm.fx).toFixed(1)}" y="${(py + 5 - h * hm.fy).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g>`;
 }

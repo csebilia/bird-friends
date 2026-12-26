@@ -294,8 +294,8 @@
      "w": 457,
      "h": 411,
      "bare": true,
-     "fx": 0.439,
-     "fy": 0.776
+     "fx": 0.288,
+     "fy": 0.771
     },
     "an": {
      "src": "species/moudov/home-an.webp",
@@ -6511,8 +6511,8 @@
      "w": 533,
      "h": 412,
      "bare": true,
-     "fx": 0.712,
-     "fy": 0.813
+     "fx": 0.287,
+     "fy": 0.714
     }
    },
    "an": {
@@ -7239,7 +7239,8 @@
      "h": 370,
      "bare": true,
      "fx": 0.714,
-     "fy": 0.992
+     "fy": 0.992,
+     "right": true
     },
     "an": {
      "src": "species/caltow/home-an.webp",
@@ -8322,8 +8323,8 @@
      "w": 491,
      "h": 408,
      "bare": true,
-     "fx": 0.712,
-     "fy": 0.765
+     "fx": 0.367,
+     "fy": 0.733
     }
    },
    "an": {
@@ -9885,7 +9886,8 @@
      "h": 343,
      "bare": true,
      "fx": 0.689,
-     "fy": 0.991
+     "fy": 0.991,
+     "right": true
     },
     "an": {
      "src": "species/bkcchi/home-an.webp",
@@ -13650,16 +13652,17 @@
      "w": 470,
      "h": 406,
      "bare": true,
-     "fx": 0.284,
-     "fy": 0.783
+     "fx": 0.815,
+     "fy": 0.647,
+     "right": true
     },
     "an": {
      "src": "species/stfly/home-an.webp",
      "w": 546,
      "h": 322,
      "bare": true,
-     "fx": 0.57,
-     "fy": 0.783
+     "fx": 0.27,
+     "fy": 0.79
     }
    },
    "an": {
@@ -14187,7 +14190,13 @@
      "h": 414,
      "bare": true,
      "fx": 0.333,
-     "fy": 0.993
+     "fy": 0.993,
+     "cling": [
+      213,
+      200,
+      97,
+      395
+     ]
     },
     "an": {
      "src": "species/gofwoo/home-an.webp",
@@ -14741,7 +14750,14 @@
      "h": 454,
      "bare": true,
      "fx": 0.389,
-     "fy": 0.993
+     "fy": 0.993,
+     "right": true,
+     "cling": [
+      188,
+      200,
+      97,
+      440
+     ]
     },
     "an": {
      "src": "species/pilwoo/home-an.webp",
