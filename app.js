@@ -633,9 +633,9 @@ const BILL_SAY = {
 };
 const billOf = sp => Object.keys(BILL).find(k => BILL[k].includes(sp.id)) || sp.id;
 const BOLD = ['hook', 'hummer', 'spear', 'duck', 'corm', 'cone'];   // bills a child can spot; round 1 skulls come only from these
-// Plates that do not match the real bird, found in the accuracy check of 2026-12-25. All have been redrawn; list a plate here to keep it out of the game.
+// Plates that do not match the real bird, kept out of the game until they are redrawn. The skulls below failed the check of 2026-12-28 (bill too hooked or too curved).
 const SKIP = {
-  skull: [],
+  skull: ['whwdov', 'eurcol', 'moudov', 'rthhum', 'bkchum', 'monpar1', 'turvul'],
   third: []
 };
 const KIN = [   // birds of one color or build, for round 3
